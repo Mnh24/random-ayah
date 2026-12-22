@@ -98,6 +98,15 @@ enum Uthmani {
         return most
     }
 
+    /// The same for the right end of a word.
+    static func overhangRight(_ text: String, _ font: CTFont) -> CGFloat {
+        let s = shapes(text, font)
+        var boxes = [CGRect](repeating: .zero, count: s.glyphs.count)
+        CTFontGetBoundingRectsForGlyphs(font, .horizontal, s.glyphs, &boxes, s.glyphs.count)
+        guard let box = boxes.first, let width = s.widths.first else { return 0 }
+        return max(0, box.maxX / 100 - width)
+    }
+
     /// Draws letters from the right edge to the left.
     static func draw(_ text: String, _ font: CTFont, right: CGFloat, baseline: CGFloat, size: CGFloat, color: UIColor, bold: CGFloat = 0, in context: CGContext) {
         let s = shapes(text, font)
@@ -179,8 +188,9 @@ final class UthmaniText: UIView {
             let width = words.reduce(0) { $0 + $1.1 } * size
             // The ink of the last word has to stay on the page
             let over = words.last.map { max(0, Uthmani.overhang($0.0.glyphs, font) * size - Self.side) } ?? 0
-            let gap = justified && words.count > 1 ? (box.width - over - width) / CGFloat(words.count - 1) : 0
-            var x = justified ? box.width : (box.width + width + over) / 2
+            let start = words.first.map { Uthmani.overhangRight($0.0.glyphs, font) * size } ?? 0
+            let gap = justified && words.count > 1 ? (box.width - start - over - width) / CGFloat(words.count - 1) : 0
+            var x = justified ? box.width - start : (box.width + width + over) / 2
             for (word, w) in words {
                 let rect = CGRect(x: x - w * size, y: top, width: w * size, height: height)
                 places.append(Place(rect: rect, word: word, baseline: baseline(top, height), size: size))
