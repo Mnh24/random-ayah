@@ -4,23 +4,41 @@ import SwiftUI
 import UIKit
 
 struct Reciter: Identifiable, Hashable {
+    enum Kind: String, CaseIterable { case murattal, mujawwad, muallim }
     /// The folder at everyayah.com, and on the phone.
     let id: String
     let arabic: String
     let latin: String
+    var kind = Kind.murattal
     var name: String { Language.current == .en ? latin : arabic }
 
+    // Each folder was checked to have all 6236 ayat
     static let all = [
         Reciter(id: "Alafasy_64kbps", arabic: "مشاري العفاسي", latin: "Mishary Alafasy"),
         Reciter(id: "Husary_64kbps", arabic: "محمود خليل الحصري", latin: "Mahmoud Al-Husary"),
         Reciter(id: "Minshawy_Murattal_128kbps", arabic: "محمد صديق المنشاوي", latin: "Al-Minshawi"),
         Reciter(id: "Abdul_Basit_Murattal_64kbps", arabic: "عبد الباسط عبد الصمد", latin: "Abdul Basit"),
         Reciter(id: "Abdurrahmaan_As-Sudais_64kbps", arabic: "عبد الرحمن السديس", latin: "As-Sudais"),
+        Reciter(id: "Saood_ash-Shuraym_64kbps", arabic: "سعود الشريم", latin: "Ash-Shuraim"),
         Reciter(id: "MaherAlMuaiqly128kbps", arabic: "ماهر المعيقلي", latin: "Maher Al-Muaiqly"),
         Reciter(id: "Ghamadi_40kbps", arabic: "سعد الغامدي", latin: "Saad Al-Ghamdi"),
-        Reciter(id: "Abu_Bakr_Ash-Shaatree_64kbps", arabic: "أبو بكر الشاطري", latin: "Ash-Shatri"),
         Reciter(id: "Yasser_Ad-Dussary_128kbps", arabic: "ياسر الدوسري", latin: "Yasser Ad-Dussary"),
-        Reciter(id: "Husary_Muallim_128kbps", arabic: "الحصري (المعلم)", latin: "Al-Husary (teaching)")
+        Reciter(id: "Abu_Bakr_Ash-Shaatree_64kbps", arabic: "أبو بكر الشاطري", latin: "Ash-Shatri"),
+        Reciter(id: "Nasser_Alqatami_128kbps", arabic: "ناصر القطامي", latin: "Nasser Al-Qatami"),
+        Reciter(id: "Hudhaify_64kbps", arabic: "علي الحذيفي", latin: "Al-Hudhaify"),
+        Reciter(id: "Muhammad_Ayyoub_64kbps", arabic: "محمد أيوب", latin: "Muhammad Ayyub"),
+        Reciter(id: "Ali_Jaber_64kbps", arabic: "علي جابر", latin: "Ali Jaber"),
+        Reciter(id: "ahmed_ibn_ali_al_ajamy_128kbps", arabic: "أحمد العجمي", latin: "Ahmed Al-Ajmi"),
+        Reciter(id: "Fares_Abbad_64kbps", arabic: "فارس عباد", latin: "Fares Abbad"),
+        Reciter(id: "Hani_Rifai_64kbps", arabic: "هاني الرفاعي", latin: "Hani Ar-Rifai"),
+        Reciter(id: "Muhammad_Jibreel_64kbps", arabic: "محمد جبريل", latin: "Muhammad Jibreel"),
+        Reciter(id: "Abdullaah_3awwaad_Al-Juhaynee_128kbps", arabic: "عبد الله الجهني", latin: "Abdullah Al-Juhani"),
+        Reciter(id: "Mohammad_al_Tablaway_64kbps", arabic: "محمد محمود الطبلاوي", latin: "At-Tablawi"),
+        Reciter(id: "mahmoud_ali_al_banna_32kbps", arabic: "محمود علي البنا", latin: "Mahmoud Al-Banna"),
+        Reciter(id: "Minshawy_Mujawwad_64kbps", arabic: "المنشاوي (مجوّد)", latin: "Al-Minshawi (Mujawwad)", kind: .mujawwad),
+        Reciter(id: "Abdul_Basit_Mujawwad_128kbps", arabic: "عبد الباسط (مجوّد)", latin: "Abdul Basit (Mujawwad)", kind: .mujawwad),
+        Reciter(id: "Husary_Mujawwad_64kbps", arabic: "الحصري (مجوّد)", latin: "Al-Husary (Mujawwad)", kind: .mujawwad),
+        Reciter(id: "Husary_Muallim_128kbps", arabic: "الحصري (المعلّم)", latin: "Al-Husary (teaching)", kind: .muallim)
     ]
 }
 
@@ -381,19 +399,6 @@ struct AudioOptions: View {
         let surah = Quran.all[ayah - 1].surah, info = Quran.surahs[surah - 1], juz = Quran.juz(of: ayah)
         let juzEnd = juz < 30 ? Quran.juzStarts[juz] - 1 : Quran.all.count
         Form {
-            Section(tr("reciter")) {
-                Picker(tr("reciter"), selection: $player.reciter) {
-                    ForEach(Reciter.all) { item in
-                        HStack {
-                            Text(item.name)
-                            Spacer()
-                            if let size = sizes[item.id], size > 0 { Text(megabytes(size)).font(.caption).foregroundStyle(.secondary) }
-                        }
-                        .tag(item.id)
-                    }
-                }
-                .pickerStyle(.inline).labelsHidden()
-            }
             Section {
                 if downloads.isRunning {
                     VStack(alignment: .leading, spacing: 8) {
@@ -418,6 +423,7 @@ struct AudioOptions: View {
                     }
                 }
             } header: { Text(tr("download")) } footer: { Text(tr("downloadHint")) }
+            .listRowBackground(Color.white.opacity(0.1))
             Section(tr("playback")) {
                 Picker(tr("repeat"), selection: $player.times) {
                     ForEach([1, 2, 3, 5, 10], id: \.self) { Text("\(num($0))×").tag($0) }
@@ -437,7 +443,27 @@ struct AudioOptions: View {
                     ForEach([15, 30, 60], id: \.self) { Text(say("\(num($0)) \(tr("minutes"))")).tag($0) }
                 }
             }
+            .listRowBackground(Color.white.opacity(0.1))
+            ForEach(Reciter.Kind.allCases, id: \.self) { kind in
+                Section(tr(kind.rawValue)) {
+                    ForEach(Reciter.all.filter { $0.kind == kind }) { item in
+                        Button { player.reciter = item.id } label: {
+                            HStack {
+                                Text(item.name).foregroundStyle(.white)
+                                Spacer()
+                                if let size = sizes[item.id], size > 0 { Text(megabytes(size)).font(.caption).foregroundStyle(.secondary) }
+                                if item.id == player.reciter { Image(systemName: "checkmark").fontWeight(.semibold) }
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .accessibilityAddTraits(item.id == player.reciter ? .isSelected : [])
+                    }
+                }
+                .listRowBackground(Color.white.opacity(0.1))
+            }
         }
+        .scrollContentBackground(.hidden)
+        .background { Backdrop() }
         .onAppear(perform: measure)
         .onChange(of: downloads.isRunning) { measure() }
     }

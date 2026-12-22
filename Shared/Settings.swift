@@ -60,7 +60,7 @@ enum AyahFont: String, CaseIterable, Identifiable {
 
 struct AppSettings {
     var minutes = 10
-    var homeStyle = HomeStyle.moon
+    var homeStyle = HomeStyle.noor
     var lockStyle = LockStyle.classic
     var font = AyahFont.quran
     var textSize = 1.0
@@ -72,8 +72,6 @@ struct AppSettings {
         var settings = AppSettings()
         let minutes = store.integer(forKey: Key.minutes)
         if Interval.choices.contains(minutes) { settings.minutes = minutes }
-        settings.homeStyle = store.string(forKey: Key.homeStyle).flatMap(HomeStyle.init) ?? .moon
-        settings.lockStyle = store.string(forKey: Key.lockStyle).flatMap(LockStyle.init) ?? .classic
         settings.font = store.string(forKey: Key.font).flatMap(AyahFont.init) ?? .quran
         let size = store.double(forKey: Key.textSize)
         if size > 0 { settings.textSize = size }

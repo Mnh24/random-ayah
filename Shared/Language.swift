@@ -118,7 +118,7 @@ private let texts: [String: (String, String, String)] = [
     "chooseLanguage": ("زمانی ئەپەکە هەڵبژێرە", "اختر لغة التطبيق", "Choose the app's language"),
     "whichPage": ("کام لاپەڕەت بەدڵە؟", "أي صفحة تعجبك؟", "Which page do you like?"),
     "choosePage": ("شێوازێک بۆ خوێندنەوە هەڵبژێرە", "اختر شكل القراءة", "Choose a style for reading"),
-    "whichWidget": ("ویجێتەکەت چۆن بێت؟", "كيف تريد الويدجت؟", "How should your widget look?"),
+    "whichWidget": ("ویجێتەکان", "الويدجت", "Widgets"),
     "startKhatm": ("خەتمێک دەستپێبکەین؟", "هل نبدأ ختمة؟", "Shall we start a khatm?"),
     "chooseTime": ("ماوەیەک هەڵبژێرە", "اختر المدة", "Choose how long"),
     "next": ("بەردەوامبە", "متابعة", "Continue"),
@@ -144,6 +144,9 @@ private let texts: [String: (String, String, String)] = [
     "previous": ("ئایەتی پێشوو", "الآية السابقة", "Previous ayah"),
     "following": ("ئایەتی دواتر", "الآية التالية", "Next ayah"),
     "reciter": ("قورئانخوێن", "القارئ", "Reciter"),
+    "murattal": ("مرتّل", "مرتّل", "Murattal"),
+    "mujawwad": ("مجوّد", "مجوّد", "Mujawwad"),
+    "muallim": ("مصحف معلّم", "المصحف المعلّم", "Teaching"),
     "playback": ("لێدان", "التشغيل", "Playback"),
     "repeat": ("دووبارەکردنەوەی هەر ئایەتێک", "تكرار كل آية", "Repeat each ayah"),
     "stopAt": ("وەستان لە", "التوقف عند", "Stop at"),
@@ -163,11 +166,15 @@ private let texts: [String: (String, String, String)] = [
     // Styles
     "uthmani": ("الرسم العثماني", "الرسم العثماني", "Uthmani"),
     "royal": ("شاهانە", "ملكي", "Royal"), "garden": ("باخچە", "حديقة", "Garden"), "lapis": ("لاجوەرد", "لازورد", "Lapis"),
-    "rose": ("گوڵ", "وردي", "Rose"), "night": ("شەو", "ليل", "Night"), "glass": ("شووشە", "زجاج", "Glass"),
-    "emerald": ("زمرود", "زمرد", "Emerald"), "paper": ("موسحەف", "مصحف", "Mushaf"), "gold": ("زێڕین", "ذهبي", "Gold"),
-    "simple": ("سادە", "بسيط", "Simple"), "moon": ("هیلال", "هلال", "Crescent"), "dome": ("گومەز", "قبة", "Dome"),
-    "arch": ("میحراب", "محراب", "Mihrab"), "andalus": ("ئەندەلوس", "أندلس", "Andalus"), "tile": ("کاشی", "زليج", "Tiles"),
-    "lantern": ("فانۆس", "فانوس", "Lantern"), "classic": ("ئایەت و سورەت", "الآية والسورة", "Ayah and surah"),
-    "largeText": ("تەنها ئایەت", "الآية فقط", "Ayah only"), "boxed": ("چوارچێوە", "إطار", "Box"),
-    "line": ("هێڵ", "خط جانبي", "Side line"), "date": ("بەرواری کۆچی", "التاريخ الهجري", "Hijri date")
+    "rose": ("گوڵ", "وردي", "Rose"), "night": ("شەو", "ليل", "Night"),
+    "noor": ("نوور", "نور", "Light"), "hilal": ("هیلال", "هلال", "Crescent"), "mihrab": ("میحراب", "محراب", "Mihrab"),
+    "qubba": ("گومەز", "قبة", "Dome"), "sada": ("سادە", "بسيط", "Simple"), "glass": ("شووشە", "زجاج", "Glass"),
+    "lock-classic": ("تەنها ئایەت", "الآية فقط", "Ayah only"), "lock-hilal": ("هیلال", "هلال", "Crescent"),
+    "lock-mihrab": ("میحراب", "محراب", "Mihrab"), "lock-dome": ("گومەز", "قبة", "Dome"), "lock-star": ("ئەستێرە", "نجمة", "Star"),
+    "lock-lamp": ("فانۆس", "فانوس", "Lantern"), "lock-box": ("شووشە", "زجاج", "Glass"), "lock-date": ("بەرواری کۆچی", "التاريخ الهجري", "Hijri date"),
+    // Adding widgets
+    "howHome": ("دەست لەسەر شاشەی سەرەکی ڕابگرە، Edit و پاشان Add Widget دابگرە. القرآن الكريم هەڵبژێرە، بە لادان بگەڕێ و ئەو شێوازە زیاد بکە کە بەدڵتە", "اضغط مطولًا على الشاشة الرئيسية، ثم Edit ثم Add Widget. اختر القرآن الكريم ومرّر حتى تجد الشكل الذي يعجبك", "Touch and hold the Home Screen, tap Edit, then Add Widget. Choose القرآن الكريم and swipe to the style you like"),
+    "howLock": ("دەست لەسەر شاشەی قوفڵ ڕابگرە، Customize دابگرە و دەست لە شوێنی ویجێتەکان بدە. القرآن الكريم هەڵبژێرە و شێوازێک زیاد بکە", "اضغط مطولًا على شاشة القفل، ثم Customize، ثم المس مكان الويدجت. اختر القرآن الكريم وأضف الشكل الذي يعجبك", "Touch and hold the Lock Screen, tap Customize, then tap the widget area. Choose القرآن الكريم and add the style you like"),
+    "widgetsHome": ("ویجێتی شاشەی سەرەکی", "ويدجت الشاشة الرئيسية", "Home Screen widgets"),
+    "widgetsLock": ("ویجێتی شاشەی قوفڵ", "ويدجت شاشة القفل", "Lock Screen widgets")
 ]

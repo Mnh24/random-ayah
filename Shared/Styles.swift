@@ -1,17 +1,5 @@
-import AppIntents
 import SwiftUI
 import WidgetKit
-
-struct NextAyahIntent: AppIntent {
-    static let title: LocalizedStringResource = "Another ayah"
-    static let isDiscoverable = false
-
-    func perform() async throws -> some IntentResult {
-        let store = SharedStore.defaults
-        store.set(store.integer(forKey: Key.skip) + 1, forKey: Key.skip)
-        return .result()
-    }
-}
 
 func rgb(_ hex: UInt32) -> Color {
     Color(red: Double(hex >> 16 & 255) / 255, green: Double(hex >> 8 & 255) / 255, blue: Double(hex & 255) / 255)
@@ -25,77 +13,48 @@ enum CardSize: String {
 
 // MARK: - Home Screen
 
+/// Each style is a widget of its own, so that it also works where the app can't share its settings with the widgets.
 enum HomeStyle: String, CaseIterable, Identifiable {
-    case moon, dome, arch, andalus, tile, lantern, glass, emerald, night, paper, gold, simple
+    case noor, hilal, mihrab, qubba, sada, glass
     var id: String { rawValue }
     var title: String { tr(rawValue) }
-
-    /// Drawn with a picture of its own.
-    var isArt: Bool {
-        switch self {
-        case .moon, .dome, .arch, .andalus, .tile, .lantern: return true
-        default: return false
-        }
-    }
+    /// The name in the list of widgets, for all languages.
+    var name: String { ["noor": "نوور", "hilal": "هیلال", "mihrab": "میحراب", "qubba": "گومەز", "sada": "سادە"][rawValue] ?? "شووشە" }
 
     /// The longest ayah, in letters, that fits whole.
     func limit(_ size: CardSize) -> Int {
-        if isArt { return size == .small ? 26 : size == .medium ? 45 : 90 }
-        return size == .small ? 45 : size == .medium ? 90 : 220
-    }
-
-    fileprivate var ground: [Color] {
         switch self {
-        case .emerald: return [rgb(0x0F6B55), rgb(0x0A4A3C)]
-        case .night: return [rgb(0x1C2F5E), rgb(0x0B1330)]
-        case .paper: return [rgb(0xFFFBEF), rgb(0xF8F0DA)]
-        case .gold: return [rgb(0x1A1712), rgb(0x0D0B08)]
-        case .simple: return [.white, .white]
-        default: return [rgb(0x4A4E55), rgb(0x24262A)]
+        case .noor, .hilal, .qubba, .mihrab: return size == .small ? 24 : size == .medium ? 45 : 90
+        case .sada, .glass: return size == .small ? 38 : size == .medium ? 85 : 200
         }
     }
     func ink(_ size: CardSize) -> Color {
         switch self {
-        case .paper: return rgb(0x2B2115)
-        case .simple: return rgb(0x15181C)
-        case .gold: return rgb(0xF0D08A)
-        case .arch: return rgb(0x173A34)
-        case .tile: return rgb(0x14315A)
-        case .lantern: return rgb(0xFFEECB)
-        case .andalus: return size == .medium ? rgb(0x4A1D14) : rgb(0xFFF4D8)
+        case .mihrab: return rgb(0x143A34)
+        case .sada: return rgb(0x18201D)
         default: return .white
         }
     }
     func accent(_ size: CardSize) -> Color {
         switch self {
-        case .emerald: return rgb(0xB5EBD6)
-        case .night: return rgb(0xB9CCFF)
-        case .paper: return rgb(0x1F6B55)
-        case .gold: return rgb(0xD9A93F)
-        case .simple: return rgb(0x0A7A5C)
-        case .moon: return rgb(0xFFE9B0)
-        case .dome: return rgb(0xFFF1C9)
-        case .arch: return rgb(0x0F6257)
-        case .tile: return rgb(0x1B5FA8)
-        case .lantern: return rgb(0xF2C36B)
-        case .andalus: return size == .medium ? rgb(0x9C3A28) : rgb(0xF0C987)
+        case .noor: return rgb(0xF1CD83)
+        case .hilal: return rgb(0xF6DC9F)
+        case .mihrab: return rgb(0x8F6420)
+        case .qubba: return rgb(0xF4D590)
+        case .sada: return rgb(0x0C7A5E)
         case .glass: return .white
         }
     }
-    fileprivate var framed: Bool { self == .paper || self == .gold }
-    fileprivate var sided: Bool { self == .simple }
-
     /// The free room in the picture, as shares of its size: left, top, right, bottom.
     fileprivate func room(_ size: CardSize) -> (CGFloat, CGFloat, CGFloat, CGFloat) {
         let medium = size == .medium
         switch self {
-        case .moon: return medium ? (0.34, 0.08, 0.05, 0.15) : (0.08, 0.42, 0.08, 0.13)
-        case .dome: return medium ? (0.55, 0.22, 0.04, 0.06) : (0.08, 0.10, 0.08, 0.50)
-        case .arch: return medium ? (0.11, 0.28, 0.11, 0.04) : (0.18, 0.34, 0.18, 0.05)
-        case .andalus: return medium ? (0.50, 0.10, 0.04, 0.10) : (0.20, 0.24, 0.20, 0.06)
-        case .tile: return medium ? (0.10, 0.24, 0.10, 0.24) : (0.19, 0.24, 0.19, 0.24)
-        case .lantern: return medium ? (0.07, 0.46, 0.07, 0.06) : (0.07, 0.48, 0.07, 0.07)
-        default: return (0, 0, 0, 0)
+        case .noor: return medium ? (0.44, 0.10, 0.05, 0.10) : (0.07, 0.53, 0.07, 0.07)
+        case .hilal: return medium ? (0.36, 0.10, 0.05, 0.10) : (0.07, 0.53, 0.07, 0.07)
+        case .mihrab: return medium ? (0.23, 0.34, 0.23, 0.05) : (0.16, 0.40, 0.16, 0.05)
+        case .qubba: return medium ? (0.47, 0.10, 0.05, 0.10) : (0.07, 0.55, 0.07, 0.07)
+        case .sada: return medium ? (0.07, 0.10, 0.07, 0.10) : (0.08, 0.10, 0.08, 0.10)
+        case .glass: return (0.08, 0.10, 0.08, 0.10)
         }
     }
 }
@@ -104,16 +63,10 @@ struct HomeBackground: View {
     let style: HomeStyle
     let size: CardSize
     var body: some View {
-        if style.isArt {
-            Image("w-\(style.rawValue)-\(size.rawValue)").resizable()
+        if style == .glass {
+            LinearGradient(colors: [rgb(0x4A4E55), rgb(0x24262A)], startPoint: .top, endPoint: .bottom)
         } else {
-            ZStack {
-                LinearGradient(colors: style.ground, startPoint: .top, endPoint: .bottom)
-                if style.framed {
-                    ContainerRelativeShape().inset(by: 6).stroke(style.accent(size).opacity(0.8), lineWidth: 1.5)
-                    ContainerRelativeShape().inset(by: 10).stroke(style.accent(size).opacity(0.45), lineWidth: 0.75)
-                }
-            }
+            Image("w-\(style.rawValue)-\(size.rawValue)").resizable()
         }
     }
 }
@@ -129,8 +82,7 @@ private struct CardRoom<Content: View>: View {
             content
                 .environment(\.layoutDirection, .rightToLeft)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .padding(style.isArt ? EdgeInsets(top: r.1 * h, leading: r.0 * w, bottom: r.3 * h, trailing: r.2 * w)
-                                     : EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
+                .padding(EdgeInsets(top: r.1 * h, leading: r.0 * w, bottom: r.3 * h, trailing: r.2 * w))
         }
         .environment(\.layoutDirection, .leftToRight)
         .foregroundStyle(style.ink(size))
@@ -141,47 +93,27 @@ struct HomeCard: View {
     let ayah: Ayah
     let style: HomeStyle
     let size: CardSize
-    var font = AyahFont.system
     var textSize = 1.0
     var hijri: String?
-    var showsButton = true
 
     var body: some View {
-        let face = style.isArt ? AyahFont.quran : font
-        let side = style.sided
+        let open = style == .sada || style == .glass
         CardRoom(style: style, size: size) {
-            HStack(spacing: 10) {
-                if side { Capsule().fill(style.accent(size)).frame(width: 4).padding(.vertical, 4).widgetAccentable() }
-                VStack(alignment: side ? .leading : .center, spacing: style.isArt ? 0 : 6) {
-                    if let hijri, size != .small, !style.isArt {
-                        Text(hijri).font(.system(size: 13, weight: .medium)).foregroundStyle(style.accent(size)).lineLimit(1)
-                    }
-                    Text(ayah.text)
-                        .font(face.font(size: size.ayahSize * textSize))
-                        .lineSpacing(face.lineSpacing(size == .large ? 10 : 4))
-                        .minimumScaleFactor(0.4)
-                        .multilineTextAlignment(side ? .leading : .center)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: side ? .leading : .center)
-                        .widgetAccentable()
-                    HStack(spacing: 6) {
-                        Text(ayah.reference)
-                            .font(.system(size: style.isArt && size == .small ? 11 : size.titleSize, weight: .medium))
-                            .foregroundStyle(style.accent(size))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.6)
-                            .frame(maxWidth: .infinity, alignment: side ? .leading : .center)
-                        if showsButton && !style.isArt {
-                            Button(intent: NextAyahIntent()) {
-                                Image(systemName: "shuffle")
-                                    .font(.system(size: 13, weight: .semibold))
-                                    .frame(width: 32, height: 32)
-                                    .background(style.ink(size).opacity(0.14), in: Circle())
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel("Another ayah")
-                        }
-                    }
+            VStack(spacing: 0) {
+                if let hijri, size != .small, open {
+                    Text(hijri).font(.system(size: 13, weight: .medium)).foregroundStyle(style.accent(size)).lineLimit(1)
                 }
+                Text(ayah.text)
+                    .font(AyahFont.quran.font(size: (open && size == .small ? 20 : size.ayahSize) * textSize))
+                    .minimumScaleFactor(0.4)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .widgetAccentable()
+                Text(ayah.reference)
+                    .font(.system(size: size == .small ? 11 : size == .medium ? 14 : 17, weight: .semibold))
+                    .foregroundStyle(style.accent(size))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
             }
         }
     }
@@ -215,25 +147,20 @@ struct WordCard: View {
 // MARK: - Lock Screen
 
 enum LockStyle: String, CaseIterable, Identifiable {
-    case classic, moon, dome, arch, large, boxed, line, date
+    case classic, hilal, mihrab, dome, star, lamp, box, date
     var id: String { rawValue }
-    var title: String { tr(self == .large ? "largeText" : rawValue) }
+    var title: String { tr("lock-" + rawValue) }
+    var name: String {
+        ["classic": "ئایەت", "hilal": "هیلال", "mihrab": "میحراب", "dome": "گومەز", "star": "ئەستێرە", "lamp": "فانۆس", "box": "شووشە"][rawValue] ?? "بەرواری کۆچی"
+    }
     var icon: String? {
         switch self {
-        case .moon: return "lock-moon"
-        case .dome: return "lock-dome"
-        case .arch: return "lock-arch"
-        default: return nil
+        case .classic, .box, .date: return nil
+        default: return "lock-" + rawValue
         }
     }
-    var limit: Int {
-        switch self {
-        case .large: return 45
-        case .date, .boxed: return 28
-        case .moon, .dome, .arch: return 24
-        default: return 34
-        }
-    }
+    /// The longest ayah, in letters, that fits whole.
+    var limit: Int { icon != nil ? 20 : self == .classic ? 28 : 24 }
 }
 
 struct LockCard: View {
@@ -243,29 +170,21 @@ struct LockCard: View {
 
     var body: some View {
         Group {
-            switch style {
-            case .classic:
-                VStack(spacing: 1) { words(15, lines: 2); reference }
-            case .large:
-                words(17, lines: 3)
-            case .boxed:
-                VStack(spacing: 0) { words(14, lines: 2); reference }
-                    .padding(.horizontal, 8).padding(.vertical, 4)
-                    .background(.white.opacity(0.16), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            case .line:
-                HStack(spacing: 7) {
-                    Capsule().frame(width: 3)
-                    VStack(alignment: .leading, spacing: 1) { words(15, lines: 2, side: true); reference }
+            if let icon = style.icon {
+                HStack(spacing: 8) {
+                    Image(icon).resizable().scaledToFit().frame(width: 40, height: 40)
+                    VStack(alignment: .leading, spacing: 2) { words(18, side: true); reference }
                 }
-            case .moon, .dome, .arch:
-                HStack(spacing: 7) {
-                    Image(style.icon ?? "").resizable().scaledToFit().frame(width: 34)
-                    VStack(alignment: .leading, spacing: 1) { words(14, lines: 2, side: true); reference }
-                }
-            case .date:
-                VStack(spacing: 1) {
-                    Text(hijri).font(.system(size: 12, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
-                    words(14, lines: 2)
+            } else if style == .box {
+                VStack(spacing: 0) { words(19); reference }
+                    .padding(.horizontal, 10).padding(.vertical, 3)
+                    .background(.white.opacity(0.16), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(.white.opacity(0.35), lineWidth: 1))
+            } else {
+                VStack(spacing: 2) {
+                    if style == .date { Text(hijri).font(.system(size: 12, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7) }
+                    words(style == .date ? 18 : 20)
+                    if style == .classic { reference }
                 }
             }
         }
@@ -273,16 +192,17 @@ struct LockCard: View {
         .environment(\.layoutDirection, .rightToLeft)
     }
 
-    private func words(_ size: CGFloat, lines: Int, side: Bool = false) -> some View {
+    private func words(_ size: CGFloat, side: Bool = false) -> some View {
         Text(ayah.text)
-            .font(.system(size: size, weight: .semibold))
-            .lineLimit(lines)
-            .minimumScaleFactor(0.55)
+            .font(AyahFont.quran.font(size: size))
+            .lineLimit(side ? 1 : 2)
+            .lineSpacing(3)
+            .minimumScaleFactor(0.45)
             .multilineTextAlignment(side ? .leading : .center)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: side ? .leading : .center)
     }
     private var reference: some View {
-        Text(ayah.reference).font(.system(size: 12)).opacity(0.75).lineLimit(1).minimumScaleFactor(0.7)
+        Text(ayah.reference).font(.system(size: 12, weight: .medium)).opacity(0.8).lineLimit(1).minimumScaleFactor(0.7)
     }
 }
 

@@ -170,6 +170,7 @@ struct ReaderView: View {
             AudioOptions(ayah: player.ayah ?? Quran.pageStarts[model.page - 1])
                 .environmentObject(player)
                 .environmentObject(downloads)
+                .environmentObject(theme)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }

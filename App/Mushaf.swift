@@ -3,32 +3,47 @@ import UIKit
 
 enum PageStyle: String, CaseIterable, Identifiable {
     case uthmani, royal, garden, lapis, rose, night
+    // The same styles in the dark. They are chosen by the app and not shown in the list.
+    case royalDark = "royal-dark", gardenDark = "garden-dark", lapisDark = "lapis-dark", roseDark = "rose-dark"
+    static let allCases: [PageStyle] = [.uthmani, .royal, .garden, .lapis, .rose, .night]
     var id: String { rawValue }
     var title: String { tr(rawValue) }
+    var isRoyal: Bool { self == .royal || self == .royalDark }
 
-    private func pick(_ royal: UInt32, _ garden: UInt32, _ lapis: UInt32, _ rose: UInt32, _ night: UInt32) -> UIColor {
-        let hex: UInt32
+    /// Paper, ink, ground of the frame, gold, accent, mark
+    private var colors: (UInt32, UInt32, UInt32, UInt32, UInt32, UInt32) {
         switch self {
-        case .uthmani, .royal: hex = royal
-        case .garden: hex = garden
-        case .lapis: hex = lapis
-        case .rose: hex = rose
-        case .night: hex = night
+        case .uthmani, .royal: return (0xFBF0D6, 0x1C160C, 0x123C8C, 0xC8932F, 0x123C8C, 0xF4D58A)
+        case .garden: return (0xFFFBF1, 0x1D1A14, 0x0F6F68, 0xA78335, 0x0F6F68, 0xC6E8DD)
+        case .lapis: return (0xFFFDF6, 0x171A22, 0x1F4B86, 0xA9852F, 0x1F4B86, 0xCFE0F7)
+        case .rose: return (0xFFF8F3, 0x2A1A19, 0xE9B9B6, 0xC49A4A, 0xA5485A, 0xF6D5D3)
+        case .night: return (0x0E1A1F, 0xF3EAD6, 0x12343B, 0xB8923F, 0xDCB75E, 0x2A4A50)
+        case .royalDark: return (0x120F0A, 0xEFE4C8, 0x0B2350, 0xB48A36, 0xE0B659, 0x4A3A18)
+        case .gardenDark: return (0x0C1513, 0xECE3D0, 0x0B3D39, 0x86692C, 0x7FD0BF, 0x1E4A42)
+        case .lapisDark: return (0x0B111C, 0xE6E8EE, 0x14305C, 0x86692C, 0x8FB8EE, 0x23406B)
+        case .roseDark: return (0x191012, 0xF1E2DC, 0x5A2F38, 0x94703A, 0xEDA3AC, 0x57303A)
         }
-        return UIColor(red: CGFloat(hex >> 16 & 255) / 255, green: CGFloat(hex >> 8 & 255) / 255, blue: CGFloat(hex & 255) / 255, alpha: 1)
     }
-    /// The framed styles have one dark look; the Uthmani page has its own.
-    func shown(dark: Bool) -> PageStyle { dark && self != .uthmani ? .night : self }
+    func shown(dark: Bool) -> PageStyle {
+        guard dark else { return self }
+        switch self {
+        case .royal: return .royalDark
+        case .garden: return .gardenDark
+        case .lapis: return .lapisDark
+        case .rose: return .roseDark
+        default: return self
+        }
+    }
     func pagePaper(dark: Bool) -> UIColor { self == .uthmani ? UthmaniColors(dark: dark).paper : shown(dark: dark).paper }
     func pageAccent(dark: Bool) -> UIColor {
         self == .uthmani ? (dark ? UIColor(rgb(0xD8C3A0)) : UIColor(rgb(0x7A5230))) : shown(dark: dark).accent
     }
-    var paper: UIColor { pick(0xFBF0D6, 0xFFFBF1, 0xFFFDF6, 0xFFF8F3, 0x0E1A1F) }
-    var ink: UIColor { pick(0x1C160C, 0x1D1A14, 0x171A22, 0x2A1A19, 0xF3EAD6) }
-    var ground: UIColor { pick(0x123C8C, 0x0F6F68, 0x1F4B86, 0xE9B9B6, 0x12343B) }
-    var gold: UIColor { pick(0xC8932F, 0xA78335, 0xA9852F, 0xC49A4A, 0xB8923F) }
-    var accent: UIColor { pick(0x123C8C, 0x0F6F68, 0x1F4B86, 0xA5485A, 0xDCB75E) }
-    var mark: UIColor { pick(0xF4D58A, 0xC6E8DD, 0xCFE0F7, 0xF6D5D3, 0x2A4A50) }
+    var paper: UIColor { UIColor(rgb(colors.0)) }
+    var ink: UIColor { UIColor(rgb(colors.1)) }
+    var ground: UIColor { UIColor(rgb(colors.2)) }
+    var gold: UIColor { UIColor(rgb(colors.3)) }
+    var accent: UIColor { UIColor(rgb(colors.4)) }
+    var mark: UIColor { UIColor(rgb(colors.5)) }
 }
 
 // MARK: - The decorated frame
@@ -52,7 +67,7 @@ enum FramePainter {
     private static func paint(_ style: PageStyle, _ size: CGSize, _ wide: Bool, _ context: CGContext) {
         guard let tile = UIImage(named: "\(style.rawValue)-strip"), let corner = UIImage(named: "\(style.rawValue)-corner") else { return }
         let b = band(size, wide: wide), m: CGFloat = 4, w = size.width, h = size.height
-        let royal = style == .royal
+        let royal = style.isRoyal
 
         func strip(_ x: CGFloat, _ y: CGFloat, _ length: CGFloat, turned: Bool) {
             context.saveGState()
@@ -96,7 +111,7 @@ enum FramePainter {
             let side = b * (royal ? 1.34 : 1.12)
             corner.draw(in: CGRect(x: point.x + (b - side) / 2, y: point.y + (b - side) / 2, width: side, height: side))
         }
-        if royal, let almond = UIImage(named: "royal-almond") {
+        if royal, let almond = UIImage(named: "\(style.rawValue)-almond") {
             let aw = b * 1.3, ah = b * 0.9
             almond.draw(in: CGRect(x: (w - aw) / 2, y: m + (b - ah) / 2, width: aw, height: ah))
             almond.draw(in: CGRect(x: (w - aw) / 2, y: h - m - b + (b - ah) / 2, width: aw, height: ah))

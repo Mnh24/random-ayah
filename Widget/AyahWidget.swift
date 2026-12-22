@@ -27,9 +27,11 @@ extension CardSize {
 }
 
 struct HomeAyahProvider: TimelineProvider {
+    let style: HomeStyle
     private func entries(_ family: WidgetFamily, all: Bool) -> [Shown<Ayah>] {
-        let settings = AppSettings.load()
-        return makeEntries(settings, all: all, item: Quran.light(limit: settings.homeStyle.limit(CardSize(family))))
+        var settings = AppSettings.load()
+        settings.homeStyle = style
+        return makeEntries(settings, all: all, item: Quran.light(limit: style.limit(CardSize(family))))
     }
     func placeholder(in context: Context) -> Shown<Ayah> { entries(context.family, all: false)[0] }
     func getSnapshot(in context: Context, completion: @escaping (Shown<Ayah>) -> Void) { completion(entries(context.family, all: false)[0]) }
@@ -52,9 +54,11 @@ struct HomeWordProvider: TimelineProvider {
 }
 
 struct LockAyahProvider: TimelineProvider {
+    let style: LockStyle
     private func entries(_ family: WidgetFamily, all: Bool) -> [Shown<Ayah>] {
-        let settings = AppSettings.load()
-        return makeEntries(settings, all: all, item: Quran.light(limit: settings.lockStyle.limit))
+        var settings = AppSettings.load()
+        settings.lockStyle = style
+        return makeEntries(settings, all: all, item: Quran.light(limit: style.limit))
     }
     func placeholder(in context: Context) -> Shown<Ayah> { entries(context.family, all: false)[0] }
     func getSnapshot(in context: Context, completion: @escaping (Shown<Ayah>) -> Void) { completion(entries(context.family, all: false)[0]) }
@@ -83,7 +87,7 @@ struct HomeAyahView: View {
     let entry: Shown<Ayah>
     var body: some View {
         let s = entry.settings
-        HomeCard(ayah: entry.item, style: s.homeStyle, size: CardSize(family), font: s.font, textSize: s.textSize,
+        HomeCard(ayah: entry.item, style: s.homeStyle, size: CardSize(family), textSize: s.textSize,
                  hijri: s.showHijri ? Hijri.text(for: entry.date, offset: s.hijriOffset) : nil)
             .containerBackground(for: .widget) { HomeBackground(style: s.homeStyle, size: CardSize(family)) }
             .widgetURL(URL(string: "quranapp://ayah/\(entry.item.id)"))
@@ -94,7 +98,7 @@ struct HomeWordView: View {
     @Environment(\.widgetFamily) private var family
     let entry: Shown<QuranWord>
     var body: some View {
-        let style = entry.settings.homeStyle
+        let style = HomeStyle.qubba
         WordCard(word: entry.item, style: style, size: CardSize(family))
             .containerBackground(for: .widget) { HomeBackground(style: style, size: CardSize(family)) }
             .widgetURL(URL(string: "quranapp://root/\(entry.item.root)"))
@@ -139,7 +143,7 @@ struct LockWordView: View {
             if family == .accessoryInline {
                 Text("\(entry.item.text): \(entry.item.meaning)")
             } else {
-                LockWordCard(word: entry.item, icon: entry.settings.lockStyle.icon)
+                LockWordCard(word: entry.item, icon: "lock-star")
             }
         }
         .containerBackground(.clear, for: .widget)
@@ -149,11 +153,22 @@ struct LockWordView: View {
 
 // MARK: - Widgets
 
-struct HomeAyahWidget: Widget {
+/// A widget type of its own for each style, because iOS only shows types in its list.
+protocol HomeTag { static var style: HomeStyle { get } }
+enum Noor: HomeTag { static let style = HomeStyle.noor }
+enum Hilal: HomeTag { static let style = HomeStyle.hilal }
+enum Mihrab: HomeTag { static let style = HomeStyle.mihrab }
+enum Qubba: HomeTag { static let style = HomeStyle.qubba }
+enum Sada: HomeTag { static let style = HomeStyle.sada }
+enum GlassTag: HomeTag { static let style = HomeStyle.glass }
+
+struct HomeAyahWidget<Tag: HomeTag>: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "quran.home.ayah", provider: HomeAyahProvider()) { HomeAyahView(entry: $0) }
-            .configurationDisplayName("ئایەت · Ayah")
-            .description("ئایەتێکی قورئان · An ayah of the Quran")
+        // The first style keeps the name of the only widget of version 2.1, so that one stays on the Home Screen
+        let kind = Tag.style == .noor ? "quran.home.ayah" : "quran.home.\(Tag.style.rawValue)"
+        return StaticConfiguration(kind: kind, provider: HomeAyahProvider(style: Tag.style)) { HomeAyahView(entry: $0) }
+            .configurationDisplayName(Tag.style.name)
+            .description("ئایەت · Ayah")
             .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
             .contentMarginsDisabled()
     }
@@ -169,12 +184,24 @@ struct HomeWordWidget: Widget {
     }
 }
 
-struct LockAyahWidget: Widget {
+protocol LockTag { static var style: LockStyle { get } }
+enum LockClassic: LockTag { static let style = LockStyle.classic }
+enum LockHilal: LockTag { static let style = LockStyle.hilal }
+enum LockMihrab: LockTag { static let style = LockStyle.mihrab }
+enum LockDome: LockTag { static let style = LockStyle.dome }
+enum LockStar: LockTag { static let style = LockStyle.star }
+enum LockLamp: LockTag { static let style = LockStyle.lamp }
+enum LockBox: LockTag { static let style = LockStyle.box }
+enum LockDate: LockTag { static let style = LockStyle.date }
+
+struct LockAyahWidget<Tag: LockTag>: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "quran.lock.ayah", provider: LockAyahProvider()) { LockAyahView(entry: $0) }
-            .configurationDisplayName("ئایەت · Ayah")
-            .description("ئایەتێکی قورئان · An ayah of the Quran")
-            .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryInline])
+        let kind = Tag.style == .classic ? "quran.lock.ayah" : "quran.lock.\(Tag.style.rawValue)"
+        let small = Tag.style == .classic || Tag.style == .date
+        return StaticConfiguration(kind: kind, provider: LockAyahProvider(style: Tag.style)) { LockAyahView(entry: $0) }
+            .configurationDisplayName(Tag.style.name)
+            .description("ئایەت · Ayah")
+            .supportedFamilies(small ? [.accessoryRectangular, .accessoryCircular, .accessoryInline] : [.accessoryRectangular])
     }
 }
 
@@ -190,9 +217,36 @@ struct LockWordWidget: Widget {
 @main
 struct QuranWidgets: WidgetBundle {
     var body: some Widget {
-        HomeAyahWidget()
+        HomeWidgets().body
+        LockWidgets().body
+        MoreLockWidgets().body
+    }
+}
+struct HomeWidgets: WidgetBundle {
+    var body: some Widget {
+        HomeAyahWidget<Noor>()
+        HomeAyahWidget<Hilal>()
+        HomeAyahWidget<Mihrab>()
+        HomeAyahWidget<Qubba>()
+        HomeAyahWidget<Sada>()
+        HomeAyahWidget<GlassTag>()
         HomeWordWidget()
-        LockAyahWidget()
+    }
+}
+struct LockWidgets: WidgetBundle {
+    var body: some Widget {
+        LockAyahWidget<LockClassic>()
+        LockAyahWidget<LockHilal>()
+        LockAyahWidget<LockMihrab>()
+        LockAyahWidget<LockDome>()
+        LockAyahWidget<LockStar>()
+    }
+}
+struct MoreLockWidgets: WidgetBundle {
+    var body: some Widget {
+        LockAyahWidget<LockLamp>()
+        LockAyahWidget<LockBox>()
+        LockAyahWidget<LockDate>()
         LockWordWidget()
     }
 }

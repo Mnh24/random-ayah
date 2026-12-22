@@ -437,7 +437,7 @@ struct WelcomeView: View {
                 PageStylePicker()
             case 2:
                 head("whichWidget", "homeScreen")
-                ScrollView { HomeStylePicker() }
+                ScrollView { HomeStyles() }
             default:
                 head("startKhatm", "chooseTime")
                 KhatmChoices(chosen: days) { days = $0 }
@@ -481,7 +481,8 @@ struct PageStylePicker: View {
                     Button { style = item } label: {
                         VStack(spacing: 6) {
                             preview(item, width: 340)
-                            Text(item.title).font(.caption).lineLimit(1).minimumScaleFactor(0.45)
+                            // Only the official script has a name to show
+                            Text(item == .uthmani ? item.title : " ").font(.caption).lineLimit(1).minimumScaleFactor(0.45)
                         }
                         .padding(3)
                         // The pictures take no taps themselves, so the button needs a shape that does
@@ -489,6 +490,7 @@ struct PageStylePicker: View {
                         .overlay(RoundedRectangle(cornerRadius: 10).stroke(item == style ? Color.mintAccent : .clear, lineWidth: 2.5))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(item.title)
                     .accessibilityAddTraits(item == style ? .isSelected : [])
                 }
             }
@@ -511,72 +513,101 @@ struct PageStylePicker: View {
     }
 }
 
-struct HomeStylePicker: View {
-    @AppStorage(Key.homeStyle, store: SharedStore.defaults) private var style = HomeStyle.moon
-    @AppStorage(Key.font, store: SharedStore.defaults) private var font = AyahFont.quran
+/// The Home Screen widgets, and how to add one.
+struct HomeStyles: View {
     var body: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 145), spacing: 14)], spacing: 16) {
-            ForEach(HomeStyle.allCases) { item in
-                StyleButton(title: item.title, selected: item == style) { style = item } card: {
-                    HomeCard(ayah: sampleAyah, style: item, size: .small, font: font, showsButton: false)
-                        .aspectRatio(1, contentMode: .fit)
-                        .background { HomeBackground(style: item, size: .small) }
-                        .containerShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-                        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        VStack(spacing: 18) {
+            HowTo(text: tr("howHome"))
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 145), spacing: 14)], spacing: 18) {
+                ForEach(HomeStyle.allCases) { item in
+                    VStack(spacing: 8) {
+                        HomeCard(ayah: sampleAyah, style: item, size: .small)
+                            .aspectRatio(1, contentMode: .fit)
+                            .background { HomeBackground(style: item, size: .small) }
+                            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                        Text(item.title).font(.subheadline.weight(.semibold))
+                    }
+                    .accessibilityElement(children: .combine)
                 }
             }
         }
     }
 }
 
-struct LockStylePicker: View {
-    @AppStorage(Key.lockStyle, store: SharedStore.defaults) private var style = LockStyle.classic
+struct LockStyles: View {
     @AppStorage(Key.hijriOffset, store: SharedStore.defaults) private var hijriOffset = 0
     var body: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 145), spacing: 14)], spacing: 16) {
-            ForEach(LockStyle.allCases) { item in
-                StyleButton(title: item.title, selected: item == style) { style = item } card: {
-                    LockCard(ayah: sampleAyah, style: item, hijri: Hijri.text(for: .now, offset: hijriOffset))
-                        .foregroundStyle(.white).frame(height: 62).padding(10)
-                        .background(.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        VStack(spacing: 18) {
+            HowTo(text: tr("howLock"))
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 145), spacing: 14)], spacing: 18) {
+                ForEach(LockStyle.allCases) { item in
+                    VStack(spacing: 8) {
+                        LockCard(ayah: sampleAyah, style: item, hijri: Hijri.text(for: .now, offset: hijriOffset))
+                            .foregroundStyle(.white).frame(height: 72).padding(12)
+                            .plate(22)
+                        Text(item.title).font(.subheadline.weight(.semibold))
+                    }
+                    .accessibilityElement(children: .combine)
                 }
             }
         }
+    }
+}
+
+private struct HowTo: View {
+    let text: String
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "plus.app").font(.title2).foregroundStyle(Color.mintAccent)
+            Text(text).font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(16)
+        .plate(20)
     }
 }
 
 /// Ash-Sharh 94:6, short enough for each style.
 private let sampleAyah = Quran.ayah(surah: 94, number: 6) ?? Quran.all[0]
 
-struct StyleButton<Card: View>: View {
-    let title: String
-    let selected: Bool
-    let action: () -> Void
-    @ViewBuilder let card: Card
+// MARK: - More
+
+/// A coloured picture, as in the rows of the settings.
+private struct Tile: View {
+    let icon: String
+    let color: UInt32
     var body: some View {
-        Button {
-            action()
-            WidgetCenter.shared.reloadAllTimelines()
-        } label: {
-            VStack(spacing: 7) {
-                card
-                Label(title, systemImage: selected ? "checkmark.circle.fill" : "circle")
-                    .font(.subheadline.weight(selected ? .semibold : .regular)).lineLimit(1).minimumScaleFactor(0.7)
-                    .foregroundStyle(selected ? Color.mintAccent : .white)
-            }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? .isSelected : [])
+        Image(systemName: icon).font(.system(size: 16, weight: .semibold)).foregroundStyle(.white)
+            .frame(width: 34, height: 34)
+            .background(rgb(color).gradient, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
     }
 }
 
-// MARK: - More
+/// Choices side by side, the chosen one in mint like the rest of the app.
+struct Segments: View {
+    let items: [(String, String)]
+    @Binding var chosen: String
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(items, id: \.0) { id, title in
+                Button { withAnimation(.snappy) { chosen = id } } label: {
+                    Text(title).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity, minHeight: 36)
+                        .foregroundStyle(id == chosen ? Color.deepInk : .white)
+                        .background(id == chosen ? Color.mintAccent : .clear, in: Capsule())
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(id == chosen ? .isSelected : [])
+            }
+        }
+        .padding(3)
+        .background(.black.opacity(0.2), in: Capsule())
+    }
+}
 
 struct MoreView: View {
     @AppStorage(Key.language, store: SharedStore.defaults) private var language = Language.ku
     @AppStorage(Key.minutes, store: SharedStore.defaults) private var minutes = 10
-    @AppStorage(Key.font, store: SharedStore.defaults) private var font = AyahFont.quran
     @AppStorage(Key.textSize, store: SharedStore.defaults) private var textSize = 1.0
     @AppStorage(Key.showHijri, store: SharedStore.defaults) private var showHijri = false
     @AppStorage(Key.hijriOffset, store: SharedStore.defaults) private var hijriOffset = 0
@@ -584,72 +615,119 @@ struct MoreView: View {
     @AppStorage(Key.turning) private var turning = "book"
     @AppStorage(Key.readerScale) private var readerScale = 1.0
     @EnvironmentObject private var library: Library
+    @EnvironmentObject private var player: Player
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section(tr("language")) {
-                    Picker(tr("language"), selection: $language) { ForEach(Language.allCases) { Text($0.title).tag($0) } }.pickerStyle(.segmented)
-                }
-                Section(tr("look")) {
-                    Picker(tr("look"), selection: $look) {
-                        Text(tr("auto")).tag("auto")
-                        Text(tr("light")).tag("light")
-                        Text(tr("dark")).tag("dark")
+            ScrollView {
+                VStack(spacing: 14) {
+                    card {
+                        head("globe", 0x3A86D8, "language")
+                        Segments(items: Language.allCases.map { ($0.rawValue, $0.title) },
+                                 chosen: Binding(get: { language.rawValue }, set: { language = Language(rawValue: $0) ?? .ku }))
                     }
-                    .pickerStyle(.segmented)
-                }
-                Section(tr("reading")) {
-                    Picker(tr("turning"), selection: $turning) {
-                        Text(tr("book")).tag("book")
-                        Text(tr("slide")).tag("slide")
+                    card {
+                        head("sun.max.fill", 0xE39A45, "look")
+                        Segments(items: [("auto", tr("auto")), ("light", tr("light")), ("dark", tr("dark"))], chosen: $look)
                     }
-                    ScaleSlider(scale: $readerScale)
-                    NavigationLink(tr("audio")) {
-                        AudioOptions(ayah: Quran.pageStarts[max(library.lastPage, 1) - 1])
-                            .scrollContentBackground(.hidden).background { Backdrop() }.navigationTitle(tr("audio")).navigationBarTitleDisplayMode(.inline)
+                    card {
+                        head("book.fill", 0x1FAE86, "turning")
+                        Segments(items: [("book", tr("book")), ("slide", tr("slide"))], chosen: $turning)
+                        line
+                        ScaleSlider(scale: $readerScale)
+                    }
+                    card {
+                        row("speaker.wave.2.fill", 0xDD6F73, tr("audio"), player.title) {
+                            AudioOptions(ayah: Quran.pageStarts[max(library.lastPage, 1) - 1]).navigationTitle(tr("audio")).navigationBarTitleDisplayMode(.inline)
+                        }
+                        line
+                        row("doc.richtext.fill", 0xE39A45, tr("pageStyle")) { screen("pageStyle") { PageStylePicker().padding(16) } }
+                        line
+                        row("character.book.closed.fill", 0x1FAE86, tr("books")) { BooksView() }
+                        line
+                        row("circle.dotted", 0x3A86D8, tr("tasbih")) { TasbihView() }
+                    }
+                    card {
+                        row("square.grid.2x2.fill", 0x29A6B8, tr("widgetsHome")) { screen("widgetsHome") { ScrollView { HomeStyles().padding(16) } } }
+                        line
+                        row("lock.fill", 0x3A86D8, tr("widgetsLock")) { screen("widgetsLock") { ScrollView { LockStyles().padding(16) } } }
+                        // Only where the app can reach the widgets
+                        if SharedStore.reachesWidgets {
+                            line
+                            HStack {
+                                Text(tr("timer"))
+                                Spacer()
+                                Picker("", selection: $minutes) { ForEach(Interval.choices, id: \.self) { Text(say(Interval.title($0))).tag($0) } }.labelsHidden()
+                            }
+                        }
+                    }
+                    card {
+                        Toggle(isOn: $showHijri) { head("moon.stars.fill", 0x5B6FD6, "hijri") }
+                        HStack {
+                            Text(Hijri.text(for: .now, offset: hijriOffset)).font(.subheadline).foregroundStyle(.white.opacity(0.75))
+                            Spacer()
+                            Stepper(tr("adjust"), value: $hijriOffset, in: -2...2).labelsHidden()
+                        }
+                    }
+                    card {
+                        row("info", 0x7A8794, tr("about")) { AboutView() }
                     }
                 }
-                Section {
-                    NavigationLink(tr("pageStyle")) { screen("pageStyle") { PageStylePicker().padding(16) } }
-                    NavigationLink(tr("books")) { BooksView() }
-                    NavigationLink(tr("tasbih")) { TasbihView() }
-                }
-                Section {
-                    NavigationLink(tr("homeScreen")) { screen("homeScreen") { ScrollView { HomeStylePicker().padding(16) } } }
-                    NavigationLink(tr("lockScreen")) { screen("lockScreen") { ScrollView { LockStylePicker().padding(16) } } }
-                    Picker(tr("timer"), selection: $minutes) { ForEach(Interval.choices, id: \.self) { Text(Interval.title($0)).tag($0) } }
-                    Picker(tr("font"), selection: $font) { ForEach(AyahFont.allCases) { Text($0.title).tag($0) } }
-                    Picker(tr("textSize"), selection: $textSize) {
-                        Text(tr("small")).tag(0.85)
-                        Text(tr("normal")).tag(1.0)
-                        Text(tr("large")).tag(1.2)
-                    }
-                } header: { Text(tr("widgets")) } footer: { Text(tr(SharedStore.reachesWidgets ? "widgetHint" : "noSharing")) }
-                Section(tr("hijri")) {
-                    Toggle(tr("hijri"), isOn: $showHijri)
-                    Stepper(say("\(tr("adjust")): \(hijriOffset < 0 ? "−" : "")\(num(abs(hijriOffset)))"), value: $hijriOffset, in: -2...2)
-                    Text(Hijri.text(for: .now, offset: hijriOffset))
-                }
-                Section(tr("about")) {
-                    Link("Tanzil Quran Text · tanzil.net", destination: URL(string: "https://tanzil.net")!)
-                    Link("مجمع الملك فهد لطباعة المصحف الشريف", destination: URL(string: "https://qurancomplex.gov.sa")!)
-                    Link("EveryAyah.com", destination: URL(string: "https://everyayah.com")!)
-                    Link("Amiri Quran", destination: URL(string: "https://github.com/aliftype/amiri")!)
-                    Link("OpenITI · المكتبة الشاملة", destination: URL(string: "https://github.com/OpenITI")!)
-                    Link("Quranic Arabic Corpus", destination: URL(string: "https://corpus.quran.com")!)
-                    Link("غابة الجذور", destination: URL(string: "https://github.com/hsnsalhi/roots")!)
-                }
+                .padding(16)
             }
-            .scrollContentBackground(.hidden)
             .background { Backdrop() }
             .navigationTitle(tr("more"))
         }
-        .onChange(of: "\(minutes)\(font.rawValue)\(textSize)\(showHijri)\(hijriOffset)") { WidgetCenter.shared.reloadAllTimelines() }
+        .tint(Color.mintAccent)
+        .onChange(of: "\(minutes)\(textSize)\(showHijri)\(hijriOffset)") { WidgetCenter.shared.reloadAllTimelines() }
     }
 
+    private var line: some View { Rectangle().fill(.white.opacity(0.14)).frame(height: 1) }
+    private func card<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 12) { content() }.padding(16).frame(maxWidth: .infinity).plate(26)
+    }
+    private func head(_ icon: String, _ color: UInt32, _ title: String) -> some View {
+        HStack(spacing: 12) {
+            Tile(icon: icon, color: color)
+            Text(tr(title)).font(.headline)
+        }
+    }
+    private func row<Target: View>(_ icon: String, _ color: UInt32, _ title: String, _ value: String = "", @ViewBuilder to target: @escaping () -> Target) -> some View {
+        NavigationLink(destination: target) {
+            HStack(spacing: 12) {
+                Tile(icon: icon, color: color)
+                Text(title).font(.headline)
+                Spacer(minLength: 8)
+                Text(value).font(.subheadline).foregroundStyle(Color.mintAccent).lineLimit(1)
+                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.5))
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
     private func screen<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         content().background { Backdrop() }.navigationTitle(tr(title)).navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+struct AboutView: View {
+    var body: some View {
+        Form {
+            Section {
+                Link("Tanzil Quran Text · tanzil.net", destination: URL(string: "https://tanzil.net")!)
+                Link("مجمع الملك فهد لطباعة المصحف الشريف", destination: URL(string: "https://qurancomplex.gov.sa")!)
+                Link("EveryAyah.com", destination: URL(string: "https://everyayah.com")!)
+                Link("Amiri Quran", destination: URL(string: "https://github.com/aliftype/amiri")!)
+                Link("OpenITI · المكتبة الشاملة", destination: URL(string: "https://github.com/OpenITI")!)
+                Link("Quranic Arabic Corpus", destination: URL(string: "https://corpus.quran.com")!)
+                Link("غابة الجذور", destination: URL(string: "https://github.com/hsnsalhi/roots")!)
+            }
+            .listRowBackground(Color.white.opacity(0.1))
+        }
+        .scrollContentBackground(.hidden)
+        .background { Backdrop() }
+        .navigationTitle(tr("about"))
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
@@ -667,6 +745,7 @@ struct BooksView: View {
                     }
                 }
             } header: { Text(tr("booksHint")) }
+            .listRowBackground(Color.white.opacity(0.1))
         }
         .scrollContentBackground(.hidden)
         .background { Backdrop() }
