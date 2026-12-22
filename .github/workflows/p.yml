@@ -1,0 +1,30 @@
+name: Probe
+on: {push: {branches: [probe]}}
+permissions: {contents: write}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir o; cd o
+          curl -sL -m 60 https://everyayah.com/data/recitations.js > rec.js
+          for r in MaherAlMuaiqly128kbps Maher_AlMuaiqly_64kbps; do echo "$r $(curl -s -o /dev/null -m 20 -w '%{http_code} %{size_download}' https://everyayah.com/data/$r/002282.mp3)"; done > r.txt
+          # is every ayah there?
+          python3 - <<'P' > all.txt
+          import urllib.request,concurrent.futures as c
+          n=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6]
+          R="Alafasy_64kbps Husary_64kbps Minshawy_Murattal_128kbps Abdul_Basit_Murattal_64kbps Abdurrahmaan_As-Sudais_64kbps MaherAlMuaiqly128kbps Ghamadi_40kbps Abu_Bakr_Ash-Shaatree_64kbps Yasser_Ad-Dussary_128kbps Husary_Muallim_128kbps".split()
+          # the last ayah of each surah, enough to see that a set is whole
+          def h(u):
+              for _ in range(3):
+                  try:
+                      r=urllib.request.urlopen(urllib.request.Request(u,method='HEAD',headers={'User-Agent':'curl/8'}),timeout=30);return int(r.headers.get('Content-Length',0))
+                  except urllib.error.HTTPError as e:return -e.code
+                  except Exception:pass
+              return -1
+          for r in R:
+              with c.ThreadPoolExecutor(6) as x:z=list(x.map(lambda s:(s[0],h(f'https://everyayah.com/data/{r}/{s[0]:03d}{s[1]:03d}.mp3')),enumerate(n,1)))
+              print(r,'missing',[a for a in z if a[1]<2000])
+          P
+          git init -q -b probe-out; git add .; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm o
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-out
