@@ -76,10 +76,7 @@ struct IndexView: View {
         let plain = Search.plain(query), latin = query.lowercased()
         let digits = query.map { c in c.wholeNumberValue.map(String.init) ?? String(c) }.joined()
         let numbers = digits.split(whereSeparator: { ":：-/".contains($0) }).compactMap { Int($0.trimmingCharacters(in: .whitespaces)) }
-        let surahs = (1...114).filter { s in
-            (!plain.isEmpty && Search.plain(Quran.surahNames[s - 1]).contains(plain))
-                || (latin.count > 1 && Quran.surahs[s - 1].latin.lowercased().contains(latin)) || numbers == [s]
-        }
+        let surahs = (1...114).filter { matches($0, plain: plain, latin: latin, numbers: numbers) }
         if numbers.count == 2, let ayah = Quran.ayah(surah: numbers[0], number: numbers[1]) { ayahRow(ayah.id) }
         if numbers.count == 1, (1...Quran.pageCount).contains(numbers[0]) {
             row(numbers[0], "\(tr("page")) \(num(numbers[0]))", Quran.all[Quran.pageStarts[numbers[0] - 1] - 1].surahTitle, numbers[0]) {
@@ -89,6 +86,12 @@ struct IndexView: View {
         ForEach(surahs, id: \.self) { surahRow($0) }
         ForEach(found, id: \.self) { ayahRow($0) }
         if surahs.isEmpty && found.isEmpty && numbers.isEmpty { Text(tr("noResults")).foregroundStyle(.secondary).padding(.top, 20) }
+    }
+
+    private func matches(_ surah: Int, plain: String, latin: String, numbers: [Int]) -> Bool {
+        if numbers.count == 1 && numbers[0] == surah { return true }
+        if !plain.isEmpty && Search.plain(Quran.surahNames[surah - 1]).contains(plain) { return true }
+        return latin.count > 1 && Quran.surahs[surah - 1].latin.lowercased().contains(latin)
     }
 
     private func surahRow(_ surah: Int) -> some View {

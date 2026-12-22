@@ -48,19 +48,19 @@ struct LockConfiguration: WidgetConfigurationIntent {
 
 // MARK: - Timelines
 
-struct Entry<Item>: TimelineEntry {
+struct Shown<Item>: TimelineEntry {
     let date: Date
     let item: Item
     let settings: AppSettings
 }
 
-private func makeEntries<Item>(_ list: [Item], _ settings: AppSettings, all: Bool) -> [Entry<Item>] {
+private func makeEntries<Item>(_ list: [Item], _ settings: AppSettings, all: Bool) -> [Shown<Item>] {
     let now = Date()
     let first = Quran.slot(at: now, minutes: settings.minutes)
     // Up to 12 hours ahead, 72 pictures at most, and always a few of them
     let count = all ? min(72, max(3, 720 / settings.minutes)) : 1
     return (0..<count).map { step in
-        Entry(date: step == 0 ? now : Quran.start(of: first + step, minutes: settings.minutes),
+        Shown(date: step == 0 ? now : Quran.start(of: first + step, minutes: settings.minutes),
               item: Quran.pick(list, slot: first + step + settings.skip), settings: settings)
     }
 }
@@ -86,51 +86,51 @@ extension CardSize {
 }
 
 struct HomeAyahProvider: AppIntentTimelineProvider {
-    private func entries(_ configuration: HomeConfiguration?, _ family: WidgetFamily, all: Bool) -> [Entry<Ayah>] {
+    private func entries(_ configuration: HomeConfiguration?, _ family: WidgetFamily, all: Bool) -> [Shown<Ayah>] {
         let settings = homeSettings(configuration)
         return makeEntries(Quran.shuffled(limit: settings.homeStyle.limit(CardSize(family))), settings, all: all)
     }
-    func placeholder(in context: Context) -> Entry<Ayah> { entries(nil, context.family, all: false)[0] }
-    func snapshot(for configuration: HomeConfiguration, in context: Context) async -> Entry<Ayah> {
+    func placeholder(in context: Context) -> Shown<Ayah> { entries(nil, context.family, all: false)[0] }
+    func snapshot(for configuration: HomeConfiguration, in context: Context) async -> Shown<Ayah> {
         entries(configuration, context.family, all: false)[0]
     }
-    func timeline(for configuration: HomeConfiguration, in context: Context) async -> Timeline<Entry<Ayah>> {
+    func timeline(for configuration: HomeConfiguration, in context: Context) async -> Timeline<Shown<Ayah>> {
         Timeline(entries: entries(configuration, context.family, all: true), policy: .atEnd)
     }
 }
 
 struct HomeWordProvider: AppIntentTimelineProvider {
-    private func entries(_ configuration: HomeConfiguration?, _ family: WidgetFamily, all: Bool) -> [Entry<QuranWord>] {
+    private func entries(_ configuration: HomeConfiguration?, _ family: WidgetFamily, all: Bool) -> [Shown<QuranWord>] {
         makeEntries(Quran.shuffledWords(limit: family == .systemSmall ? 32 : .max), homeSettings(configuration), all: all)
     }
-    func placeholder(in context: Context) -> Entry<QuranWord> { entries(nil, context.family, all: false)[0] }
-    func snapshot(for configuration: HomeConfiguration, in context: Context) async -> Entry<QuranWord> {
+    func placeholder(in context: Context) -> Shown<QuranWord> { entries(nil, context.family, all: false)[0] }
+    func snapshot(for configuration: HomeConfiguration, in context: Context) async -> Shown<QuranWord> {
         entries(configuration, context.family, all: false)[0]
     }
-    func timeline(for configuration: HomeConfiguration, in context: Context) async -> Timeline<Entry<QuranWord>> {
+    func timeline(for configuration: HomeConfiguration, in context: Context) async -> Timeline<Shown<QuranWord>> {
         Timeline(entries: entries(configuration, context.family, all: true), policy: .atEnd)
     }
 }
 
 struct LockAyahProvider: AppIntentTimelineProvider {
-    private func entries(_ configuration: LockConfiguration?, all: Bool) -> [Entry<Ayah>] {
+    private func entries(_ configuration: LockConfiguration?, all: Bool) -> [Shown<Ayah>] {
         let settings = lockSettings(configuration)
         return makeEntries(Quran.shuffled(limit: settings.lockStyle.limit), settings, all: all)
     }
-    func placeholder(in context: Context) -> Entry<Ayah> { entries(nil, all: false)[0] }
-    func snapshot(for configuration: LockConfiguration, in context: Context) async -> Entry<Ayah> { entries(configuration, all: false)[0] }
-    func timeline(for configuration: LockConfiguration, in context: Context) async -> Timeline<Entry<Ayah>> {
+    func placeholder(in context: Context) -> Shown<Ayah> { entries(nil, all: false)[0] }
+    func snapshot(for configuration: LockConfiguration, in context: Context) async -> Shown<Ayah> { entries(configuration, all: false)[0] }
+    func timeline(for configuration: LockConfiguration, in context: Context) async -> Timeline<Shown<Ayah>> {
         Timeline(entries: entries(configuration, all: true), policy: .atEnd)
     }
 }
 
 struct LockWordProvider: AppIntentTimelineProvider {
-    private func entries(_ configuration: LockConfiguration?, all: Bool) -> [Entry<QuranWord>] {
+    private func entries(_ configuration: LockConfiguration?, all: Bool) -> [Shown<QuranWord>] {
         makeEntries(Quran.shuffledWords(limit: 34), lockSettings(configuration), all: all)
     }
-    func placeholder(in context: Context) -> Entry<QuranWord> { entries(nil, all: false)[0] }
-    func snapshot(for configuration: LockConfiguration, in context: Context) async -> Entry<QuranWord> { entries(configuration, all: false)[0] }
-    func timeline(for configuration: LockConfiguration, in context: Context) async -> Timeline<Entry<QuranWord>> {
+    func placeholder(in context: Context) -> Shown<QuranWord> { entries(nil, all: false)[0] }
+    func snapshot(for configuration: LockConfiguration, in context: Context) async -> Shown<QuranWord> { entries(configuration, all: false)[0] }
+    func timeline(for configuration: LockConfiguration, in context: Context) async -> Timeline<Shown<QuranWord>> {
         Timeline(entries: entries(configuration, all: true), policy: .atEnd)
     }
 }
@@ -139,7 +139,7 @@ struct LockWordProvider: AppIntentTimelineProvider {
 
 struct HomeAyahView: View {
     @Environment(\.widgetFamily) private var family
-    let entry: Entry<Ayah>
+    let entry: Shown<Ayah>
     var body: some View {
         let s = entry.settings
         HomeCard(ayah: entry.item, style: s.homeStyle, size: CardSize(family), font: s.font, textSize: s.textSize,
@@ -151,7 +151,7 @@ struct HomeAyahView: View {
 
 struct HomeWordView: View {
     @Environment(\.widgetFamily) private var family
-    let entry: Entry<QuranWord>
+    let entry: Shown<QuranWord>
     var body: some View {
         let style = entry.settings.homeStyle
         WordCard(word: entry.item, style: style, size: CardSize(family))
@@ -162,7 +162,7 @@ struct HomeWordView: View {
 
 struct LockAyahView: View {
     @Environment(\.widgetFamily) private var family
-    let entry: Entry<Ayah>
+    let entry: Shown<Ayah>
     private func hijri(_ format: String = "d MMMM y") -> String {
         Hijri.text(for: entry.date, offset: entry.settings.hijriOffset, format: format)
     }
@@ -192,7 +192,7 @@ struct LockAyahView: View {
 
 struct LockWordView: View {
     @Environment(\.widgetFamily) private var family
-    let entry: Entry<QuranWord>
+    let entry: Shown<QuranWord>
     var body: some View {
         Group {
             if family == .accessoryInline {
