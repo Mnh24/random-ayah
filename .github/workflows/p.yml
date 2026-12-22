@@ -6,12 +6,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          mkdir o; cd o
-          UA="QuranAppResearch/1.0 (https://github.com/Mnh24/random-ayah)"
-          curl -sL -m 60 -A "$UA" -o free.mp3 "https://upload.wikimedia.org/wikipedia/commons/7/7d/The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3"
-          curl -sL -m 60 -A "$UA" -o azan.ogg "https://upload.wikimedia.org/wikipedia/commons/8/86/Azan.ogg"
-          curl -sL -A "$UA" "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3" > freepage.html
-          curl -sL -A "$UA" "https://aladhan.com/islamic-calendar" -o /dev/null
+          mkdir o; swiftc pt/Prayer.swift pt/main.swift -o t > o/build.txt 2>&1 && ./t pt/cities.txt pt/prayer.bin > o/out.txt 2>&1 || true
+          cd o
+          for u in "Mecca,SA,4" "Istanbul,TR,13" "London,GB,3" "Stockholm,SE,3" "Berlin,DE,3" "New%20York,US,2" "Sydney,AU,3" "Cairo,EG,5" "Tehran,IR,7" "Diyarbakir,TR,13" "Damascus,SY,3" "Paris,FR,12" "Jakarta,ID,20"; do IFS=, read c k m <<< "$u"; for d in 22-12-2026 28-03-2027 21-06-2027; do echo "$c $d $(curl -s -m 20 "https://api.aladhan.com/v1/timingsByCity/$d?city=$c&country=$k&method=$m&latitudeAdjustmentMethod=3" | python3 -c "import json,sys;t=json.load(sys.stdin)['data']['timings'];print(' | '.join(t[x] for x in ('Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha')))")"; done; done > api.txt
           git init -q -b probe-out; git add .; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm o
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-out
