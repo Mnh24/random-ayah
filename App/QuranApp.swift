@@ -1,8 +1,10 @@
 import SwiftUI
+import UserNotifications
 
 @main
 struct QuranApp: App {
     init() {
+        UNUserNotificationCenter.current().delegate = Notify.shared
         // Version 2.1 brings the Uthmani page as the standard, once also for those who had chosen another
         let key = "uthmaniIsStandard"
         guard !UserDefaults.standard.bool(forKey: key) else { return }
@@ -16,6 +18,7 @@ struct QuranApp: App {
     }()
     var body: some Scene {
         WindowGroup { RootView() }
+            .backgroundTask(.appRefresh(Notify.refill)) { await Notify.planNow() }
     }
 }
 
@@ -87,6 +90,8 @@ final class Router: ObservableObject {
     @Published var tab = 0
     @Published var reader: ReaderTarget?
     @Published var root: Int?
+    /// The pages that are open in the Daily tab.
+    @Published var daily: [DailyPage] = []
 
     func open(ayah: Int) { reader = ReaderTarget(page: Quran.page(of: ayah), ayah: ayah) }
     func open(url: URL) {
@@ -95,8 +100,11 @@ final class Router: ObservableObject {
             open(ayah: value)
         } else if url.host() == "root", Dictionary9.roots.indices.contains(value) {
             reader = nil
-            tab = 2
+            tab = 3
             root = value
+        } else if url.host() == "daily" {
+            reader = nil
+            tab = 2
         }
     }
 }
@@ -107,11 +115,13 @@ struct RootView: View {
     @StateObject private var theme = Theme()
     @StateObject private var player = Player()
     @StateObject private var downloads = Downloads()
+    @StateObject private var prayer = PrayerStore()
+    @StateObject private var zikr = ZikrStore()
     @Environment(\.scenePhase) private var phase
     @AppStorage(Key.look, store: SharedStore.defaults) private var look = "auto"
     @AppStorage(Key.language, store: SharedStore.defaults) private var language = Language.ku
     @AppStorage(Key.welcomed) private var welcomed = false
-    /// Only for taking pictures of the app in tests: "tab2", "page293", "welcome1" or "root524".
+    /// Only for taking pictures of the app in tests: "tab3", "page293", "welcome1", "root524" or "dailyqibla".
     private let shot = UserDefaults.standard.string(forKey: "shot") ?? ""
 
     var body: some View {
@@ -128,7 +138,16 @@ struct RootView: View {
         .environmentObject(theme)
         .environmentObject(player)
         .environmentObject(downloads)
-        .onChange(of: phase) { theme.update() }
+        .environmentObject(prayer)
+        .environmentObject(zikr)
+        .onChange(of: phase) {
+            theme.update()
+            if phase == .active { Notify.plan() }
+        }
+        .onChange(of: language) {
+            Courier.send()
+            Notify.plan()
+        }
         .onChange(of: look) { theme.update() }
         .environment(\.layoutDirection, language.isRTL ? .rightToLeft : .leftToRight)
         .preferredColorScheme(.dark)
@@ -137,6 +156,12 @@ struct RootView: View {
         .onAppear {
             QuranApp.ready
             Courier.send()
+            Notify.shared.onOpen = { ayah in
+                if let ayah { router.open(ayah: ayah) } else {
+                    router.reader = nil
+                    router.tab = 2
+                }
+            }
             prepareShot()
         }
     }
@@ -145,8 +170,8 @@ struct RootView: View {
         TabView(selection: $router.tab) {
             IndexView().tabItem { Label(tr("quran"), systemImage: "book") }.tag(0)
             KhatmView().tabItem { Label(tr("khatm"), systemImage: "checkmark.circle") }.tag(1)
-            DictionaryView().tabItem { Label(tr("dictionary"), systemImage: "text.book.closed") }.tag(2)
-            AyahView().tabItem { Label(tr("ayah"), systemImage: "sparkle") }.tag(3)
+            DailyView().tabItem { Label(tr("daily"), systemImage: "moon.stars") }.tag(2)
+            DictionaryView().tabItem { Label(tr("dictionary"), systemImage: "text.book.closed") }.tag(3)
             MoreView().tabItem { Label(tr("more"), systemImage: "gearshape") }.tag(4)
         }
         .fullScreenCover(item: $router.reader) { target in
@@ -162,6 +187,7 @@ struct RootView: View {
 
     private func prepareShot() {
         let number = Int(shot.filter(\.isNumber)) ?? 0
+        if !shot.isEmpty && !shot.hasSuffix("new") && prayer.place == nil { prayer.place = .erbil }
         if shot.hasPrefix("tab") {
             router.tab = number
             if number == 1 {
@@ -173,8 +199,12 @@ struct RootView: View {
                 if shot.hasSuffix("play") { player.play(from: Quran.pageStarts[number - 1] + 2) }
             }
         } else if shot.hasPrefix("root") {
-            router.tab = 2
+            router.tab = 3
             router.root = number
+        } else if shot.hasPrefix("daily") {
+            router.tab = 2
+            let pages: [String: DailyPage] = ["zikr": .zikr(.morning), "sleep": .zikr(.sleep), "qibla": .qibla, "tasbih": .tasbih, "reminders": .reminders, "cities": .cities, "minutes": .minutes]
+            if let page = pages[String(shot.dropFirst(5))] { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { router.daily = [page] } }
         }
     }
 }

@@ -225,6 +225,7 @@ struct QuranWidgets: WidgetBundle {
 }
 struct HomeWidgets: WidgetBundle {
     var body: some Widget {
+        PrayerWidget()
         HomeAyahWidget<Noor>()
         HomeAyahWidget<Hilal>()
         HomeAyahWidget<Mihrab>()

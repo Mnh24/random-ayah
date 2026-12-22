@@ -4,11 +4,14 @@ A Quran app for iPhone in Kurdish (Sorani), Arabic and English. It works offline
 
 - 604 mushaf pages with the exact lines of the Madinah mushaf (1423 AH), and five more decorated styles
 - Pages turn like a book, a ribbon marks the reading place, letters grow like in an e-book, and there is a dark mode
-- Ten reciters: listen ayah by ayah, repeat, sleep timer, and downloads for offline
+- Daily tab: prayer times, adhan and reminders, qibla compass, tasbih, and adhkar for the morning, the evening, after prayer and before sleep
+- Short adhkar or ayat that show at the top of the screen now and then
+- The meaning of each ayah in Kurdish, Arabic or English
+- 25 reciters: listen ayah by ayah, repeat, sleep timer, and downloads for offline
 - Search, saved ayat, copy and a memorizing test
 - Khatm tracker with a daily part and reminders
 - Nine classical Arabic dictionaries: tap a word to read them
-- Home Screen and Lock Screen widgets with an ayah or a word and its meaning
+- Home Screen and Lock Screen widgets with an ayah, a word and its meaning, or the next prayer
 
 In the decorated styles lines can break in other places than in print.
 
@@ -26,3 +29,8 @@ Every push builds an unsigned IPA under **Actions > Build IPA**. Sign and instal
 - Word roots: Quranic Arabic Corpus v0.4 by Kais Dukes, https://corpus.quran.com, through https://github.com/mustafa0x/quran-morphology, GNU GPL.
 - Dictionaries: classical texts digitized by المكتبة الشاملة and OpenITI (https://github.com/OpenITI, CC BY-NC-SA 4.0, not for commercial use), matched to roots by https://github.com/hsnsalhi/roots.
 - Page starts: https://www.npmjs.com/package/quran-meta
+- Meanings of the ayat: https://quranenc.com, unchanged. Kurdish: Muhammad Salih Bamoki, v1.1.1. Arabic: التفسير الميسر. English: Rowwad Translation Center, v1.0.22.
+- Adhkar: Hisn al-Muslim through https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB and HisnElMuslim (MIT), with missing vowel signs added and ayat from the Tanzil text.
+- Prayer times of the cities of Kurdistan and Iraq: official tables through https://github.com/Abdulla090/imanikurd (MIT). Where a table was missing or faulty, it was worked out from the one of the nearest large city. Other places are calculated with the method of their country.
+- City names: https://github.com/lvinist/sajda (MIT)
+- Adhan: recited by Aaqib Azeez, uploaded by Atcovi to Wikimedia Commons, CC0.

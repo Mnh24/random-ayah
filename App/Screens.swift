@@ -76,6 +76,9 @@ struct IndexView: View {
             }
             .buttonStyle(.plain)
         }
+        if part == 0 {
+            card { row("sparkle", 0x5B6FD6, tr("ayahForYou")) { AyahView().navigationTitle(tr("ayahForYou")).navigationBarTitleDisplayMode(.inline) } }
+        }
         // Each part is a list of its own. In one list the rows of the surahs stayed when the juz were chosen.
         switch part {
         case 0: LazyVStack(spacing: 10) { ForEach(1...114, id: \.self) { surahRow($0) } }.id("surahs")
@@ -357,7 +360,7 @@ struct AyahView: View {
             .frame(maxHeight: .infinity)
             if let word { Button {
                 router.root = word.root
-                router.tab = 2
+                router.tab = 3
             } label: {
                 HStack(spacing: 14) {
                     Text(word.text).font(AyahFont.quran.font(size: 24)).foregroundStyle(Color.mintAccent)
@@ -515,9 +518,21 @@ struct PageStylePicker: View {
 
 /// The Home Screen widgets, and how to add one.
 struct HomeStyles: View {
+    private let prayerSample: PrayerNow = {
+        let s = AppSettings.load()
+        return PrayerNow(date: .now, place: s.place ?? .erbil, offsets: s.offsets, hijriOffset: s.hijriOffset)
+    }()
     var body: some View {
         VStack(spacing: 18) {
             HowTo(text: tr("howHome"))
+            VStack(spacing: 8) {
+                PrayerCard(now: prayerSample, wide: true)
+                    .frame(height: 158)
+                    .background { SkyView(now: prayerSample, showsArc: false) }
+                    .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                Text(tr("prayerWidget")).font(.subheadline.weight(.semibold))
+                if !SharedStore.reachesWidgets { Text(tr("prayerWidgetHint")).font(.footnote).foregroundStyle(.white.opacity(0.7)).multilineTextAlignment(.center) }
+            }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 145), spacing: 14)], spacing: 18) {
                 ForEach(HomeStyle.allCases) { item in
                     VStack(spacing: 8) {
@@ -572,13 +587,14 @@ private let sampleAyah = Quran.ayah(surah: 94, number: 6) ?? Quran.all[0]
 // MARK: - More
 
 /// A coloured picture, as in the rows of the settings.
-private struct Tile: View {
+struct Tile: View {
     let icon: String
     let color: UInt32
+    var size: CGFloat = 34
     var body: some View {
-        Image(systemName: icon).font(.system(size: 16, weight: .semibold)).foregroundStyle(.white)
-            .frame(width: 34, height: 34)
-            .background(rgb(color).gradient, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+        Image(systemName: icon).font(.system(size: size * 0.47, weight: .semibold)).foregroundStyle(.white)
+            .frame(width: size, height: size)
+            .background(rgb(color).gradient, in: RoundedRectangle(cornerRadius: size * 0.32, style: .continuous))
     }
 }
 
@@ -644,8 +660,6 @@ struct MoreView: View {
                         row("doc.richtext.fill", 0xE39A45, tr("pageStyle")) { screen("pageStyle") { PageStylePicker().padding(16) } }
                         line
                         row("character.book.closed.fill", 0x1FAE86, tr("books")) { BooksView() }
-                        line
-                        row("circle.dotted", 0x3A86D8, tr("tasbih")) { TasbihView() }
                     }
                     card {
                         row("square.grid.2x2.fill", 0x29A6B8, tr("widgetsHome")) { screen("widgetsHome") { ScrollView { HomeStyles().padding(16) } } }
@@ -678,23 +692,26 @@ struct MoreView: View {
             .navigationTitle(tr("more"))
         }
         .tint(Color.mintAccent)
-        .onChange(of: "\(minutes)\(textSize)\(showHijri)\(hijriOffset)") {
+        .onChange(of: "\(minutes)\(textSize)\(showHijri)\(hijriOffset)\(language.rawValue)") {
             Courier.send()
             WidgetCenter.shared.reloadAllTimelines()
         }
     }
+}
 
-    private var line: some View { Rectangle().fill(.white.opacity(0.14)).frame(height: 1) }
-    private func card<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+// The glass cards of the settings, for all screens with choices
+extension View {
+    var line: some View { Rectangle().fill(.white.opacity(0.14)).frame(height: 1) }
+    func card<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 12) { content() }.padding(16).frame(maxWidth: .infinity).plate(26)
     }
-    private func head(_ icon: String, _ color: UInt32, _ title: String) -> some View {
+    func head(_ icon: String, _ color: UInt32, _ title: String) -> some View {
         HStack(spacing: 12) {
             Tile(icon: icon, color: color)
             Text(tr(title)).font(.headline)
         }
     }
-    private func row<Target: View>(_ icon: String, _ color: UInt32, _ title: String, _ value: String = "", @ViewBuilder to target: @escaping () -> Target) -> some View {
+    func row<Target: View>(_ icon: String, _ color: UInt32, _ title: String, _ value: String = "", @ViewBuilder to target: @escaping () -> Target) -> some View {
         NavigationLink(destination: target) {
             HStack(spacing: 12) {
                 Tile(icon: icon, color: color)
@@ -707,7 +724,7 @@ struct MoreView: View {
         }
         .buttonStyle(.plain)
     }
-    private func screen<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+    func screen<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         content().background { Backdrop() }.navigationTitle(tr(title)).navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -719,6 +736,10 @@ struct AboutView: View {
                 Link("Tanzil Quran Text · tanzil.net", destination: URL(string: "https://tanzil.net")!)
                 Link("مجمع الملك فهد لطباعة المصحف الشريف", destination: URL(string: "https://qurancomplex.gov.sa")!)
                 Link("EveryAyah.com", destination: URL(string: "https://everyayah.com")!)
+                Link("QuranEnc.com · تفسیری باموکی 1.1.1 · التفسير الميسر · Rowwad 1.0.22", destination: URL(string: "https://quranenc.com")!)
+                Link("حصن المسلم · Seen-Arabic", destination: URL(string: "https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB")!)
+                Link("کاتەکانی بانگ · imanikurd", destination: URL(string: "https://github.com/Abdulla090/imanikurd")!)
+                Link("الأذان: عاقب عزيز · Wikimedia Commons · CC0", destination: URL(string: "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3")!)
                 Link("Amiri Quran", destination: URL(string: "https://github.com/aliftype/amiri")!)
                 Link("OpenITI · المكتبة الشاملة", destination: URL(string: "https://github.com/OpenITI")!)
                 Link("Quranic Arabic Corpus", destination: URL(string: "https://corpus.quran.com")!)

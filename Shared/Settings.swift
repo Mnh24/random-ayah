@@ -53,13 +53,17 @@ enum Courier {
         return SecItemCopyMatching(search as CFDictionary, &result) == errSecSuccess ? result as? Data : nil
     }
 
-    private struct Parcel: Codable { var minutes: Int, textSize: Double, showHijri: Bool, hijriOffset: Int }
+    private struct Parcel: Codable {
+        var minutes: Int, textSize: Double, showHijri: Bool, hijriOffset: Int
+        var language: String?, place: Place?, offsets: [Int]?
+    }
 
     /// In the app, after each change.
     static func send() {
         guard SharedStore.groupID == nil else { return }
         let s = AppSettings.load()
-        if let data = try? JSONEncoder().encode(Parcel(minutes: s.minutes, textSize: s.textSize, showHijri: s.showHijri, hijriOffset: s.hijriOffset)) {
+        if let data = try? JSONEncoder().encode(Parcel(minutes: s.minutes, textSize: s.textSize, showHijri: s.showHijri, hijriOffset: s.hijriOffset,
+                                                         language: Language.current.rawValue, place: s.place, offsets: s.offsets)) {
             write("settings", data)
         }
     }
@@ -76,6 +80,10 @@ enum Courier {
         s.textSize = parcel.textSize
         s.showHijri = parcel.showHijri
         s.hijriOffset = parcel.hijriOffset
+        s.place = parcel.place
+        s.offsets = parcel.offsets ?? []
+        // The words of the widgets follow the language of the app
+        if let language = parcel.language, language != Language.current.rawValue { SharedStore.defaults.set(language, forKey: Key.language) }
         return s
     }
 }
@@ -85,6 +93,7 @@ enum Key {
     static let language = "language", pageStyle = "pageStyle", hiddenBooks = "hiddenBooks", welcomed = "welcomed"
     static let textSize = "textSize", showHijri = "showHijri", hijriOffset = "hijriOffset", skip = "skip"
     static let look = "look", turning = "turning", readerScale = "readerScale"
+    static let place = "place", offsets = "prayerOffsets"
 }
 
 enum Interval {
@@ -118,6 +127,9 @@ struct AppSettings {
     var showHijri = false
     var hijriOffset = 0
     var skip = 0
+    /// The city of the prayer times. Nil until one is chosen.
+    var place: Place?
+    var offsets: [Int] = []
 
     static func load(from store: UserDefaults = SharedStore.defaults) -> AppSettings {
         var settings = AppSettings()
@@ -129,6 +141,8 @@ struct AppSettings {
         settings.showHijri = store.bool(forKey: Key.showHijri)
         settings.hijriOffset = store.integer(forKey: Key.hijriOffset)
         settings.skip = store.integer(forKey: Key.skip)
+        settings.place = store.data(forKey: Key.place).flatMap { try? JSONDecoder().decode(Place.self, from: $0) }
+        settings.offsets = store.array(forKey: Key.offsets) as? [Int] ?? []
         return settings
     }
 }

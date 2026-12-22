@@ -162,7 +162,7 @@ struct ReaderView: View {
             }
             .environmentObject(library)
             .environmentObject(theme)
-            .presentationDetents([.height(360), .large])
+            .presentationDetents([.height(500), .large])
             .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showsText) { textOptions }
@@ -265,7 +265,7 @@ struct WordSheet: View {
         let word = selection.word.flatMap { tokens.indices.contains($0) ? String(tokens[$0]) : nil }
         let root = selection.word.flatMap { Dictionary9.root(ofWord: $0, ayah: selection.ayah) }
         NavigationStack {
-            VStack(spacing: 14) {
+            ScrollView { VStack(spacing: 14) {
                 HStack(alignment: .center) {
                     Text(word ?? ayah.surahTitle).font(word == nil ? .title2.bold() : AyahFont.quran.font(size: 30)).lineLimit(1)
                     Spacer()
@@ -288,6 +288,7 @@ struct WordSheet: View {
                 } else if word != nil {
                     Text(tr("noRoot")).font(.subheadline).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
                 }
+                MeaningCard(ayah: selection.ayah)
                 HStack(spacing: 10) {
                     action("play.fill", tr("listen"), run: onListen)
                     action(copied ? "checkmark" : "doc.on.doc", tr(copied ? "copied" : "copy")) {
@@ -298,10 +299,9 @@ struct WordSheet: View {
                     ShareLink(item: ayah.shareText) { label("square.and.arrow.up", tr("share")) }.buttonStyle(.plain)
                 }
                 Text(ayah.reference).font(.footnote).foregroundStyle(.secondary)
-                Spacer(minLength: 0)
             }
             .padding(20)
-            .padding(.top, 8)
+            .padding(.top, 8) }
             .toolbar(.hidden, for: .navigationBar)
         }
     }
