@@ -8,19 +8,10 @@ jobs:
     steps:
       - run: |
           mkdir o; cd o
-          curl -s -m 30 https://quranenc.com/api/v1/translations/list | python3 -c "import json,sys;[print(json.dumps(t,ensure_ascii=False)) for t in json.load(sys.stdin)['translations'] if t['key'] in ('kurdish_bamoki','kurdish_salahuddin','arabic_moyassar','english_rwwad','english_saheeh')]" > list.txt
-          for k in kurdish_bamoki arabic_moyassar english_rwwad english_saheeh; do for s in $(seq 114); do for t in 1 2 3; do curl -s -m 40 -o $k-$s.json https://quranenc.com/api/v1/translation/sura/$k/$s && python3 -c "import json;json.load(open('$k-$s.json'))" 2>/dev/null && break; sleep 1; done; done; done
-          python3 - <<'P'
-          import json,os
-          for k in ('kurdish_bamoki','arabic_moyassar','english_rwwad','english_saheeh'):
-              r=[]
-              for s in range(1,115):
-                  try:r+=[[int(x['sura']),int(x['aya']),x['translation'],x.get('footnotes')] for x in json.load(open(f'{k}-{s}.json'))['result']]
-                  except Exception as e:print(k,s,e)
-              json.dump(r,open(k+'.json','w'),ensure_ascii=False);print(k,len(r))
-          P
-          rm -f *-*.json
-          for i in 1 2 3 4 5 6 7 8 9 10 11; do curl -s -m 20 -o /dev/null -w "a$i %{http_code} %{size_download}\n" https://cdn.aladhan.com/audio/adhans/a$i.mp3; done > adhans.txt
-          curl -s "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=adhan%20filetype:audio&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&format=json" -A "QuranApp/1.0" > commons.json
+          UA="QuranAppResearch/1.0 (https://github.com/Mnh24/random-ayah)"
+          for q in adhan azan athan "call to prayer" "Category:Adhan" "Islamic call to prayer"; do curl -sG -A "$UA" "https://commons.wikimedia.org/w/api.php" --data-urlencode "action=query" --data-urlencode "generator=search" --data-urlencode "gsrsearch=$q filetype:audio" --data-urlencode "gsrnamespace=6" --data-urlencode "gsrlimit=40" --data-urlencode "prop=imageinfo" --data-urlencode "iiprop=url|size|extmetadata" --data-urlencode "format=json" > "c-$(echo $q | tr -dc a-zA-Z).json"; sleep 2; done
+          curl -sL -m 30 -A "$UA" https://aladhan.com/adhans > adhans.html || true
+          curl -sL -m 30 -A "$UA" https://aladhan.com/download-adhans > adhans2.html || true
+          curl -sL -m 30 -A "$UA" https://aladhan.com/terms-and-conditions > terms.html || true
           git init -q -b probe-out; git add .; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm o
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-out
