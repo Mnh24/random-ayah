@@ -2,20 +2,26 @@ import SwiftUI
 import UIKit
 
 enum PageStyle: String, CaseIterable, Identifiable {
-    case royal, garden, lapis, rose, night
+    case uthmani, royal, garden, lapis, rose, night
     var id: String { rawValue }
     var title: String { tr(rawValue) }
 
     private func pick(_ royal: UInt32, _ garden: UInt32, _ lapis: UInt32, _ rose: UInt32, _ night: UInt32) -> UIColor {
         let hex: UInt32
         switch self {
-        case .royal: hex = royal
+        case .uthmani, .royal: hex = royal
         case .garden: hex = garden
         case .lapis: hex = lapis
         case .rose: hex = rose
         case .night: hex = night
         }
         return UIColor(red: CGFloat(hex >> 16 & 255) / 255, green: CGFloat(hex >> 8 & 255) / 255, blue: CGFloat(hex & 255) / 255, alpha: 1)
+    }
+    /// The framed styles have one dark look; the Uthmani page has its own.
+    func shown(dark: Bool) -> PageStyle { dark && self != .uthmani ? .night : self }
+    func pagePaper(dark: Bool) -> UIColor { self == .uthmani ? UthmaniColors(dark: dark).paper : shown(dark: dark).paper }
+    func pageAccent(dark: Bool) -> UIColor {
+        self == .uthmani ? (dark ? UIColor(rgb(0xD8C3A0)) : UIColor(rgb(0x7A5230))) : shown(dark: dark).accent
     }
     var paper: UIColor { pick(0xFBF0D6, 0xFFFBF1, 0xFFFDF6, 0xFFF8F3, 0x0E1A1F) }
     var ink: UIColor { pick(0x1C160C, 0x1D1A14, 0x171A22, 0x2A1A19, 0xF3EAD6) }
@@ -264,6 +270,7 @@ struct PageText: UIViewRepresentable {
     let selected: Selection?
     let hidden: Bool
     let shown: Set<Int>
+    var scale: CGFloat = 1
     let onTap: (Selection) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator() }
@@ -283,7 +290,9 @@ struct PageText: UIViewRepresentable {
 
     func updateUIView(_ view: UITextView, context: Context) {
         context.coordinator.onTap = onTap
-        let size = PageLayout.fontSize(page: page, box: box)
+        let size = PageLayout.fontSize(page: page, box: box) * max(1, scale)
+        view.isScrollEnabled = scale > 1
+        view.clipsToBounds = scale > 1
         let text = PageLayout.text(page: page, size: size, width: box.width, style: style, selected: selected, hidden: hidden, shown: shown)
         view.attributedText = text
         let free = box.height - PageLayout.height(text, width: box.width)
@@ -316,6 +325,8 @@ struct MushafPage: View {
     var hidden = false
     var shown: Set<Int> = []
     var showsHead = true
+    var scale: CGFloat = 1
+    var ribbon = false
     var onTap: (Selection) -> Void = { _ in }
 
     var body: some View {
@@ -335,7 +346,7 @@ struct MushafPage: View {
                 let box = CGSize(width: max(40, geo.size.width - 2 * inset), height: max(40, geo.size.height - 2 * inset))
                 ZStack {
                     if let frame = FramePainter.image(style, size: geo.size, wide: wide) { Image(uiImage: frame) }
-                    PageText(page: page, box: box, style: style, selected: selected, hidden: hidden, shown: shown, onTap: onTap)
+                    PageText(page: page, box: box, style: style, selected: selected, hidden: hidden, shown: shown, scale: scale, onTap: onTap)
                         .frame(width: box.width, height: box.height)
                 }
                 .frame(width: geo.size.width, height: geo.size.height)
@@ -346,5 +357,30 @@ struct MushafPage: View {
         .foregroundStyle(Color(uiColor: style == .royal ? UIColor(red: 0.48, green: 0.32, blue: 0.06, alpha: 1) : style.accent))
         .environment(\.layoutDirection, .rightToLeft)
         .background(Color(uiColor: style.paper))
+        .overlay(alignment: .topLeading) { if ribbon { Ribbon().frame(width: 11, height: 58).padding(.leading, 14) } }
+    }
+}
+
+/// A page in any style.
+struct AnyPage: View {
+    let page: Int
+    let style: PageStyle
+    let dark: Bool
+    var scale: CGFloat = 1
+    var selected: Selection?
+    var hidden = false
+    var shown: Set<Int> = []
+    var showsHead = true
+    var ribbon = false
+    var onTap: (Selection) -> Void = { _ in }
+
+    var body: some View {
+        if style == .uthmani {
+            UthmaniPage(page: page, dark: dark, scale: scale, selected: selected, hidden: hidden, shown: shown, ribbon: ribbon, onTap: onTap)
+        } else {
+            MushafPage(page: page, style: style.shown(dark: dark), selected: selected, hidden: hidden, shown: shown,
+                       showsHead: showsHead, scale: scale, ribbon: ribbon, onTap: onTap)
+                .padding(.horizontal, showsHead ? 8 : 0)
+        }
     }
 }

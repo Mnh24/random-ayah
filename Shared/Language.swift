@@ -14,6 +14,9 @@ enum Language: String, CaseIterable, Identifiable {
 /// A number in the digits of the app's language.
 func num(_ value: Int) -> String { Language.current == .en ? String(value) : arabicDigits(value) }
 
+/// Keeps numbers and words of one sentence in the order of the language.
+func say(_ text: String) -> String { Language.current.isRTL ? "\u{2067}\(text)\u{2069}" : text }
+
 func tr(_ key: String) -> String {
     guard let row = texts[key] else { return key }
     switch Language.current {
@@ -31,8 +34,8 @@ private let texts: [String: (String, String, String)] = [
     "ayah": ("ئایەت", "آية", "Ayah"),
     "more": ("زیاتر", "المزيد", "More"),
     // Index
-    "search": ("گەڕان: سوورەت، ئایەت، لاپەڕە یان ٢:٢٥٥", "ابحث: سورة، آية، صفحة أو ٢:٢٥٥", "Search surah, ayah, page or 2:255"),
-    "surah": ("سوورەت", "السور", "Surah"),
+    "search": ("گەڕان لە قورئان", "ابحث في القرآن", "Search the Quran"),
+    "surah": ("سورەت", "السور", "Surah"),
     "juz": ("جوز", "الأجزاء", "Juz"),
     "juzOne": ("جوزی", "الجزء", "Juz"),
     "saved": ("پاشەکەوتکراو", "المحفوظات", "Saved"),
@@ -72,9 +75,9 @@ private let texts: [String: (String, String, String)] = [
     "aboutPages": ("نزیکەی", "حوالي", "About"),
     "perDay": ("لاپەڕە لە ڕۆژێکدا", "صفحة في اليوم", "pages a day"),
     "reminder": ("بیرخستنەوەی ڕۆژانە", "تذكير يومي", "Daily reminder"),
-    "kahf": ("سوورەتی کەهف لە ڕۆژی هەینی", "سورة الكهف يوم الجمعة", "Surah Al-Kahf on Friday"),
+    "kahf": ("سورەتی کەهف لە ڕۆژی هەینی", "سورة الكهف يوم الجمعة", "Surah Al-Kahf on Friday"),
     "reminderBody": ("کاتی خوێندنی قورئانە", "حان وقت قراءة القرآن", "It is time to read the Quran"),
-    "kahfBody": ("ئەمڕۆ هەینییە، سوورەتی کەهف بخوێنە", "اليوم الجمعة، اقرأ سورة الكهف", "It is Friday: read Surah Al-Kahf"),
+    "kahfBody": ("ئەمڕۆ هەینییە، سورەتی کەهف بخوێنە", "اليوم الجمعة، اقرأ سورة الكهف", "It is Friday: read Surah Al-Kahf"),
     // Dictionary
     "searchWord": ("گەڕان بۆ وشەیەکی قورئان", "ابحث عن كلمة من القرآن", "Search a word of the Quran"),
     "all": ("هەموو", "الكل", "All"),
@@ -105,8 +108,8 @@ private let texts: [String: (String, String, String)] = [
     "tasbih": ("تەسبیح", "التسبيح", "Tasbih"),
     "reset": ("سفرکردنەوە", "تصفير", "Reset"),
     "about": ("دەربارە", "حول التطبيق", "About"),
-    "widgetHint": ("بۆ ئەوەی ویجێتێک شێوازی خۆی هەبێت، دەستی لەسەر ڕابگرە و Edit Widget هەڵبژێرە", "لتخصيص ويدجت واحد، اضغط عليه مطولًا ثم اختر Edit Widget", "To give one widget its own style, touch and hold it, then tap Edit Widget"),
-    "noSharing": ("ئەم وەشانە ناتوانێت ڕێکخستنەکان بگەیەنێتە ویجێتەکان. دەست لەسەر ویجێتەکە ڕابگرە و لە Edit Widget هەڵیبژێرە", "لا تصل الإعدادات إلى الويدجت في هذه النسخة. اضغط على الويدجت مطولًا واختر من Edit Widget", "This copy can't pass settings to the widgets. Touch and hold a widget and choose in Edit Widget"),
+    "widgetHint": ("ئەگەر ویجێتێک بە خۆڵەمێشی مایەوە، لایبە و دووبارە زیادی بکە", "إذا بقي الويدجت رماديًا فاحذفه ثم أضفه من جديد", "If a widget stays gray, remove it and add it again"),
+    "noSharing": ("ئەم وەشانە ناتوانێت ڕێکخستنەکان بگەیەنێتە ویجێتەکان، بۆیە شێوازی سەرەتایی بەکاردەهێنن", "لا تصل الإعدادات إلى الويدجت في هذه النسخة، لذلك تظهر بالشكل الأساسي", "This copy can't pass settings to the widgets, so they show the standard style"),
     "minutes": ("خولەک", "دقيقة", "minutes"),
     "hours": ("کاتژمێر", "ساعة", "hours"),
     "everyDay": ("ڕۆژێک", "يوم", "Day"),
@@ -122,13 +125,49 @@ private let texts: [String: (String, String, String)] = [
     "start": ("دەستپێکردن", "ابدأ", "Start"),
     "notNow": ("ئێستا نا", "ليس الآن", "Not now"),
     "changeLater": ("دەتوانیت دواتر بیگۆڕیت", "يمكنك تغييره لاحقًا", "You can change this later"),
+    // Reading place, pages and colors
+    "place": ("شوێنی خوێندنەوە", "موضع القراءة", "Reading place"),
+    "setPlace": ("دانانی نیشانە لێرە", "ضع العلامة هنا", "Mark this page"),
+    "removePlace": ("لابردنی نیشانە", "أزل العلامة", "Remove the mark"),
+    "turning": ("هەڵدانەوەی لاپەڕە", "تقليب الصفحات", "Turning pages"),
+    "book": ("وەک کتێب", "مثل الكتاب", "Like a book"),
+    "slide": ("خلیسکان", "انزلاق", "Slide"),
+    "look": ("ڕووکار", "المظهر", "Appearance"),
+    "auto": ("خۆکار", "تلقائي", "Automatic"),
+    "light": ("ڕووناک", "فاتح", "Light"),
+    "dark": ("تاریک", "داكن", "Dark"),
+    "reading": ("خوێندنەوە", "القراءة", "Reading"),
+    // Audio
+    "listen": ("گوێگرتن", "استماع", "Listen"),
+    "audio": ("دەنگ", "الصوت", "Audio"),
+    "pause": ("وەستان", "إيقاف مؤقت", "Pause"),
+    "previous": ("ئایەتی پێشوو", "الآية السابقة", "Previous ayah"),
+    "following": ("ئایەتی دواتر", "الآية التالية", "Next ayah"),
+    "reciter": ("قورئانخوێن", "القارئ", "Reciter"),
+    "playback": ("لێدان", "التشغيل", "Playback"),
+    "repeat": ("دووبارەکردنەوەی هەر ئایەتێک", "تكرار كل آية", "Repeat each ayah"),
+    "stopAt": ("وەستان لە", "التوقف عند", "Stop at"),
+    "endSurah": ("کۆتایی سورەت", "نهاية السورة", "End of the surah"),
+    "endJuz": ("کۆتایی جوز", "نهاية الجزء", "End of the juz"),
+    "noStop": ("مەوەستە", "لا يتوقف", "Don't stop"),
+    "speed": ("خێرایی", "السرعة", "Speed"),
+    "sleep": ("کاتی خەوتن", "مؤقت النوم", "Sleep timer"),
+    "off": ("کوژاوە", "مطفأ", "Off"),
+    "stop": ("وەستاندن", "إيقاف", "Stop"),
+    "download": ("داگرتن بۆ بێ ئینتەرنێت", "تنزيل للاستماع دون إنترنت", "Download for offline"),
+    "downloadHint": ("تا داگرتن تەواو دەبێت ئەپەکە بە کراوەیی بهێڵەرەوە. دەنگەکان لە everyayah.com ـەوەن", "أبقِ التطبيق مفتوحًا حتى يكتمل التنزيل. الصوت من everyayah.com", "Keep the app open until the download is done. Audio from everyayah.com"),
+    "downloadFailed": ("هەندێک ئایەت دانەگیران، دووبارە هەوڵبدەوە", "لم تُنزَّل بعض الآيات، حاول مرة أخرى", "Some ayat were not downloaded. Try again"),
+    "wholeQuran": ("هەموو قورئان", "القرآن كاملًا", "The whole Quran"),
+    "deleteAudio": ("سڕینەوەی دەنگەکان", "حذف الملفات الصوتية", "Delete the audio"),
+    "noInternet": ("ئینتەرنێت نییە", "لا يوجد اتصال بالإنترنت", "No internet connection"),
     // Styles
+    "uthmani": ("الرسم العثماني", "الرسم العثماني", "Uthmani"),
     "royal": ("شاهانە", "ملكي", "Royal"), "garden": ("باخچە", "حديقة", "Garden"), "lapis": ("لاجوەرد", "لازورد", "Lapis"),
     "rose": ("گوڵ", "وردي", "Rose"), "night": ("شەو", "ليل", "Night"), "glass": ("شووشە", "زجاج", "Glass"),
     "emerald": ("زمرود", "زمرد", "Emerald"), "paper": ("موسحەف", "مصحف", "Mushaf"), "gold": ("زێڕین", "ذهبي", "Gold"),
     "simple": ("سادە", "بسيط", "Simple"), "moon": ("هیلال", "هلال", "Crescent"), "dome": ("گومەز", "قبة", "Dome"),
     "arch": ("میحراب", "محراب", "Mihrab"), "andalus": ("ئەندەلوس", "أندلس", "Andalus"), "tile": ("کاشی", "زليج", "Tiles"),
-    "lantern": ("فانۆس", "فانوس", "Lantern"), "classic": ("ئایەت و سوورەت", "الآية والسورة", "Ayah and surah"),
+    "lantern": ("فانۆس", "فانوس", "Lantern"), "classic": ("ئایەت و سورەت", "الآية والسورة", "Ayah and surah"),
     "largeText": ("تەنها ئایەت", "الآية فقط", "Ayah only"), "boxed": ("چوارچێوە", "إطار", "Box"),
     "line": ("هێڵ", "خط جانبي", "Side line"), "date": ("بەرواری کۆچی", "التاريخ الهجري", "Hijri date")
 ]

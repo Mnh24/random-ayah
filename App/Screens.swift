@@ -14,13 +14,13 @@ struct IndexView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                LazyVStack(spacing: 10) {
+                VStack(spacing: 10) {
                     HStack {
                         Image(systemName: "magnifyingglass")
                         TextField(tr("search"), text: $query).autocorrectionDisabled()
                     }
                     .padding(.horizontal, 16).frame(height: 48).plate(24)
-                    if query.isEmpty { browse } else { results }
+                    if query.isEmpty { browse } else { LazyVStack(spacing: 10) { results } }
                 }
                 .padding(16)
             }
@@ -43,12 +43,29 @@ struct IndexView: View {
             Text(tr("saved")).tag(2)
         }
         .pickerStyle(.segmented)
-        if library.lastPage > 0 && part != 2 {
+        if library.ribbon > 0 && part != 2 {
+            Button { router.reader = ReaderTarget(page: library.ribbon) } label: {
+                HStack {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(tr("place")).font(.headline)
+                        Text(say("\(tr("page")) \(num(library.ribbon))")).font(.subheadline).opacity(0.9)
+                    }
+                    Spacer()
+                    Text(Quran.surahNames[Quran.all[Quran.pageStarts[library.ribbon - 1] - 1].surah - 1]).font(.title3.bold())
+                }
+                .foregroundStyle(.white)
+                .padding(16)
+                .modifier(RedGlass())
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+        if library.lastPage > 0 && library.lastPage != library.ribbon && part != 2 {
             Button { router.reader = ReaderTarget(page: library.lastPage) } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(tr("continue")).font(.caption)
-                        Text("\(tr("page")) \(num(library.lastPage))").font(.headline)
+                        Text(say("\(tr("page")) \(num(library.lastPage))")).font(.headline)
                     }
                     Spacer()
                     Text(Quran.surahNames[Quran.all[Quran.pageStarts[library.lastPage - 1] - 1].surah - 1]).font(.title3.bold())
@@ -59,16 +76,23 @@ struct IndexView: View {
             }
             .buttonStyle(.plain)
         }
+        // Each part is a list of its own. In one list the rows of the surahs stayed when the juz were chosen.
         switch part {
-        case 0: ForEach(1...114, id: \.self) { surahRow($0) }
+        case 0: LazyVStack(spacing: 10) { ForEach(1...114, id: \.self) { surahRow($0) } }.id("surahs")
         case 1:
-            ForEach(1...30, id: \.self) { juz in
-                let first = Quran.all[Quran.juzStarts[juz - 1] - 1]
-                row(juz, "\(tr("juzOne")) \(num(juz))", first.reference, Quran.page(of: first.id)) { router.open(ayah: first.id) }
+            LazyVStack(spacing: 10) {
+                ForEach(1...30, id: \.self) { juz in
+                    let first = Quran.all[Quran.juzStarts[juz - 1] - 1]
+                    row(juz, say("\(tr("juzOne")) \(num(juz))"), first.reference, Quran.page(of: first.id)) { router.open(ayah: first.id) }
+                }
             }
+            .id("juz")
         default:
-            if library.saved.isEmpty { Text(tr("noSaved")).foregroundStyle(.secondary).padding(.top, 40) }
-            ForEach(library.saved, id: \.self) { ayahRow($0) }
+            LazyVStack(spacing: 10) {
+                if library.saved.isEmpty { Text(tr("noSaved")).foregroundStyle(.secondary).padding(.top, 40) }
+                ForEach(library.saved, id: \.self) { ayahRow($0) }
+            }
+            .id("saved")
         }
     }
 
@@ -79,7 +103,7 @@ struct IndexView: View {
         let surahs = (1...114).filter { matches($0, plain: plain, latin: latin, numbers: numbers) }
         if numbers.count == 2, let ayah = Quran.ayah(surah: numbers[0], number: numbers[1]) { ayahRow(ayah.id) }
         if numbers.count == 1, (1...Quran.pageCount).contains(numbers[0]) {
-            row(numbers[0], "\(tr("page")) \(num(numbers[0]))", Quran.all[Quran.pageStarts[numbers[0] - 1] - 1].surahTitle, numbers[0]) {
+            row(numbers[0], say("\(tr("page")) \(num(numbers[0]))"), Quran.all[Quran.pageStarts[numbers[0] - 1] - 1].surahTitle, numbers[0]) {
                 router.reader = ReaderTarget(page: numbers[0])
             }
         }
@@ -97,7 +121,7 @@ struct IndexView: View {
     private func surahRow(_ surah: Int) -> some View {
         let info = Quran.surahs[surah - 1]
         return row(surah, Language.current == .en ? info.latin : Quran.surahNames[surah - 1],
-                   "\(tr(info.isMeccan ? "meccan" : "medinan")) · \(num(info.count)) \(tr("ayat"))", Quran.page(of: info.firstAyah)) {
+                   say("\(tr(info.isMeccan ? "meccan" : "medinan")) · \(num(info.count)) \(tr("ayat"))"), Quran.page(of: info.firstAyah)) {
             router.reader = ReaderTarget(page: Quran.page(of: info.firstAyah))
         }
     }
@@ -197,25 +221,25 @@ struct KhatmView: View {
                     Circle().trim(from: 0, to: khatm.share).stroke(Color.mintAccent, style: StrokeStyle(lineWidth: 16, lineCap: .round)).rotationEffect(.degrees(-90))
                     VStack(spacing: 2) {
                         Text("\(num(Int(khatm.share * 100)))٪").font(.system(size: 42, weight: .bold))
-                        Text("\(num(khatm.page)) \(tr("of")) \(num(Quran.pageCount)) \(tr("pages"))").font(.subheadline)
+                        Text(say("\(num(khatm.page)) \(tr("of")) \(num(Quran.pageCount)) \(tr("pages"))")).font(.subheadline)
                     }
                 }
                 .frame(width: 200, height: 200)
                 .padding(8)
-                Text("\(tr("day")) \(num(khatm.dayNumber)) \(tr("of")) \(num(khatm.days))")
+                Text(say("\(tr("day")) \(num(khatm.dayNumber)) \(tr("of")) \(num(khatm.days))"))
             }
             .frame(maxWidth: .infinity).padding(18).plate()
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    Text("\(tr("today")): \(tr("page")) \(num(khatm.todayFirst)) \(tr("to")) \(num(khatm.todayLast))").font(.headline)
+                    Text(say("\(tr("today")): \(tr("page")) \(num(khatm.todayFirst)) \(tr("to")) \(num(khatm.todayLast))")).font(.headline)
                     Spacer()
-                    if khatm.leftToday > 0 { Text("\(num(khatm.leftToday)) \(tr("left"))").foregroundStyle(Color.mintAccent) }
+                    if khatm.leftToday > 0 { Text(say("\(num(khatm.leftToday)) \(tr("left"))")).foregroundStyle(Color.mintAccent) }
                 }
                 if khatm.leftToday == 0 { Label(tr("doneToday"), systemImage: "checkmark.circle.fill").foregroundStyle(Color.mintAccent) }
-                MainButton(title: "\(tr("continueFrom")) \(num(min(khatm.page + 1, Quran.pageCount)))") {
+                MainButton(title: say("\(tr("continueFrom")) \(num(min(khatm.page + 1, Quran.pageCount)))")) {
                     router.reader = ReaderTarget(page: min(khatm.page + 1, Quran.pageCount), isKhatm: true)
                 }
-                Stepper("\(tr("readUpTo")) \(num(khatm.page))", value: Binding(get: { library.khatm?.page ?? 0 }, set: { library.khatm?.page = $0 }), in: 0...Quran.pageCount)
+                Stepper(say("\(tr("readUpTo")) \(num(khatm.page))"), value: Binding(get: { library.khatm?.page ?? 0 }, set: { library.khatm?.page = $0 }), in: 0...Quran.pageCount)
                     .font(.subheadline)
             }
             .padding(18).plate()
@@ -260,7 +284,7 @@ struct KhatmChoices: View {
         VStack(spacing: 12) {
             ForEach([30, 60, 15, 7], id: \.self) { days in
                 let pages = Int((Double(Quran.pageCount) / Double(days)).rounded(.up))
-                ChoiceRow(title: "\(num(days)) \(tr("days"))", detail: "\(tr("aboutPages")) \(num(pages)) \(tr("perDay"))", selected: chosen == days) { action(days) }
+                ChoiceRow(title: say("\(num(days)) \(tr("days"))"), detail: say("\(tr("aboutPages")) \(num(pages)) \(tr("perDay"))"), selected: chosen == days) { action(days) }
             }
         }
     }
@@ -304,36 +328,46 @@ struct AyahView: View {
     @AppStorage(Key.showHijri, store: SharedStore.defaults) private var showHijri = false
     @AppStorage(Key.hijriOffset, store: SharedStore.defaults) private var hijriOffset = 0
     private let ayat = Quran.shuffled()
-    private let words = Quran.shuffledWords()
+
+    /// A word of this ayah that has a meaning, another one at each change.
+    private func word(of ayah: Ayah, slot: Int) -> QuranWord? {
+        let tokens = ayah.text.split(separator: " ").filter(isWord)
+        let known = tokens.indices.compactMap { i in Dictionary9.root(ofWord: i, ayah: ayah.id).map { (i, $0) } }
+            .filter { !Dictionary9.roots[$0.1].gist.isEmpty }
+        guard !known.isEmpty else { return nil }
+        let (i, root) = Quran.pick(known, slot: slot)
+        return QuranWord(text: String(tokens[i]), root: root, meaning: Dictionary9.roots[root].gist, surah: ayah.surah, ayah: ayah.number)
+    }
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
             let slot = Quran.slot(at: context.date, minutes: minutes) + skip
-            page(Quran.pick(ayat, slot: slot), Quran.pick(words, slot: slot))
+            let ayah = Quran.pick(ayat, slot: slot)
+            page(ayah, word(of: ayah, slot: slot))
         }
         .background { Backdrop() }
     }
 
-    private func page(_ ayah: Ayah, _ word: QuranWord) -> some View {
+    private func page(_ ayah: Ayah, _ word: QuranWord?) -> some View {
         VStack(spacing: 14) {
             ViewThatFits(in: .vertical) {
                 card(ayah)
                 ScrollView { card(ayah) }
             }
             .frame(maxHeight: .infinity)
-            Button {
+            if let word { Button {
                 router.root = word.root
                 router.tab = 2
             } label: {
                 HStack(spacing: 14) {
                     Text(word.text).font(AyahFont.quran.font(size: 24)).foregroundStyle(Color.mintAccent)
-                    Text(word.meaning).font(.subheadline.weight(.medium)).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+                    Text(word.meaning).font(.subheadline.weight(.medium)).lineLimit(3).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .environment(\.layoutDirection, .rightToLeft)
                 .padding(.horizontal, 18).padding(.vertical, 4)
                 .plate(20)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.plain) }
             HStack(spacing: 10) {
                 Button { withAnimation { skip += 1 } } label: {
                     Label(tr("another"), systemImage: "shuffle").font(.headline).lineLimit(1).minimumScaleFactor(0.7)
@@ -437,18 +471,21 @@ struct WelcomeView: View {
 // MARK: - Pickers of styles
 
 struct PageStylePicker: View {
-    @AppStorage(Key.pageStyle, store: SharedStore.defaults) private var style = PageStyle.royal
+    @AppStorage(Key.pageStyle, store: SharedStore.defaults) private var style = PageStyle.uthmani
+    @EnvironmentObject private var theme: Theme
     var body: some View {
         VStack(spacing: 14) {
             preview(style, width: 340).frame(maxHeight: .infinity)
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 ForEach(PageStyle.allCases) { item in
                     Button { style = item } label: {
                         VStack(spacing: 6) {
                             preview(item, width: 340)
                             Text(item.title).font(.caption).lineLimit(1).minimumScaleFactor(0.7)
                         }
-                        .padding(4)
+                        .padding(3)
+                        // The pictures take no taps themselves, so the button needs a shape that does
+                        .contentShape(Rectangle())
                         .overlay(RoundedRectangle(cornerRadius: 10).stroke(item == style ? Color.mintAccent : .clear, lineWidth: 2.5))
                     }
                     .buttonStyle(.plain)
@@ -462,8 +499,8 @@ struct PageStylePicker: View {
     /// A real page, drawn at one size and made smaller.
     private func preview(_ item: PageStyle, width: CGFloat) -> some View {
         GeometryReader { geo in
-            let height = width * 1.72, scale = min(geo.size.width / width, geo.size.height / height)
-            MushafPage(page: 1, style: item, showsHead: false)
+            let height = width * (item == .uthmani ? 1.78 : 1.72), scale = min(geo.size.width / width, geo.size.height / height)
+            AnyPage(page: 1, style: item, dark: theme.dark, showsHead: false)
                 .frame(width: width, height: height)
                 .scaleEffect(scale)
                 .frame(width: width * scale, height: height * scale)
@@ -543,12 +580,35 @@ struct MoreView: View {
     @AppStorage(Key.textSize, store: SharedStore.defaults) private var textSize = 1.0
     @AppStorage(Key.showHijri, store: SharedStore.defaults) private var showHijri = false
     @AppStorage(Key.hijriOffset, store: SharedStore.defaults) private var hijriOffset = 0
+    @AppStorage(Key.look, store: SharedStore.defaults) private var look = "auto"
+    @AppStorage(Key.turning) private var turning = "book"
+    @AppStorage(Key.readerScale) private var readerScale = 1.0
+    @EnvironmentObject private var library: Library
 
     var body: some View {
         NavigationStack {
             Form {
                 Section(tr("language")) {
                     Picker(tr("language"), selection: $language) { ForEach(Language.allCases) { Text($0.title).tag($0) } }.pickerStyle(.segmented)
+                }
+                Section(tr("look")) {
+                    Picker(tr("look"), selection: $look) {
+                        Text(tr("auto")).tag("auto")
+                        Text(tr("light")).tag("light")
+                        Text(tr("dark")).tag("dark")
+                    }
+                    .pickerStyle(.segmented)
+                }
+                Section(tr("reading")) {
+                    Picker(tr("turning"), selection: $turning) {
+                        Text(tr("book")).tag("book")
+                        Text(tr("slide")).tag("slide")
+                    }
+                    ScaleSlider(scale: $readerScale)
+                    NavigationLink(tr("audio")) {
+                        AudioOptions(ayah: Quran.pageStarts[max(library.lastPage, 1) - 1])
+                            .scrollContentBackground(.hidden).background { Backdrop() }.navigationTitle(tr("audio")).navigationBarTitleDisplayMode(.inline)
+                    }
                 }
                 Section {
                     NavigationLink(tr("pageStyle")) { screen("pageStyle") { PageStylePicker().padding(16) } }
@@ -568,11 +628,13 @@ struct MoreView: View {
                 } header: { Text(tr("widgets")) } footer: { Text(tr(SharedStore.reachesWidgets ? "widgetHint" : "noSharing")) }
                 Section(tr("hijri")) {
                     Toggle(tr("hijri"), isOn: $showHijri)
-                    Stepper("\(tr("adjust")): \(hijriOffset < 0 ? "−" : "")\(num(abs(hijriOffset)))", value: $hijriOffset, in: -2...2)
+                    Stepper(say("\(tr("adjust")): \(hijriOffset < 0 ? "−" : "")\(num(abs(hijriOffset)))"), value: $hijriOffset, in: -2...2)
                     Text(Hijri.text(for: .now, offset: hijriOffset))
                 }
                 Section(tr("about")) {
                     Link("Tanzil Quran Text · tanzil.net", destination: URL(string: "https://tanzil.net")!)
+                    Link("مجمع الملك فهد لطباعة المصحف الشريف", destination: URL(string: "https://qurancomplex.gov.sa")!)
+                    Link("EveryAyah.com", destination: URL(string: "https://everyayah.com")!)
                     Link("Amiri Quran", destination: URL(string: "https://github.com/aliftype/amiri")!)
                     Link("OpenITI · المكتبة الشاملة", destination: URL(string: "https://github.com/OpenITI")!)
                     Link("Quranic Arabic Corpus", destination: URL(string: "https://corpus.quran.com")!)
@@ -640,5 +702,36 @@ struct TasbihView: View {
         .sensoryFeedback(.impact, trigger: count)
         .background { Backdrop() }
         .navigationTitle(tr("tasbih"))
+    }
+}
+
+/// The size of the Quran's letters, like in an e-book.
+struct ScaleSlider: View {
+    @Binding var scale: Double
+    var body: some View {
+        VStack(spacing: 6) {
+            HStack {
+                Text(tr("textSize"))
+                Spacer()
+                Text("\(num(Int((scale * 100).rounded())))٪").foregroundStyle(.tint)
+            }
+            HStack(spacing: 12) {
+                Text("أ").font(.system(size: 15, weight: .semibold))
+                Slider(value: $scale, in: 1...2.2, step: 0.1).accessibilityLabel(tr("textSize"))
+                Text("أ").font(.system(size: 28, weight: .semibold))
+            }
+        }
+    }
+}
+
+/// Soft red glass, for the reading place.
+struct RedGlass: ViewModifier {
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
+        if #available(iOS 26.0, *) {
+            content.glassEffect(.regular.tint(Color.softRed.opacity(0.75)).interactive(), in: shape)
+        } else {
+            content.background(Color.softRed.opacity(0.72), in: shape).overlay(shape.stroke(.white.opacity(0.35), lineWidth: 1))
+        }
     }
 }

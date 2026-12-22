@@ -7,6 +7,8 @@ final class ReaderModel: ObservableObject {
     @Published var testing = false { didSet { shown = [] } }
     @Published var shown: Set<Int> = []
     @Published var sheet: Selection?
+    /// The ayah that is heard now.
+    @Published var reading: Selection?
 
     init(page: Int, ayah: Int?) {
         self.page = min(max(page, 1), Quran.pageCount)
@@ -24,47 +26,71 @@ final class ReaderModel: ObservableObject {
 
 private struct LivePage: View {
     @ObservedObject var model: ReaderModel
+    @ObservedObject var library: Library
+    @ObservedObject var theme: Theme
     let page: Int
     let style: PageStyle
+    let scale: CGFloat
     var body: some View {
-        MushafPage(page: page, style: style, selected: model.selected, hidden: model.testing, shown: model.shown, onTap: model.tap)
-            .padding(.horizontal, 8)
+        AnyPage(page: page, style: style, dark: theme.dark, scale: scale, selected: model.selected ?? model.reading, hidden: model.testing,
+                shown: model.shown, ribbon: library.ribbon == page, onTap: model.tap)
     }
 }
 
-/// Turns pages like a mushaf: the next page comes from the left, in each language.
+/// Turns pages like a mushaf: bound on the right, and the next page comes from the left, in each language.
 private struct Pager: UIViewControllerRepresentable {
     @ObservedObject var model: ReaderModel
+    let library: Library
+    let theme: Theme
     let style: PageStyle
+    let scale: CGFloat
+    let curls: Bool
 
     final class Host: UIHostingController<LivePage> { var page = 1 }
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
     func makeUIViewController(context: Context) -> UIPageViewController {
-        let pager = UIPageViewController(transitionStyle: .scroll, navigationOrientation: .horizontal)
+        let pager = curls
+            ? UIPageViewController(transitionStyle: .pageCurl, navigationOrientation: .horizontal,
+                                   options: [.spineLocation: UIPageViewController.SpineLocation.max.rawValue])
+            : UIPageViewController(transitionStyle: .scroll, navigationOrientation: .horizontal)
         pager.view.semanticContentAttribute = .forceLeftToRight
         pager.dataSource = context.coordinator
         pager.delegate = context.coordinator
+        // A tap opens the word, so it must not turn the page
+        pager.gestureRecognizers.filter { $0 is UITapGestureRecognizer }.forEach { $0.isEnabled = false }
         pager.setViewControllers([context.coordinator.host(model.page)], direction: .forward, animated: false)
         return pager
     }
 
     func updateUIViewController(_ pager: UIPageViewController, context: Context) {
         context.coordinator.parent = self
-        if let host = pager.viewControllers?.first as? Host, host.page != model.page {
-            pager.setViewControllers([context.coordinator.host(model.page)], direction: .forward, animated: false)
+        guard let host = pager.viewControllers?.first as? Host else { return }
+        if host.page != model.page {
+            guard !context.coordinator.isTurning else { return }
+            let next = model.page == host.page + 1, near = abs(model.page - host.page) == 1
+            context.coordinator.isTurning = near
+            let coordinator = context.coordinator
+            pager.setViewControllers([coordinator.host(model.page)], direction: next ? .reverse : .forward, animated: near) { _ in coordinator.isTurning = false }
+        } else {
+            host.rootView = context.coordinator.view(host.page)
+            host.view.backgroundColor = style.pagePaper(dark: theme.dark)
         }
     }
 
     final class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
         var parent: Pager
+        var isTurning = false
         init(_ parent: Pager) { self.parent = parent }
 
+        func view(_ page: Int) -> LivePage {
+            LivePage(model: parent.model, library: parent.library, theme: parent.theme, page: page, style: parent.style, scale: parent.scale)
+        }
         func host(_ page: Int) -> Host {
-            let host = Host(rootView: LivePage(model: parent.model, page: page, style: parent.style))
+            let host = Host(rootView: view(page))
             host.page = page
-            host.view.backgroundColor = .clear
+            host.view.backgroundColor = parent.style.pagePaper(dark: parent.theme.dark)
             host.safeAreaRegions = []
             return host
         }
@@ -76,8 +102,10 @@ private struct Pager: UIViewControllerRepresentable {
             guard let page = (controller as? Host)?.page, page > 1 else { return nil }
             return host(page - 1)
         }
+        func pageViewController(_ pager: UIPageViewController, willTransitionTo pending: [UIViewController]) { isTurning = true }
         func pageViewController(_ pager: UIPageViewController, didFinishAnimating finished: Bool,
                                 previousViewControllers: [UIViewController], transitionCompleted completed: Bool) {
+            isTurning = false
             if completed, let host = pager.viewControllers?.first as? Host { parent.model.page = host.page }
         }
     }
@@ -87,8 +115,16 @@ struct ReaderView: View {
     let target: ReaderTarget
     @StateObject private var model: ReaderModel
     @EnvironmentObject private var library: Library
+    @EnvironmentObject private var theme: Theme
+    @EnvironmentObject private var player: Player
+    @EnvironmentObject private var downloads: Downloads
     @Environment(\.dismiss) private var dismiss
-    @AppStorage(Key.pageStyle, store: SharedStore.defaults) private var style = PageStyle.royal
+    @AppStorage(Key.pageStyle, store: SharedStore.defaults) private var style = PageStyle.uthmani
+    @AppStorage(Key.turning) private var turning = "book"
+    @AppStorage(Key.readerScale) private var scale = 1.0
+    @AppStorage(Key.look, store: SharedStore.defaults) private var look = "auto"
+    @State private var showsText = false
+    @State private var showsAudio = false
 
     init(target: ReaderTarget) {
         self.target = target
@@ -96,51 +132,120 @@ struct ReaderView: View {
     }
 
     var body: some View {
+        // Large letters scroll up and down inside a page, which goes with sliding and not with curling
+        let curls = turning == "book" && scale <= 1
         VStack(spacing: 2) {
-            HStack {
-                button("xmark", tr("close")) { dismiss() }
-                Spacer()
-                if model.testing {
-                    Text(tr("testHint")).font(.footnote.weight(.medium))
-                } else if target.isKhatm, let khatm = library.khatm {
-                    Text(khatm.leftToday == 0 ? tr("doneToday") : "\(tr("today")): \(num(khatm.leftToday)) \(tr("left"))").font(.footnote.weight(.semibold))
-                }
-                Spacer()
-                button(model.testing ? "eye" : "eye.slash", tr("test")) { model.testing.toggle() }
-            }
-            .padding(.horizontal, 14)
-            Pager(model: model, style: style)
+            bar
+            Pager(model: model, library: library, theme: theme, style: style, scale: scale, curls: curls)
+                .id(curls)
             if target.isKhatm && model.page == Quran.pageCount && library.khatm != nil {
                 Button {
                     library.finishKhatm()
                     dismiss()
                 } label: {
                     Text(tr("finish")).font(.headline).padding(.horizontal, 28).padding(.vertical, 12)
-                        .background(Color(uiColor: style.accent), in: Capsule())
-                        .foregroundStyle(Color(uiColor: style.paper))
+                        .background(Color(uiColor: style.pageAccent(dark: theme.dark)), in: Capsule())
+                        .foregroundStyle(Color(uiColor: style.pagePaper(dark: theme.dark)))
                 }
             }
+            if player.ayah != nil {
+                PlayerBar { showsAudio = true }.padding(.horizontal, 10).padding(.bottom, 4)
+            }
         }
-        .foregroundStyle(Color(uiColor: style.accent))
-        .background(Color(uiColor: style.paper).ignoresSafeArea())
+        .foregroundStyle(Color(uiColor: style.pageAccent(dark: theme.dark)))
+        .background(Color(uiColor: style.pagePaper(dark: theme.dark)).ignoresSafeArea())
         .statusBarHidden()
         .sheet(item: $model.sheet, onDismiss: { model.selected = nil }) { selection in
-            WordSheet(selection: selection)
-                .environmentObject(library)
-                .presentationDetents([.height(340), .large])
+            WordSheet(selection: selection) {
+                model.sheet = nil
+                player.play(from: selection.ayah)
+            }
+            .environmentObject(library)
+            .environmentObject(theme)
+            .presentationDetents([.height(360), .large])
+            .presentationDragIndicator(.visible)
+        }
+        .sheet(isPresented: $showsText) { textOptions }
+        .sheet(isPresented: $showsAudio) {
+            AudioOptions(ayah: player.ayah ?? Quran.pageStarts[model.page - 1])
+                .environmentObject(player)
+                .environmentObject(downloads)
+                .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }
-        .onAppear { library.lastPage = model.page }
+        .onAppear {
+            library.lastPage = model.page
+            follow()
+        }
+        .onChange(of: player.ayah) { follow() }
         .onChange(of: model.page) { old, new in
             library.lastPage = new
             if target.isKhatm, new == old + 1, let khatm = library.khatm, old == khatm.page + 1 { library.khatm?.page = old }
         }
     }
 
-    private func button(_ icon: String, _ label: String, action: @escaping () -> Void) -> some View {
+    /// Marks the ayah that is heard, and turns to its page.
+    private func follow() {
+        model.reading = player.ayah.map { Selection(ayah: $0, word: nil) }
+        if let ayah = player.ayah, player.isPlaying {
+            let page = Quran.page(of: ayah)
+            if page != model.page { model.page = page }
+        }
+    }
+
+    private var bar: some View {
+        HStack(spacing: 8) {
+            button("xmark", tr("close")) { dismiss() }
+            Spacer(minLength: 0)
+            if model.testing {
+                Text(tr("testHint")).font(.footnote.weight(.medium)).lineLimit(1).minimumScaleFactor(0.6)
+            } else if target.isKhatm, let khatm = library.khatm {
+                Text(khatm.leftToday == 0 ? tr("doneToday") : say("\(tr("today")): \(num(khatm.leftToday)) \(tr("left"))"))
+                    .font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6)
+            }
+            Spacer(minLength: 0)
+            button(player.isPlaying ? "pause.fill" : "play.fill", tr("listen")) {
+                if player.ayah == nil { player.play(from: Quran.pageStarts[model.page - 1]) } else { player.toggle() }
+            }
+            button(model.testing ? "eye" : "eye.slash", tr("test")) { model.testing.toggle() }
+            button("textformat.size", tr("textSize")) { showsText = true }
+            button(library.ribbon == model.page ? "bookmark.fill" : "bookmark", tr(library.ribbon == model.page ? "removePlace" : "setPlace"),
+                   color: library.ribbon == model.page ? .softRed : nil) {
+                library.ribbon = library.ribbon == model.page ? 0 : model.page
+            }
+        }
+        .padding(.horizontal, 12)
+        .sensoryFeedback(.impact, trigger: library.ribbon)
+    }
+
+    private var textOptions: some View {
+        VStack(spacing: 22) {
+            ScaleSlider(scale: $scale)
+            Picker(tr("look"), selection: $look) {
+                Text(tr("auto")).tag("auto")
+                Text(tr("light")).tag("light")
+                Text(tr("dark")).tag("dark")
+            }
+            .pickerStyle(.segmented)
+            Picker(tr("turning"), selection: $turning) {
+                Text(tr("book")).tag("book")
+                Text(tr("slide")).tag("slide")
+            }
+            .pickerStyle(.segmented)
+            .disabled(scale > 1)
+        }
+        .padding(24)
+        .onChange(of: look) { theme.update() }
+        .presentationDetents([.height(240)])
+        .presentationDragIndicator(.visible)
+        .presentationBackgroundInteraction(.enabled)
+    }
+
+    private func button(_ icon: String, _ label: String, color: Color? = nil, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: icon).font(.system(size: 15, weight: .semibold)).frame(width: 40, height: 40)
-                .background(Color(uiColor: style.accent).opacity(0.12), in: Circle())
+            Image(systemName: icon).font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
+                .foregroundStyle(color ?? Color(uiColor: style.pageAccent(dark: theme.dark)))
+                .background(Color(uiColor: style.pageAccent(dark: theme.dark)).opacity(0.12), in: Circle())
         }
         .accessibilityLabel(label)
     }
@@ -149,6 +254,7 @@ struct ReaderView: View {
 /// The word that was tapped, its short meaning, and what one can do with its ayah.
 struct WordSheet: View {
     let selection: Selection
+    let onListen: () -> Void
     @EnvironmentObject private var library: Library
     @State private var copied = false
 
@@ -162,7 +268,7 @@ struct WordSheet: View {
                 HStack(alignment: .center) {
                     Text(word ?? ayah.surahTitle).font(word == nil ? .title2.bold() : AyahFont.quran.font(size: 30)).lineLimit(1)
                     Spacer()
-                    if let root { Text("\(tr("root")): \(Dictionary9.spaced(root))").font(.subheadline).foregroundStyle(.secondary) }
+                    if let root { Text(say("\(tr("root")): \(Dictionary9.spaced(root))")).font(.subheadline).foregroundStyle(.secondary) }
                 }
                 if let root {
                     NavigationLink { EntryView(root: root, word: word) } label: {
@@ -182,6 +288,7 @@ struct WordSheet: View {
                     Text(tr("noRoot")).font(.subheadline).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
                 }
                 HStack(spacing: 10) {
+                    action("play.fill", tr("listen"), run: onListen)
                     action(copied ? "checkmark" : "doc.on.doc", tr(copied ? "copied" : "copy")) {
                         UIPasteboard.general.string = ayah.shareText
                         copied = true

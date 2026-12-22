@@ -2,6 +2,13 @@ import SwiftUI
 
 @main
 struct QuranApp: App {
+    init() {
+        // Version 2.1 brings the Uthmani page as the standard, once also for those who had chosen another
+        let key = "uthmaniIsStandard"
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        UserDefaults.standard.set(true, forKey: key)
+        SharedStore.defaults.set(PageStyle.uthmani.rawValue, forKey: Key.pageStyle)
+    }
     var body: some Scene {
         WindowGroup { RootView() }
     }
@@ -30,12 +37,15 @@ final class Library: ObservableObject {
     private let store = UserDefaults.standard
     @Published var saved: [Int] { didSet { store.set(saved, forKey: "saved") } }
     @Published var lastPage: Int { didSet { store.set(lastPage, forKey: "lastPage") } }
+    /// The page with the ribbon. 0 when there is none.
+    @Published var ribbon: Int { didSet { store.set(ribbon, forKey: "ribbon") } }
     @Published var khatm: Khatm? { didSet { store.set(try? JSONEncoder().encode(khatm), forKey: "khatm") } }
     @Published var finished: [Date] { didSet { store.set(finished, forKey: "finished") } }
 
     init() {
         saved = store.array(forKey: "saved") as? [Int] ?? []
         lastPage = store.integer(forKey: "lastPage")
+        ribbon = store.integer(forKey: "ribbon")
         khatm = store.data(forKey: "khatm").flatMap { try? JSONDecoder().decode(Khatm?.self, from: $0) } ?? nil
         finished = store.array(forKey: "finished") as? [Date] ?? []
     }
@@ -45,6 +55,19 @@ final class Library: ObservableObject {
     func finishKhatm() {
         finished.insert(.now, at: 0)
         khatm = nil
+    }
+}
+
+/// Light or dark, by the choice in the app or by the iPhone.
+final class Theme: ObservableObject {
+    @Published private(set) var dark = false
+    static func reads(_ look: String) -> Bool {
+        look == "dark" || (look != "light" && UIScreen.main.traitCollection.userInterfaceStyle == .dark)
+    }
+    init() { update() }
+    func update() {
+        let now = Theme.reads(SharedStore.defaults.string(forKey: Key.look) ?? "auto")
+        if now != dark { dark = now }
     }
 }
 
@@ -76,6 +99,11 @@ final class Router: ObservableObject {
 struct RootView: View {
     @StateObject private var library = Library()
     @StateObject private var router = Router()
+    @StateObject private var theme = Theme()
+    @StateObject private var player = Player()
+    @StateObject private var downloads = Downloads()
+    @Environment(\.scenePhase) private var phase
+    @AppStorage(Key.look, store: SharedStore.defaults) private var look = "auto"
     @AppStorage(Key.language, store: SharedStore.defaults) private var language = Language.ku
     @AppStorage(Key.welcomed) private var welcomed = false
     /// Only for taking pictures of the app in tests: "tab2", "page293", "welcome1" or "root524".
@@ -92,6 +120,11 @@ struct RootView: View {
         .id(language)
         .environmentObject(library)
         .environmentObject(router)
+        .environmentObject(theme)
+        .environmentObject(player)
+        .environmentObject(downloads)
+        .onChange(of: phase) { theme.update() }
+        .onChange(of: look) { theme.update() }
         .environment(\.layoutDirection, language.isRTL ? .rightToLeft : .leftToRight)
         .preferredColorScheme(.dark)
         .tint(Color.mintAccent)
@@ -103,7 +136,7 @@ struct RootView: View {
         TabView(selection: $router.tab) {
             IndexView().tabItem { Label(tr("quran"), systemImage: "book") }.tag(0)
             KhatmView().tabItem { Label(tr("khatm"), systemImage: "checkmark.circle") }.tag(1)
-            DictionaryView().tabItem { Label(tr("dictionary"), systemImage: "character.book.closed") }.tag(2)
+            DictionaryView().tabItem { Label(tr("dictionary"), systemImage: "text.book.closed") }.tag(2)
             AyahView().tabItem { Label(tr("ayah"), systemImage: "sparkle") }.tag(3)
             MoreView().tabItem { Label(tr("more"), systemImage: "gearshape") }.tag(4)
         }
@@ -111,6 +144,9 @@ struct RootView: View {
             ReaderView(target: target)
                 .environmentObject(library)
                 .environmentObject(router)
+                .environmentObject(theme)
+                .environmentObject(player)
+                .environmentObject(downloads)
                 .environment(\.layoutDirection, language.isRTL ? .rightToLeft : .leftToRight)
         }
     }
@@ -123,7 +159,10 @@ struct RootView: View {
                 library.khatm = Khatm(start: Calendar.current.date(byAdding: .day, value: -10, to: .now) ?? .now, days: 30, page: 212)
             }
         } else if shot.hasPrefix("page") {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { router.reader = ReaderTarget(page: number) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                router.reader = ReaderTarget(page: number, ayah: shot.hasSuffix("play") ? Quran.pageStarts[number - 1] + 2 : nil)
+                if shot.hasSuffix("play") { player.play(from: Quran.pageStarts[number - 1] + 2) }
+            }
         } else if shot.hasPrefix("root") {
             router.tab = 2
             router.root = number
@@ -159,12 +198,14 @@ extension View {
 }
 
 struct Backdrop: View {
+    @EnvironmentObject private var theme: Theme
     var body: some View {
+        let dark = theme.dark
         ZStack {
-            Color(red: 0.03, green: 0.12, blue: 0.13)
-            Circle().fill(Color(red: 0.05, green: 0.50, blue: 0.42))
+            dark ? Color(red: 0.01, green: 0.02, blue: 0.02) : Color(red: 0.03, green: 0.12, blue: 0.13)
+            Circle().fill(dark ? Color(red: 0.04, green: 0.20, blue: 0.16) : Color(red: 0.05, green: 0.50, blue: 0.42))
                 .frame(width: 360).blur(radius: 90).offset(x: -120, y: -240)
-            Circle().fill(Color(red: 0.10, green: 0.32, blue: 0.58))
+            Circle().fill(dark ? Color(red: 0.02, green: 0.05, blue: 0.09) : Color(red: 0.10, green: 0.32, blue: 0.58))
                 .frame(width: 380).blur(radius: 100).offset(x: 140, y: 260)
         }
         .ignoresSafeArea()

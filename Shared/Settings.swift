@@ -35,6 +35,7 @@ enum Key {
     static let minutes = "minutes", homeStyle = "homeStyle", lockStyle = "lockStyle", font = "font"
     static let language = "language", pageStyle = "pageStyle", hiddenBooks = "hiddenBooks", welcomed = "welcomed"
     static let textSize = "textSize", showHijri = "showHijri", hijriOffset = "hijriOffset", skip = "skip"
+    static let look = "look", turning = "turning", readerScale = "readerScale"
 }
 
 enum Interval {

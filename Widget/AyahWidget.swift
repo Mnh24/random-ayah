@@ -1,50 +1,5 @@
-import AppIntents
 import SwiftUI
 import WidgetKit
-
-// MARK: - Choices in "Edit Widget"
-
-enum IntervalChoice: String, AppEnum {
-    case app, m5, m10, m15, m30, m60, m180, m360, m720, m1440
-    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Change every"
-    static let caseDisplayRepresentations: [IntervalChoice: DisplayRepresentation] = [
-        .app: "Same as the app", .m5: "5 minutes", .m10: "10 minutes", .m15: "15 minutes", .m30: "30 minutes",
-        .m60: "1 hour", .m180: "3 hours", .m360: "6 hours", .m720: "12 hours", .m1440: "Every day"
-    ]
-    var minutes: Int? { Int(rawValue.dropFirst()) }
-}
-
-enum HomeStyleChoice: String, AppEnum {
-    case app, moon, dome, arch, andalus, tile, lantern, glass, emerald, night, paper, gold, simple
-    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Style"
-    static let caseDisplayRepresentations: [HomeStyleChoice: DisplayRepresentation] = [
-        .app: "Same as the app", .moon: "هیلال · Crescent", .dome: "گومەز · Dome", .arch: "میحراب · Mihrab",
-        .andalus: "ئەندەلوس · Andalus", .tile: "کاشی · Tiles", .lantern: "فانۆس · Lantern", .glass: "شووشە · Glass",
-        .emerald: "زمرود · Emerald", .night: "شەو · Night", .paper: "موسحەف · Mushaf", .gold: "زێڕین · Gold", .simple: "سادە · Simple"
-    ]
-}
-
-enum LockStyleChoice: String, AppEnum {
-    case app, classic, moon, dome, arch, large, boxed, line, date
-    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Style"
-    static let caseDisplayRepresentations: [LockStyleChoice: DisplayRepresentation] = [
-        .app: "Same as the app", .classic: "ئایەت و سوورەت · Ayah and surah", .moon: "هیلال · Crescent", .dome: "گومەز · Dome",
-        .arch: "میحراب · Mihrab", .large: "تەنها ئایەت · Ayah only", .boxed: "چوارچێوە · Box", .line: "هێڵ · Side line",
-        .date: "بەرواری کۆچی · Hijri date"
-    ]
-}
-
-struct HomeConfiguration: WidgetConfigurationIntent {
-    static let title: LocalizedStringResource = "Style and timer"
-    @Parameter(title: "Style", default: .app) var style: HomeStyleChoice
-    @Parameter(title: "Change every", default: .app) var interval: IntervalChoice
-}
-
-struct LockConfiguration: WidgetConfigurationIntent {
-    static let title: LocalizedStringResource = "Style and timer"
-    @Parameter(title: "Style", default: .app) var style: LockStyleChoice
-    @Parameter(title: "Change every", default: .app) var interval: IntervalChoice
-}
 
 // MARK: - Timelines
 
@@ -57,26 +12,12 @@ struct Shown<Item>: TimelineEntry {
 private func makeEntries<Item>(_ list: [Item], _ settings: AppSettings, all: Bool) -> [Shown<Item>] {
     let now = Date()
     let first = Quran.slot(at: now, minutes: settings.minutes)
-    // Up to 12 hours ahead, 72 pictures at most, and always a few of them
-    let count = all ? min(72, max(3, 720 / settings.minutes)) : 1
+    // iOS stops a widget that needs over 30 MB, so only a few pictures are made at a time
+    let count = all ? min(16, max(3, 720 / settings.minutes)) : 1
     return (0..<count).map { step in
         Shown(date: step == 0 ? now : Quran.start(of: first + step, minutes: settings.minutes),
               item: Quran.pick(list, slot: first + step + settings.skip), settings: settings)
     }
-}
-
-private func homeSettings(_ configuration: HomeConfiguration?) -> AppSettings {
-    var settings = AppSettings.load()
-    if let style = configuration.flatMap({ HomeStyle(rawValue: $0.style.rawValue) }) { settings.homeStyle = style }
-    if let minutes = configuration?.interval.minutes { settings.minutes = minutes }
-    return settings
-}
-
-private func lockSettings(_ configuration: LockConfiguration?) -> AppSettings {
-    var settings = AppSettings.load()
-    if let style = configuration.flatMap({ LockStyle(rawValue: $0.style.rawValue) }) { settings.lockStyle = style }
-    if let minutes = configuration?.interval.minutes { settings.minutes = minutes }
-    return settings
 }
 
 extension CardSize {
@@ -85,53 +26,51 @@ extension CardSize {
     }
 }
 
-struct HomeAyahProvider: AppIntentTimelineProvider {
-    private func entries(_ configuration: HomeConfiguration?, _ family: WidgetFamily, all: Bool) -> [Shown<Ayah>] {
-        let settings = homeSettings(configuration)
+struct HomeAyahProvider: TimelineProvider {
+    private func entries(_ family: WidgetFamily, all: Bool) -> [Shown<Ayah>] {
+        let settings = AppSettings.load()
         return makeEntries(Quran.shuffled(limit: settings.homeStyle.limit(CardSize(family))), settings, all: all)
     }
-    func placeholder(in context: Context) -> Shown<Ayah> { entries(nil, context.family, all: false)[0] }
-    func snapshot(for configuration: HomeConfiguration, in context: Context) async -> Shown<Ayah> {
-        entries(configuration, context.family, all: false)[0]
-    }
-    func timeline(for configuration: HomeConfiguration, in context: Context) async -> Timeline<Shown<Ayah>> {
-        Timeline(entries: entries(configuration, context.family, all: true), policy: .atEnd)
+    func placeholder(in context: Context) -> Shown<Ayah> { entries(context.family, all: false)[0] }
+    func getSnapshot(in context: Context, completion: @escaping (Shown<Ayah>) -> Void) { completion(entries(context.family, all: false)[0]) }
+    func getTimeline(in context: Context, completion: @escaping (Timeline<Shown<Ayah>>) -> Void) {
+        completion(Timeline(entries: entries(context.family, all: true), policy: .atEnd))
     }
 }
 
-struct HomeWordProvider: AppIntentTimelineProvider {
-    private func entries(_ configuration: HomeConfiguration?, _ family: WidgetFamily, all: Bool) -> [Shown<QuranWord>] {
-        makeEntries(Quran.shuffledWords(limit: family == .systemSmall ? 32 : .max), homeSettings(configuration), all: all)
+struct HomeWordProvider: TimelineProvider {
+    private func entries(_ family: WidgetFamily, all: Bool) -> [Shown<QuranWord>] {
+        let settings = AppSettings.load()
+        return makeEntries(Quran.shuffledWords(limit: family == .systemSmall ? 32 : .max), settings, all: all)
     }
-    func placeholder(in context: Context) -> Shown<QuranWord> { entries(nil, context.family, all: false)[0] }
-    func snapshot(for configuration: HomeConfiguration, in context: Context) async -> Shown<QuranWord> {
-        entries(configuration, context.family, all: false)[0]
-    }
-    func timeline(for configuration: HomeConfiguration, in context: Context) async -> Timeline<Shown<QuranWord>> {
-        Timeline(entries: entries(configuration, context.family, all: true), policy: .atEnd)
+    func placeholder(in context: Context) -> Shown<QuranWord> { entries(context.family, all: false)[0] }
+    func getSnapshot(in context: Context, completion: @escaping (Shown<QuranWord>) -> Void) { completion(entries(context.family, all: false)[0]) }
+    func getTimeline(in context: Context, completion: @escaping (Timeline<Shown<QuranWord>>) -> Void) {
+        completion(Timeline(entries: entries(context.family, all: true), policy: .atEnd))
     }
 }
 
-struct LockAyahProvider: AppIntentTimelineProvider {
-    private func entries(_ configuration: LockConfiguration?, all: Bool) -> [Shown<Ayah>] {
-        let settings = lockSettings(configuration)
+struct LockAyahProvider: TimelineProvider {
+    private func entries(_ family: WidgetFamily, all: Bool) -> [Shown<Ayah>] {
+        let settings = AppSettings.load()
         return makeEntries(Quran.shuffled(limit: settings.lockStyle.limit), settings, all: all)
     }
-    func placeholder(in context: Context) -> Shown<Ayah> { entries(nil, all: false)[0] }
-    func snapshot(for configuration: LockConfiguration, in context: Context) async -> Shown<Ayah> { entries(configuration, all: false)[0] }
-    func timeline(for configuration: LockConfiguration, in context: Context) async -> Timeline<Shown<Ayah>> {
-        Timeline(entries: entries(configuration, all: true), policy: .atEnd)
+    func placeholder(in context: Context) -> Shown<Ayah> { entries(context.family, all: false)[0] }
+    func getSnapshot(in context: Context, completion: @escaping (Shown<Ayah>) -> Void) { completion(entries(context.family, all: false)[0]) }
+    func getTimeline(in context: Context, completion: @escaping (Timeline<Shown<Ayah>>) -> Void) {
+        completion(Timeline(entries: entries(context.family, all: true), policy: .atEnd))
     }
 }
 
-struct LockWordProvider: AppIntentTimelineProvider {
-    private func entries(_ configuration: LockConfiguration?, all: Bool) -> [Shown<QuranWord>] {
-        makeEntries(Quran.shuffledWords(limit: 34), lockSettings(configuration), all: all)
+struct LockWordProvider: TimelineProvider {
+    private func entries(_ family: WidgetFamily, all: Bool) -> [Shown<QuranWord>] {
+        let settings = AppSettings.load()
+        return makeEntries(Quran.shuffledWords(limit: 34), settings, all: all)
     }
-    func placeholder(in context: Context) -> Shown<QuranWord> { entries(nil, all: false)[0] }
-    func snapshot(for configuration: LockConfiguration, in context: Context) async -> Shown<QuranWord> { entries(configuration, all: false)[0] }
-    func timeline(for configuration: LockConfiguration, in context: Context) async -> Timeline<Shown<QuranWord>> {
-        Timeline(entries: entries(configuration, all: true), policy: .atEnd)
+    func placeholder(in context: Context) -> Shown<QuranWord> { entries(context.family, all: false)[0] }
+    func getSnapshot(in context: Context, completion: @escaping (Shown<QuranWord>) -> Void) { completion(entries(context.family, all: false)[0]) }
+    func getTimeline(in context: Context, completion: @escaping (Timeline<Shown<QuranWord>>) -> Void) {
+        completion(Timeline(entries: entries(context.family, all: true), policy: .atEnd))
     }
 }
 
@@ -210,7 +149,7 @@ struct LockWordView: View {
 
 struct HomeAyahWidget: Widget {
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: "AyahHomeWidget", intent: HomeConfiguration.self, provider: HomeAyahProvider()) { HomeAyahView(entry: $0) }
+        StaticConfiguration(kind: "quran.home.ayah", provider: HomeAyahProvider()) { HomeAyahView(entry: $0) }
             .configurationDisplayName("ئایەت · Ayah")
             .description("ئایەتێکی قورئان · An ayah of the Quran")
             .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
@@ -220,7 +159,7 @@ struct HomeAyahWidget: Widget {
 
 struct HomeWordWidget: Widget {
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: "WordHomeWidget", intent: HomeConfiguration.self, provider: HomeWordProvider()) { HomeWordView(entry: $0) }
+        StaticConfiguration(kind: "quran.home.word", provider: HomeWordProvider()) { HomeWordView(entry: $0) }
             .configurationDisplayName("وشە · Word")
             .description("وشەیەک و واتاکەی · A word and its meaning")
             .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
@@ -230,7 +169,7 @@ struct HomeWordWidget: Widget {
 
 struct LockAyahWidget: Widget {
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: "AyahWidget", intent: LockConfiguration.self, provider: LockAyahProvider()) { LockAyahView(entry: $0) }
+        StaticConfiguration(kind: "quran.lock.ayah", provider: LockAyahProvider()) { LockAyahView(entry: $0) }
             .configurationDisplayName("ئایەت · Ayah")
             .description("ئایەتێکی قورئان · An ayah of the Quran")
             .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryInline])
@@ -239,7 +178,7 @@ struct LockAyahWidget: Widget {
 
 struct LockWordWidget: Widget {
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: "WordLockWidget", intent: LockConfiguration.self, provider: LockWordProvider()) { LockWordView(entry: $0) }
+        StaticConfiguration(kind: "quran.lock.word", provider: LockWordProvider()) { LockWordView(entry: $0) }
             .configurationDisplayName("وشە · Word")
             .description("وشەیەک و واتاکەی · A word and its meaning")
             .supportedFamilies([.accessoryRectangular, .accessoryInline])

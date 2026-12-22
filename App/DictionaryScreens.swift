@@ -193,7 +193,7 @@ struct EntryView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 12) {
-                Text("\(tr("root")): \(Dictionary9.spaced(root))").font(.subheadline).foregroundStyle(.secondary)
+                Text(say("\(tr("root")): \(Dictionary9.spaced(root))")).font(.subheadline).foregroundStyle(.secondary)
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         chip(tr("all"), on: only == nil) { only = nil }
@@ -218,7 +218,7 @@ struct EntryView: View {
                         .plate(20)
                     }
                     if !places.isEmpty {
-                        Text("\(tr("inQuran")): \(num(places.count)) \(tr("ayat"))").font(.headline).padding(.top, 8)
+                        Text(say("\(tr("inQuran")): \(num(places.count)) \(tr("ayat"))")).font(.headline).padding(.top, 8)
                         ForEach(places.prefix(60), id: \.self) { id in
                             VStack(alignment: .leading, spacing: 0) {
                                 AyahText(text: Quran.all[id - 1].text, size: 20)
