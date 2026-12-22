@@ -340,7 +340,7 @@ struct AyahView: View {
     }
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 30)) { context in
+        TimelineView(.periodic(from: .now, by: 5)) { context in
             let slot = Quran.slot(at: context.date, minutes: minutes) + skip
             let ayah = Quran.pick(ayat, slot: slot)
             page(ayah, word(of: ayah, slot: slot))
@@ -651,15 +651,14 @@ struct MoreView: View {
                         row("square.grid.2x2.fill", 0x29A6B8, tr("widgetsHome")) { screen("widgetsHome") { ScrollView { HomeStyles().padding(16) } } }
                         line
                         row("lock.fill", 0x3A86D8, tr("widgetsLock")) { screen("widgetsLock") { ScrollView { LockStyles().padding(16) } } }
-                        // Only where the app can reach the widgets
-                        if SharedStore.reachesWidgets {
-                            line
-                            HStack {
-                                Text(tr("timer"))
-                                Spacer()
-                                Picker("", selection: $minutes) { ForEach(Interval.choices, id: \.self) { Text(say(Interval.title($0))).tag($0) } }.labelsHidden()
-                            }
+                        line
+                        HStack(spacing: 12) {
+                            Tile(icon: "timer", color: 0xDD6F73)
+                            Text(tr("timer")).font(.headline)
+                            Spacer()
+                            Picker("", selection: $minutes) { ForEach(Interval.choices, id: \.self) { Text(say(Interval.title($0))).tag($0) } }.labelsHidden()
                         }
+                        if !SharedStore.reachesWidgets { Text(tr("noSharing")).font(.footnote).foregroundStyle(.white.opacity(0.7)) }
                     }
                     card {
                         Toggle(isOn: $showHijri) { head("moon.stars.fill", 0x5B6FD6, "hijri") }
@@ -679,7 +678,10 @@ struct MoreView: View {
             .navigationTitle(tr("more"))
         }
         .tint(Color.mintAccent)
-        .onChange(of: "\(minutes)\(textSize)\(showHijri)\(hijriOffset)") { WidgetCenter.shared.reloadAllTimelines() }
+        .onChange(of: "\(minutes)\(textSize)\(showHijri)\(hijriOffset)") {
+            Courier.send()
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
 
     private var line: some View { Rectangle().fill(.white.opacity(0.14)).frame(height: 1) }

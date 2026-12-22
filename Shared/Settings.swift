@@ -1,3 +1,4 @@
+import Security
 import SwiftUI
 
 /// Settings that the app writes and the widgets read, through an App Group.
@@ -15,8 +16,8 @@ enum SharedStore {
 
     static let defaults: UserDefaults = groupID.flatMap { UserDefaults(suiteName: $0) } ?? .standard
 
-    /// False when the app was signed without the group: then each widget is set by itself.
-    static var reachesWidgets: Bool { groupID != nil }
+    /// False when the app was signed without the group and the widgets never answered through the keychain.
+    static var reachesWidgets: Bool { groupID != nil || Courier.read("answer") != nil }
 
     private static func groupsInProfile() -> [String] {
         guard let url = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"),
@@ -31,6 +32,54 @@ enum SharedStore {
     }
 }
 
+/// Carries the settings to the widgets when there is no App Group. Many signing tools give the app and its widgets
+/// the same keychain group; where they don't, reading finds nothing and the widgets use their own standard.
+enum Courier {
+    private static func query(_ name: String) -> [CFString: Any] {
+        [kSecClass: kSecClassGenericPassword, kSecAttrService: "com.randomayah.courier", kSecAttrAccount: name]
+    }
+    static func write(_ name: String, _ data: Data) {
+        let status = SecItemUpdate(query(name) as CFDictionary, [kSecValueData: data] as CFDictionary)
+        guard status == errSecItemNotFound else { return }
+        var item = query(name)
+        item[kSecValueData] = data
+        // The Lock Screen needs it while the iPhone is locked
+        item[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        SecItemAdd(item as CFDictionary, nil)
+    }
+    static func read(_ name: String) -> Data? {
+        var search = query(name), result: CFTypeRef?
+        search[kSecReturnData] = true
+        return SecItemCopyMatching(search as CFDictionary, &result) == errSecSuccess ? result as? Data : nil
+    }
+
+    private struct Parcel: Codable { var minutes: Int, textSize: Double, showHijri: Bool, hijriOffset: Int }
+
+    /// In the app, after each change.
+    static func send() {
+        guard SharedStore.groupID == nil else { return }
+        let s = AppSettings.load()
+        if let data = try? JSONEncoder().encode(Parcel(minutes: s.minutes, textSize: s.textSize, showHijri: s.showHijri, hijriOffset: s.hijriOffset)) {
+            write("settings", data)
+        }
+    }
+    /// In the widgets.
+    static func settings() -> AppSettings {
+        var s = AppSettings.load()
+        guard SharedStore.groupID == nil else { return s }
+        guard let data = read("settings"), let parcel = try? JSONDecoder().decode(Parcel.self, from: data) else {
+            s.minutes = Interval.alone
+            return s
+        }
+        if read("answer") == nil { write("answer", Data([1])) }
+        if Interval.choices.contains(parcel.minutes) { s.minutes = parcel.minutes }
+        s.textSize = parcel.textSize
+        s.showHijri = parcel.showHijri
+        s.hijriOffset = parcel.hijriOffset
+        return s
+    }
+}
+
 enum Key {
     static let minutes = "minutes", homeStyle = "homeStyle", lockStyle = "lockStyle", font = "font"
     static let language = "language", pageStyle = "pageStyle", hiddenBooks = "hiddenBooks", welcomed = "welcomed"
@@ -39,7 +88,9 @@ enum Key {
 }
 
 enum Interval {
-    static let choices = [5, 10, 15, 30, 60, 180, 360, 720, 1440]
+    /// For widgets that the app can't reach.
+    static let alone = 2
+    static let choices = [1, 2, 5, 10, 15, 30, 60, 180, 360, 720, 1440]
     static func title(_ minutes: Int) -> String {
         if minutes < 60 { return "\(num(minutes)) \(tr("minutes"))" }
         return minutes == 1440 ? tr("everyDay") : "\(num(minutes / 60)) \(tr("hours"))"

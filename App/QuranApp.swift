@@ -136,6 +136,7 @@ struct RootView: View {
         .onOpenURL { router.open(url: $0) }
         .onAppear {
             QuranApp.ready
+            Courier.send()
             prepareShot()
         }
     }

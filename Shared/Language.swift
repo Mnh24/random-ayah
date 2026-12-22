@@ -109,7 +109,7 @@ private let texts: [String: (String, String, String)] = [
     "reset": ("سفرکردنەوە", "تصفير", "Reset"),
     "about": ("دەربارە", "حول التطبيق", "About"),
     "widgetHint": ("ئەگەر ویجێتێک بە خۆڵەمێشی مایەوە، لایبە و دووبارە زیادی بکە", "إذا بقي الويدجت رماديًا فاحذفه ثم أضفه من جديد", "If a widget stays gray, remove it and add it again"),
-    "noSharing": ("ئەم وەشانە ناتوانێت ڕێکخستنەکان بگەیەنێتە ویجێتەکان، بۆیە شێوازی سەرەتایی بەکاردەهێنن", "لا تصل الإعدادات إلى الويدجت في هذه النسخة، لذلك تظهر بالشكل الأساسي", "This copy can't pass settings to the widgets, so they show the standard style"),
+    "noSharing": ("کاتەکە بۆ بەشی ئایەت لە ئەپەکەدا کار دەکات. ئەگەر ویجێتەکان وەرینەگرن، هەر ٢ خولەک دەگۆڕێن", "يعمل المؤقت في صفحة آية داخل التطبيق. وإذا لم يصل إلى الويدجت فإنها تتغير كل دقيقتين", "The timer works on the Ayah page of the app. If it does not reach the widgets, they change every 2 minutes"),
     "minutes": ("خولەک", "دقيقة", "minutes"),
     "hours": ("کاتژمێر", "ساعة", "hours"),
     "everyDay": ("ڕۆژێک", "يوم", "Day"),

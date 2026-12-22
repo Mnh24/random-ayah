@@ -12,8 +12,9 @@ struct Shown<Item>: TimelineEntry {
 private func makeEntries<Item>(_ settings: AppSettings, all: Bool, item: (Int) -> Item) -> [Shown<Item>] {
     let now = Date()
     let first = Quran.slot(at: now, minutes: settings.minutes)
-    // iOS stops a widget that needs over 30 MB, so only a few pictures are made at a time
-    let count = all ? min(16, max(3, 720 / settings.minutes)) : 1
+    // iOS stops a widget that needs over 30 MB and allows about 40 loads a day,
+    // so the quick timers get about an hour at a time and the slow ones few pictures
+    let count = !all ? 1 : settings.minutes <= 2 ? 90 / (settings.minutes + 1) + 10 : settings.minutes <= 5 ? 24 : min(16, max(3, 720 / settings.minutes))
     return (0..<count).map { step in
         Shown(date: step == 0 ? now : Quran.start(of: first + step, minutes: settings.minutes),
               item: item(first + step + settings.skip), settings: settings)
@@ -29,7 +30,7 @@ extension CardSize {
 struct HomeAyahProvider: TimelineProvider {
     let style: HomeStyle
     private func entries(_ family: WidgetFamily, all: Bool) -> [Shown<Ayah>] {
-        var settings = AppSettings.load()
+        var settings = Courier.settings()
         settings.homeStyle = style
         return makeEntries(settings, all: all, item: Quran.light(limit: style.limit(CardSize(family))))
     }
@@ -42,7 +43,7 @@ struct HomeAyahProvider: TimelineProvider {
 
 struct HomeWordProvider: TimelineProvider {
     private func entries(_ family: WidgetFamily, all: Bool) -> [Shown<QuranWord>] {
-        let settings = AppSettings.load()
+        let settings = Courier.settings()
         let words = Quran.shuffledWords(limit: family == .systemSmall ? 32 : .max)
         return makeEntries(settings, all: all) { Quran.pick(words, slot: $0) }
     }
@@ -56,7 +57,7 @@ struct HomeWordProvider: TimelineProvider {
 struct LockAyahProvider: TimelineProvider {
     let style: LockStyle
     private func entries(_ family: WidgetFamily, all: Bool) -> [Shown<Ayah>] {
-        var settings = AppSettings.load()
+        var settings = Courier.settings()
         settings.lockStyle = style
         return makeEntries(settings, all: all, item: Quran.light(limit: style.limit))
     }
@@ -69,7 +70,7 @@ struct LockAyahProvider: TimelineProvider {
 
 struct LockWordProvider: TimelineProvider {
     private func entries(_ family: WidgetFamily, all: Bool) -> [Shown<QuranWord>] {
-        let settings = AppSettings.load()
+        let settings = Courier.settings()
         let words = Quran.shuffledWords(limit: 34)
         return makeEntries(settings, all: all) { Quran.pick(words, slot: $0) }
     }
