@@ -582,15 +582,16 @@ struct QiblaView: View {
 
     private var dial: some View {
         Canvas { context, size in
-                let r = size.width / 2, c = CGPoint(x: r, y: r)
+                let r = Double(size.width) / 2, c = CGPoint(x: r, y: r)
                 for i in 0..<72 {
                     let a = Double(i) * .pi / 36, long = i % 6 == 0
+                    let x = Foundation.sin(a), y = Foundation.cos(a), inner = r * (long ? 0.82 : 0.87)
                     var p = Path()
-                    p.move(to: CGPoint(x: c.x + sin(a) * r * (long ? 0.82 : 0.87), y: c.y - cos(a) * r * (long ? 0.82 : 0.87)))
-                    p.addLine(to: CGPoint(x: c.x + sin(a) * r * 0.92, y: c.y - cos(a) * r * 0.92))
+                    p.move(to: CGPoint(x: r + x * inner, y: r - y * inner))
+                    p.addLine(to: CGPoint(x: r + x * r * 0.92, y: r - y * r * 0.92))
                     context.stroke(p, with: .color(.white.opacity(long ? 0.9 : 0.35)), lineWidth: long ? 2.4 : 1.2)
                 }
-                context.stroke(SkyView.rose(c, r * 0.58), with: .color(Color.mintAccent.opacity(0.22)), lineWidth: 1)
+                context.stroke(SkyView.rose(c, CGFloat(r * 0.58)), with: .color(Color.mintAccent.opacity(0.22)), lineWidth: 1)
                 for (up, color) in [(1.0, Color.mintAccent), (-1.0, Color.white.opacity(0.2))] {
                     var p = Path()
                     p.move(to: CGPoint(x: c.x, y: c.y - up * r * 0.74))

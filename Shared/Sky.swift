@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 
 /// Hours and minutes in the digits of the app's language.
@@ -121,9 +122,9 @@ struct SkyView: View {
         for step in [5, 4, 2] {
             let r = step == 5 ? radius : step == 4 ? radius * 0.72 : radius * 0.4
             for i in 0..<12 {
-                let a = Double(i) * .pi / 6, b = Double(i + step) * .pi / 6
-                p.move(to: CGPoint(x: c.x + cos(a) * r, y: c.y + sin(a) * r))
-                p.addLine(to: CGPoint(x: c.x + cos(b) * r, y: c.y + sin(b) * r))
+                let a = Double(i) * .pi / 6, b = Double(i + step) * .pi / 6, size = Double(r)
+                p.move(to: CGPoint(x: Double(c.x) + Foundation.cos(a) * size, y: Double(c.y) + Foundation.sin(a) * size))
+                p.addLine(to: CGPoint(x: Double(c.x) + Foundation.cos(b) * size, y: Double(c.y) + Foundation.sin(b) * size))
             }
         }
         return p
