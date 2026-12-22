@@ -85,6 +85,19 @@ enum Uthmani {
         return (glyphs, widths, widths.reduce(0, +))
     }
 
+    /// How far the ink reaches over the left end of a word, for a size of 1. Some letters lie over their neighbour.
+    static func overhang(_ text: String, _ font: CTFont) -> CGFloat {
+        let s = shapes(text, font)
+        var boxes = [CGRect](repeating: .zero, count: s.glyphs.count)
+        CTFontGetBoundingRectsForGlyphs(font, .horizontal, s.glyphs, &boxes, s.glyphs.count)
+        var left = s.width, most: CGFloat = 0
+        for (width, box) in zip(s.widths, boxes) {
+            left -= width
+            if box.width > 0 { most = max(most, -(left + box.minX / 100)) }
+        }
+        return most
+    }
+
     /// Draws letters from the right edge to the left.
     static func draw(_ text: String, _ font: CTFont, right: CGFloat, baseline: CGFloat, size: CGFloat, color: UIColor, bold: CGFloat = 0, in context: CGContext) {
         let s = shapes(text, font)
@@ -128,6 +141,8 @@ struct UthmaniColors {
 /// The lines of a page. With a scale over 1 the words flow into new lines and the page scrolls.
 final class UthmaniText: UIView {
     struct Place { let rect: CGRect; let word: Uthmani.Word; let baseline: CGFloat; let size: CGFloat }
+    /// Room at both sides, into which letters may reach.
+    static let side: CGFloat = 8
     private(set) var places: [Place] = []
     private var ornaments: [(Uthmani.Line, CGRect)] = []
     private var key = ""
@@ -162,8 +177,10 @@ final class UthmaniText: UIView {
 
         func place(_ words: [(Uthmani.Word, CGFloat)], top: CGFloat, height: CGFloat, justified: Bool) {
             let width = words.reduce(0) { $0 + $1.1 } * size
-            let gap = justified && words.count > 1 ? (box.width - width) / CGFloat(words.count - 1) : 0
-            var x = justified ? box.width : (box.width + width) / 2
+            // The ink of the last word has to stay on the page
+            let over = words.last.map { max(0, Uthmani.overhang($0.0.glyphs, font) * size - Self.side) } ?? 0
+            let gap = justified && words.count > 1 ? (box.width - over - width) / CGFloat(words.count - 1) : 0
+            var x = justified ? box.width : (box.width + width + over) / 2
             for (word, w) in words {
                 let rect = CGRect(x: x - w * size, y: top, width: w * size, height: height)
                 places.append(Place(rect: rect, word: word, baseline: baseline(top, height), size: size))
@@ -204,7 +221,7 @@ final class UthmaniText: UIView {
                 continue
             }
             for item in measured(words) {
-                if (width + item.1) * size > box.width * 1.01 { flush(last: false) }
+                if (width + item.1 + Uthmani.overhang(item.0.glyphs, font)) * size > box.width + Self.side { flush(last: false) }
                 waiting.append(item)
                 width += item.1
             }
@@ -215,6 +232,7 @@ final class UthmaniText: UIView {
 
     override func draw(_ rect: CGRect) {
         guard let context = UIGraphicsGetCurrentContext(), let font = Uthmani.font(page) else { return }
+        context.translateBy(x: Self.side, y: 0)
         for (line, box) in ornaments {
             if case .title(let surah) = line {
                 let height = min(box.height - 2, box.width * 40 / 369), width = height * 369 / 40
@@ -248,7 +266,8 @@ final class UthmaniText: UIView {
     }
 
     @objc private func tap(_ gesture: UITapGestureRecognizer) {
-        let point = gesture.location(in: self)
+        var point = gesture.location(in: self)
+        point.x -= Self.side
         guard let place = places.first(where: { $0.rect.insetBy(dx: -2, dy: 0).contains(point) }) else { return }
         onTap?(Selection(ayah: place.word.ayah, word: place.word.index))
     }
@@ -285,18 +304,19 @@ struct UthmaniBody: UIViewRepresentable {
         let moved = text.selected?.ayah != selected?.ayah
         text.selected = selected
         let height = text.arrange(box: box, scale: scale)
-        // Letters may reach a little over the edge
-        text.frame = CGRect(x: 0, y: 0, width: box.width, height: height)
-        text.clipsToBounds = false
+        let width = box.width + 2 * UthmaniText.side
+        text.frame = CGRect(x: 0, y: 0, width: width, height: height)
         scroll.clipsToBounds = scale > 1
         scroll.isScrollEnabled = scale > 1
-        scroll.contentSize = CGSize(width: box.width, height: height)
+        scroll.contentSize = CGSize(width: width, height: height)
         text.setNeedsDisplay()
         if scale > 1, moved, let ayah = selected?.ayah, let top = text.top(of: ayah) {
             scroll.setContentOffset(CGPoint(x: 0, y: min(max(0, top - box.height * 0.2), max(0, height - box.height))), animated: true)
         }
     }
-    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UIScrollView, context: Context) -> CGSize? { box }
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UIScrollView, context: Context) -> CGSize? {
+        CGSize(width: box.width + 2 * UthmaniText.side, height: box.height)
+    }
 }
 
 /// A line of the titles' font, for the head of the page.
@@ -341,8 +361,8 @@ struct UthmaniPage: View {
                 Rectangle().fill(Color(uiColor: colors.rule)).frame(width: 1.5, height: height - 2 * strip + 4 * z)
                     .offset(x: odd ? width - 2.5 : 1, y: strip - 2 * z)
                 UthmaniBody(page: page, box: box, colors: colors, scale: scale, selected: selected, hidden: hidden, shown: shown, onTap: onTap)
-                    .frame(width: box.width, height: box.height)
-                    .offset(x: (odd ? 8 : 18) * z, y: strip + 5 * z)
+                    .frame(width: box.width + 2 * UthmaniText.side, height: box.height)
+                    .offset(x: (odd ? 8 : 18) * z - UthmaniText.side, y: strip + 5 * z)
                 Image("uthmani-foot" + colors.picture).resizable().frame(width: width, height: strip).offset(y: height - strip)
                 Text(arabicDigits(page)).font(.system(size: 16 * z, weight: .bold)).foregroundStyle(Color(uiColor: colors.ink))
                     .frame(width: 50 * z, height: 26 * z).offset(x: 171.5 * z, y: height - 32 * z)
