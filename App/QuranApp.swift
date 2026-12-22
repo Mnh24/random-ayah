@@ -1,5 +1,6 @@
 import SwiftUI
 import UserNotifications
+import WidgetKit
 
 @main
 struct QuranApp: App {
@@ -188,6 +189,10 @@ struct RootView: View {
     private func prepareShot() {
         let number = Int(shot.filter(\.isNumber)) ?? 0
         if !shot.isEmpty && !shot.hasSuffix("new") && prayer.place == nil { prayer.place = .erbil }
+        if shot.hasSuffix("minute") {
+            SharedStore.defaults.set(1, forKey: Key.minutes)
+            WidgetCenter.shared.reloadAllTimelines()
+        }
         if shot.hasPrefix("tab") {
             router.tab = number
             if number == 1 {

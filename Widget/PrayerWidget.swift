@@ -40,17 +40,7 @@ struct PrayerWidgetView: View {
                     .lineLimit(1).minimumScaleFactor(0.5).padding(5)
                 }
             case .accessoryRectangular:
-                HStack(spacing: 10) {
-                    Image("lock-dome").resizable().renderingMode(.template).scaledToFit().frame(width: 36)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("\(name) \(now.nextClock)").font(.system(size: 19, weight: .bold))
-                        countdown(now)
-                        Text(now.place.name).font(.system(size: 11, weight: .medium)).opacity(0.8)
-                    }
-                    .lineLimit(1).minimumScaleFactor(0.6)
-                    Spacer(minLength: 0)
-                }
-                .environment(\.layoutDirection, Language.current.isRTL ? .rightToLeft : .leftToRight)
+                LockPrayer(now: now)
             default:
                 PrayerCard(now: now, wide: family == .systemMedium)
             }
@@ -59,11 +49,6 @@ struct PrayerWidgetView: View {
             if family == .systemSmall || family == .systemMedium { SkyView(now: now, showsArc: false) } else { Color.clear }
         }
         .widgetURL(URL(string: "quranapp://daily/0"))
-    }
-    private func countdown(_ now: PrayerNow) -> some View {
-        Text(timerInterval: now.date...max(now.nextTime, now.date.addingTimeInterval(1)), countsDown: true)
-            .font(.system(size: 14, weight: .semibold)).monospacedDigit().multilineTextAlignment(.leading)
-            .environment(\.locale, Locale(identifier: Language.current == .en ? "en_US" : "ar_IQ@numbers=arab"))
     }
 }
 

@@ -10,7 +10,7 @@ enum ZikrSet: String, CaseIterable, Identifiable, Hashable {
     case morning, evening, prayer, sleep
     var id: String { rawValue }
     var title: String { ["morning": "morning", "evening": "evening", "prayer": "afterPrayer", "sleep": "sleepZikr"][rawValue] ?? rawValue }
-    var icon: String { ["morning": "sun.horizon.fill", "evening": "sunset.fill", "prayer": "hands.sparkles.fill"][rawValue] ?? "moon.zzz.fill" }
+    var icon: String { ["morning": "sun.horizon.fill", "evening": "sunset.fill", "prayer": "checkmark.seal.fill"][rawValue] ?? "moon.zzz.fill" }
     var color: UInt32 { ["morning": 0xE39A45, "evening": 0xDD6F73, "prayer": 0x3A86D8][rawValue] ?? 0x5B6FD6 }
     var items: [Zikr] { Self.all[self] ?? [] }
 

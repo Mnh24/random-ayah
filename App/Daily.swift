@@ -121,7 +121,7 @@ struct DailyView: View {
                 VStack(spacing: 13) {
                     if prayer.place == nil { chooseCity }
                     TimelineView(.periodic(from: .now, by: 15)) { context in
-                        let now = PrayerNow(date: context.date, place: prayer.place ?? .erbil, offsets: prayer.offsets, hijriOffset: hijriOffset)
+                        let now = PrayerNow(date: moment(context.date), place: prayer.place ?? .erbil, offsets: prayer.offsets, hijriOffset: hijriOffset)
                         VStack(spacing: 13) {
                             Button { router.daily = [.cities] } label: { hero(now) }.buttonStyle(.plain)
                             if PrayerTimes.isRamadan(context.date, offset: hijriOffset) || test.hasSuffix("ramadan") { ramadan(now) }
@@ -175,6 +175,14 @@ struct DailyView: View {
         }
         .onChange(of: locator.place) { _, new in if let new { prayer.place = new } }
         .onAppear { zikr.freshen() }
+    }
+
+    /// The time now, or in tests the hour that was asked for.
+    private func moment(_ date: Date) -> Date {
+        guard let hour = UserDefaults.standard.string(forKey: "clock").flatMap(Double.init) else { return date }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = (prayer.place ?? .erbil).timeZone
+        return calendar.startOfDay(for: date).addingTimeInterval(hour * 3600)
     }
 
     private var chooseCity: some View {
@@ -530,7 +538,13 @@ struct QiblaView: View {
             Spacer(minLength: 0)
             VStack(spacing: 6) {
                 Image(systemName: "arrowtriangle.down.fill").font(.title3).foregroundStyle(facing ? Color.mintAccent : .white.opacity(0.6))
-                dial.rotationEffect(.degrees(turn))
+                // The glass stays still, only what lies on it turns
+                ZStack {
+                    Circle().fill(.clear).modifier(Glass(shape: Circle()))
+                    dial.rotationEffect(.degrees(turn))
+                }
+                .aspectRatio(1, contentMode: .fit)
+                .frame(maxWidth: 330)
             }
             .environment(\.layoutDirection, .leftToRight)
             VStack(spacing: 10) {
@@ -567,9 +581,7 @@ struct QiblaView: View {
     }
 
     private var dial: some View {
-        ZStack {
-            Circle().fill(.clear).modifier(Glass(shape: Circle()))
-            Canvas { context, size in
+        Canvas { context, size in
                 let r = size.width / 2, c = CGPoint(x: r, y: r)
                 for i in 0..<72 {
                     let a = Double(i) * .pi / 36, long = i % 6 == 0
@@ -595,10 +607,7 @@ struct QiblaView: View {
                 context.fill(Path(roundedRect: k, cornerRadius: 4), with: .color(rgb(0x111111)))
                 context.stroke(Path(roundedRect: k, cornerRadius: 4), with: .color(rgb(0xF1CD83)), lineWidth: 1.5)
                 context.fill(Path(CGRect(x: k.minX, y: k.minY + 8, width: 32, height: 4)), with: .color(rgb(0xF1CD83)))
-            }
         }
-        .aspectRatio(1, contentMode: .fit)
-        .frame(maxWidth: 330)
         .accessibilityHidden(true)
     }
 }

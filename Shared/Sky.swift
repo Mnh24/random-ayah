@@ -17,6 +17,8 @@ struct PrayerNow {
     let date: Date
     let place: Place
     let times: [Date]
+    /// The times to show: after Isha those of tomorrow.
+    let shown: [Date]
     let next: Prayer
     let nextTime: Date
     let hijri: String
@@ -28,9 +30,10 @@ struct PrayerNow {
         let next = PrayerTimes.next(after: date, at: place, offsets: offsets)
         self.next = next.prayer
         nextTime = next.time
+        shown = date >= times[5] ? PrayerTimes.times(on: next.time, at: place, offsets: offsets) : times
         hijri = Hijri.text(for: date, offset: hijriOffset)
     }
-    func time(_ prayer: Prayer) -> String { clock(times[prayer.rawValue], place.timeZone) }
+    func time(_ prayer: Prayer) -> String { clock(shown[prayer.rawValue], place.timeZone) }
     var nextClock: String { clock(nextTime, place.timeZone) }
 }
 
@@ -169,8 +172,8 @@ struct PrayerCard: View {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Text(tr(now.next.key)).font(.system(size: 18, weight: .semibold))
                     Text(now.nextClock).font(.system(size: 34, weight: .bold))
-                    Spacer()
                     countdown
+                    Spacer(minLength: 0)
                 }
                 Spacer(minLength: 4)
                 TimesRow(now: now)
@@ -195,8 +198,28 @@ struct PrayerCard: View {
         Text(timerInterval: now.date...max(now.nextTime, now.date.addingTimeInterval(1)), countsDown: true)
             .font(.system(size: 14, weight: .semibold)).monospacedDigit()
             .foregroundStyle(rgb(0xFFE9BD))
-            .multilineTextAlignment(wide ? .trailing : .leading)
-            .frame(maxWidth: 80, alignment: wide ? .trailing : .leading)
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: 80, alignment: .leading)
             .environment(\.locale, Locale(identifier: Language.current == .en ? "en_US" : "ar_IQ@numbers=arab"))
+    }
+}
+
+/// The prayer widget of the Lock Screen, also shown in the app.
+struct LockPrayer: View {
+    let now: PrayerNow
+    var body: some View {
+        HStack(spacing: 10) {
+            Image("lock-dome").resizable().renderingMode(.template).scaledToFit().frame(width: 36)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("\(tr(now.next.key)) \(now.nextClock)").font(.system(size: 19, weight: .bold))
+                Text(timerInterval: now.date...max(now.nextTime, now.date.addingTimeInterval(1)), countsDown: true)
+                    .font(.system(size: 14, weight: .semibold)).monospacedDigit().multilineTextAlignment(.leading)
+                    .environment(\.locale, Locale(identifier: Language.current == .en ? "en_US" : "ar_IQ@numbers=arab"))
+                Text(now.place.name).font(.system(size: 11, weight: .medium)).opacity(0.8)
+            }
+            .lineLimit(1).minimumScaleFactor(0.6)
+            Spacer(minLength: 0)
+        }
+        .environment(\.layoutDirection, Language.current.isRTL ? .rightToLeft : .leftToRight)
     }
 }

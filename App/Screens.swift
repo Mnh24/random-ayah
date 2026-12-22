@@ -518,17 +518,13 @@ struct PageStylePicker: View {
 
 /// The Home Screen widgets, and how to add one.
 struct HomeStyles: View {
-    private let prayerSample: PrayerNow = {
-        let s = AppSettings.load()
-        return PrayerNow(date: .now, place: s.place ?? .erbil, offsets: s.offsets, hijriOffset: s.hijriOffset)
-    }()
     var body: some View {
         VStack(spacing: 18) {
             HowTo(text: tr("howHome"))
             VStack(spacing: 8) {
-                PrayerCard(now: prayerSample, wide: true)
+                PrayerCard(now: PrayerNow.sample, wide: true)
                     .frame(height: 158)
-                    .background { SkyView(now: prayerSample, showsArc: false) }
+                    .background { SkyView(now: PrayerNow.sample, showsArc: false) }
                     .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
                 Text(tr("prayerWidget")).font(.subheadline.weight(.semibold))
                 if !SharedStore.reachesWidgets { Text(tr("prayerWidgetHint")).font(.footnote).foregroundStyle(.white.opacity(0.7)).multilineTextAlignment(.center) }
@@ -549,11 +545,23 @@ struct HomeStyles: View {
     }
 }
 
+extension PrayerNow {
+    /// Of the chosen city, now.
+    static var sample: PrayerNow {
+        let s = AppSettings.load()
+        return PrayerNow(date: .now, place: s.place ?? .erbil, offsets: s.offsets, hijriOffset: s.hijriOffset)
+    }
+}
+
 struct LockStyles: View {
     @AppStorage(Key.hijriOffset, store: SharedStore.defaults) private var hijriOffset = 0
     var body: some View {
         VStack(spacing: 18) {
             HowTo(text: tr("howLock"))
+            VStack(spacing: 8) {
+                LockPrayer(now: PrayerNow.sample).foregroundStyle(.white).frame(width: 160, height: 72).padding(12).plate(22)
+                Text(tr("prayerWidget")).font(.subheadline.weight(.semibold))
+            }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 145), spacing: 14)], spacing: 18) {
                 ForEach(LockStyle.allCases) { item in
                     VStack(spacing: 8) {
