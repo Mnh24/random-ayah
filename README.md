@@ -2,12 +2,15 @@
 
 A Quran app for iPhone in Kurdish (Sorani), Arabic and English. It works offline.
 
-- 604 mushaf pages in five decorated styles, with search, saved ayat, copy and a memorizing test
+- 604 mushaf pages with the exact lines of the Madinah mushaf (1423 AH), and five more decorated styles
+- Pages turn like a book, a ribbon marks the reading place, letters grow like in an e-book, and there is a dark mode
+- Ten reciters: listen ayah by ayah, repeat, sleep timer, and downloads for offline
+- Search, saved ayat, copy and a memorizing test
 - Khatm tracker with a daily part and reminders
 - Nine classical Arabic dictionaries: tap a word to read them
 - Home Screen and Lock Screen widgets with an ayah or a word and its meaning
 
-Each page begins and ends as in the Madinah mushaf. Lines can break in other places.
+In the decorated styles lines can break in other places than in print.
 
 ## Get the IPA
 
@@ -16,7 +19,10 @@ Every push builds an unsigned IPA under **Actions > Build IPA**. Sign and instal
 ## Sources and licenses
 
 - Quran text: Tanzil Quran Text (Uthmani, 1.1), Copyright (C) 2007-2024 Tanzil Project, https://tanzil.net, CC BY 3.0, unchanged. See `TANZIL-LICENSE.txt`.
-- Quran font: Amiri Quran, SIL Open Font License 1.1. See `AMIRI-QURAN-LICENSE.txt`.
+- Mushaf page fonts (`App/Mushaf/p001.z` to `p604.z`, packed but not changed) and title font: King Fahd Glorious Quran Printing Complex, Madinah, all rights reserved. The Complex lets its fonts be used and distributed free of cost, unchanged and not for sale. Copies from https://github.com/nuqayah/qpc-fonts.
+- Lines of the mushaf pages: https://github.com/zonetecde/mushaf-layout, checked against the fonts, a second layout and the words of each ayah. The ornament of the pages was drawn for this app.
+- Recitations: https://everyayah.com, loaded when they are played. They belong to their reciters and are not for commercial use.
+- Quran font of the other styles and widgets: Amiri Quran, SIL Open Font License 1.1. See `AMIRI-QURAN-LICENSE.txt`.
 - Word roots: Quranic Arabic Corpus v0.4 by Kais Dukes, https://corpus.quran.com, through https://github.com/mustafa0x/quran-morphology, GNU GPL.
 - Dictionaries: classical texts digitized by المكتبة الشاملة and OpenITI (https://github.com/OpenITI, CC BY-NC-SA 4.0, not for commercial use), matched to roots by https://github.com/hsnsalhi/roots.
 - Page starts: https://www.npmjs.com/package/quran-meta

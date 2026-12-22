@@ -16,7 +16,7 @@ struct Reciter: Identifiable, Hashable {
         Reciter(id: "Minshawy_Murattal_128kbps", arabic: "محمد صديق المنشاوي", latin: "Al-Minshawi"),
         Reciter(id: "Abdul_Basit_Murattal_64kbps", arabic: "عبد الباسط عبد الصمد", latin: "Abdul Basit"),
         Reciter(id: "Abdurrahmaan_As-Sudais_64kbps", arabic: "عبد الرحمن السديس", latin: "As-Sudais"),
-        Reciter(id: "MaherAlMuaiqly_64kbps", arabic: "ماهر المعيقلي", latin: "Maher Al-Muaiqly"),
+        Reciter(id: "MaherAlMuaiqly128kbps", arabic: "ماهر المعيقلي", latin: "Maher Al-Muaiqly"),
         Reciter(id: "Ghamadi_40kbps", arabic: "سعد الغامدي", latin: "Saad Al-Ghamdi"),
         Reciter(id: "Abu_Bakr_Ash-Shaatree_64kbps", arabic: "أبو بكر الشاطري", latin: "Ash-Shatri"),
         Reciter(id: "Yasser_Ad-Dussary_128kbps", arabic: "ياسر الدوسري", latin: "Yasser Ad-Dussary"),
