@@ -357,7 +357,7 @@ struct MushafPage: View {
         .foregroundStyle(Color(uiColor: style == .royal ? UIColor(red: 0.48, green: 0.32, blue: 0.06, alpha: 1) : style.accent))
         .environment(\.layoutDirection, .rightToLeft)
         .background(Color(uiColor: style.paper))
-        .overlay(alignment: .topLeading) { if ribbon { Ribbon().frame(width: 11, height: 58).padding(.leading, 14) } }
+        .overlay(alignment: .topTrailing) { if ribbon { Ribbon().frame(width: 8, height: 66).padding(.top, 20) } }
     }
 }
 

@@ -156,7 +156,7 @@ final class UthmaniText: UIView {
         ornaments = []
         guard let font = Uthmani.font(page), box.width > 40, box.height > 40 else { return box.height }
         let lines = Uthmani.lines(of: page), full = page > 2
-        let fit = min(box.width / 15.6, box.height / (full ? 15 : 8) / 1.45), size = fit * scale
+        let fit = min(box.width / (full ? 15.6 : 12.4), box.height / (full ? 15 : 8) / 1.45), size = fit * scale
         let ascent = CTFontGetAscent(font) / 100, descent = CTFontGetDescent(font) / 100
         func baseline(_ top: CGFloat, _ height: CGFloat) -> CGFloat { top + height / 2 + (ascent - descent) / 2 * size }
 

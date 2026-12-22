@@ -29,7 +29,14 @@ enum Dictionary9 {
 
     /// For each ayah, the root of each of its words. Nil for words such as "من".
     static let wordRoots: [[Int?]] = Quran.lines(of: "wordroots").map { line in
-        line.utf8.split(separator: UInt8(ascii: " ")).map { Int(String(Substring($0))) }
+        line.utf8.split(separator: UInt8(ascii: " ")).map { (part) -> Int? in
+            var value = 0
+            for byte in part {
+                guard (48...57).contains(byte) else { return nil }
+                value = value * 10 + Int(byte) - 48
+            }
+            return value
+        }
     }
     static func root(ofWord word: Int, ayah: Int) -> Int? {
         let row = wordRoots[ayah - 1]

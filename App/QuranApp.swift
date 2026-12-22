@@ -9,6 +9,11 @@ struct QuranApp: App {
         UserDefaults.standard.set(true, forKey: key)
         SharedStore.defaults.set(PageStyle.uthmani.rawValue, forKey: Key.pageStyle)
     }
+
+    /// Read once in the background, so that the first tap on a word is quick.
+    static let ready: Void = {
+        Task.detached(priority: .utility) { _ = (Quran.all.count, Dictionary9.wordRoots.count, Dictionary9.roots.count, Uthmani.lines(of: 1).count) }
+    }()
     var body: some Scene {
         WindowGroup { RootView() }
     }
@@ -129,7 +134,10 @@ struct RootView: View {
         .preferredColorScheme(.dark)
         .tint(Color.mintAccent)
         .onOpenURL { router.open(url: $0) }
-        .onAppear(perform: prepareShot)
+        .onAppear {
+            QuranApp.ready
+            prepareShot()
+        }
     }
 
     private var tabs: some View {

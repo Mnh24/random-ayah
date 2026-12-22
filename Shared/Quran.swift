@@ -107,6 +107,35 @@ enum Quran {
         return words.filter { $0.meaning.count <= limit }.shuffled(using: &generator)
     }
 
+    /// Reads single ayat out of the file, because a widget may only use 30 MB and all ayat together take most of that.
+    /// Gives the same ayat as `pick(shuffled(limit:))`.
+    static func light(limit: Int) -> (Int) -> Ayah {
+        guard let url = Bundle.main.url(forResource: "quran", withExtension: "txt"),
+              let file = try? Data(contentsOf: url, options: .mappedIfSafe) else { return { _ in all[0] } }
+        var rows: [(id: Int32, start: Int32, end: Int32)] = []
+        file.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) in
+            var start = 0, id: Int32 = 0
+            while start < bytes.count {
+                var i = start, bars = 0, letters = 0
+                while bars < 3, i < bytes.count {
+                    if bytes[i] == UInt8(ascii: "|") { bars += 1 } else if bars == 2 { letters = letters * 10 + Int(bytes[i]) - 48 }
+                    i += 1
+                }
+                while i < bytes.count, bytes[i] != 10 { i += 1 }
+                id += 1
+                if letters <= limit { rows.append((id, Int32(start), Int32(i))) }
+                start = i + 1
+            }
+        }
+        var generator = SeededGenerator(state: 114)
+        rows.shuffle(using: &generator)
+        return { slot in
+            let row = pick(rows, slot: slot)
+            let f = fields(String(decoding: file[Int(row.start)..<Int(row.end)], as: UTF8.self))
+            return Ayah(id: Int(row.id), surah: Int(f[0]) ?? 1, number: Int(f[1]) ?? 1, letters: Int(f[2]) ?? 0, text: f[3])
+        }
+    }
+
     /// Counts periods of `minutes` in local time, so that a daily ayah changes at midnight.
     static func slot(at date: Date, minutes: Int) -> Int {
         let local = date.timeIntervalSince1970 + Double(TimeZone.current.secondsFromGMT(for: date))

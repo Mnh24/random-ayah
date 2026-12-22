@@ -9,14 +9,14 @@ struct Shown<Item>: TimelineEntry {
     let settings: AppSettings
 }
 
-private func makeEntries<Item>(_ list: [Item], _ settings: AppSettings, all: Bool) -> [Shown<Item>] {
+private func makeEntries<Item>(_ settings: AppSettings, all: Bool, item: (Int) -> Item) -> [Shown<Item>] {
     let now = Date()
     let first = Quran.slot(at: now, minutes: settings.minutes)
     // iOS stops a widget that needs over 30 MB, so only a few pictures are made at a time
     let count = all ? min(16, max(3, 720 / settings.minutes)) : 1
     return (0..<count).map { step in
         Shown(date: step == 0 ? now : Quran.start(of: first + step, minutes: settings.minutes),
-              item: Quran.pick(list, slot: first + step + settings.skip), settings: settings)
+              item: item(first + step + settings.skip), settings: settings)
     }
 }
 
@@ -29,7 +29,7 @@ extension CardSize {
 struct HomeAyahProvider: TimelineProvider {
     private func entries(_ family: WidgetFamily, all: Bool) -> [Shown<Ayah>] {
         let settings = AppSettings.load()
-        return makeEntries(Quran.shuffled(limit: settings.homeStyle.limit(CardSize(family))), settings, all: all)
+        return makeEntries(settings, all: all, item: Quran.light(limit: settings.homeStyle.limit(CardSize(family))))
     }
     func placeholder(in context: Context) -> Shown<Ayah> { entries(context.family, all: false)[0] }
     func getSnapshot(in context: Context, completion: @escaping (Shown<Ayah>) -> Void) { completion(entries(context.family, all: false)[0]) }
@@ -41,7 +41,8 @@ struct HomeAyahProvider: TimelineProvider {
 struct HomeWordProvider: TimelineProvider {
     private func entries(_ family: WidgetFamily, all: Bool) -> [Shown<QuranWord>] {
         let settings = AppSettings.load()
-        return makeEntries(Quran.shuffledWords(limit: family == .systemSmall ? 32 : .max), settings, all: all)
+        let words = Quran.shuffledWords(limit: family == .systemSmall ? 32 : .max)
+        return makeEntries(settings, all: all) { Quran.pick(words, slot: $0) }
     }
     func placeholder(in context: Context) -> Shown<QuranWord> { entries(context.family, all: false)[0] }
     func getSnapshot(in context: Context, completion: @escaping (Shown<QuranWord>) -> Void) { completion(entries(context.family, all: false)[0]) }
@@ -53,7 +54,7 @@ struct HomeWordProvider: TimelineProvider {
 struct LockAyahProvider: TimelineProvider {
     private func entries(_ family: WidgetFamily, all: Bool) -> [Shown<Ayah>] {
         let settings = AppSettings.load()
-        return makeEntries(Quran.shuffled(limit: settings.lockStyle.limit), settings, all: all)
+        return makeEntries(settings, all: all, item: Quran.light(limit: settings.lockStyle.limit))
     }
     func placeholder(in context: Context) -> Shown<Ayah> { entries(context.family, all: false)[0] }
     func getSnapshot(in context: Context, completion: @escaping (Shown<Ayah>) -> Void) { completion(entries(context.family, all: false)[0]) }
@@ -65,7 +66,8 @@ struct LockAyahProvider: TimelineProvider {
 struct LockWordProvider: TimelineProvider {
     private func entries(_ family: WidgetFamily, all: Bool) -> [Shown<QuranWord>] {
         let settings = AppSettings.load()
-        return makeEntries(Quran.shuffledWords(limit: 34), settings, all: all)
+        let words = Quran.shuffledWords(limit: 34)
+        return makeEntries(settings, all: all) { Quran.pick(words, slot: $0) }
     }
     func placeholder(in context: Context) -> Shown<QuranWord> { entries(context.family, all: false)[0] }
     func getSnapshot(in context: Context, completion: @escaping (Shown<QuranWord>) -> Void) { completion(entries(context.family, all: false)[0]) }

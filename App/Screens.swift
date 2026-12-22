@@ -481,7 +481,7 @@ struct PageStylePicker: View {
                     Button { style = item } label: {
                         VStack(spacing: 6) {
                             preview(item, width: 340)
-                            Text(item.title).font(.caption).lineLimit(1).minimumScaleFactor(0.7)
+                            Text(item.title).font(.caption).lineLimit(1).minimumScaleFactor(0.45)
                         }
                         .padding(3)
                         // The pictures take no taps themselves, so the button needs a shape that does
