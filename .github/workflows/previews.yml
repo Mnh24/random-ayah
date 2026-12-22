@@ -23,11 +23,11 @@ jobs:
           xcrun simctl bootstatus "$id" -b
           xcrun simctl install "$id" build/Build/Products/Debug-iphonesimulator/RandomAyah.app
           mkdir shots
-          for tab in 0 1 2 3; do
+          for tab in welcome0 welcome1 welcome2 tab0 tab1 tab2 tab3 tab4 page1 page2 page293 page604 root524; do
             xcrun simctl terminate "$id" com.randomayah.app || true
-            xcrun simctl launch "$id" com.randomayah.app -startTab $tab
-            sleep 12
-            xcrun simctl io "$id" screenshot shots/tab$tab.png
+            xcrun simctl launch "$id" com.randomayah.app -shot $tab
+            sleep 9
+            xcrun simctl io "$id" screenshot shots/$tab.png
           done
       - name: Save them on the previews branch
         run: |

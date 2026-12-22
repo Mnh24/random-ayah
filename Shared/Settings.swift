@@ -33,25 +33,22 @@ enum SharedStore {
 
 enum Key {
     static let minutes = "minutes", homeStyle = "homeStyle", lockStyle = "lockStyle", font = "font"
+    static let language = "language", pageStyle = "pageStyle", hiddenBooks = "hiddenBooks", welcomed = "welcomed"
     static let textSize = "textSize", showHijri = "showHijri", hijriOffset = "hijriOffset", skip = "skip"
 }
 
 enum Interval {
     static let choices = [5, 10, 15, 30, 60, 180, 360, 720, 1440]
     static func title(_ minutes: Int) -> String {
-        switch minutes {
-        case ..<60: return "\(minutes) minutes"
-        case 60: return "1 hour"
-        case 1440: return "Every day"
-        default: return "\(minutes / 60) hours"
-        }
+        if minutes < 60 { return "\(num(minutes)) \(tr("minutes"))" }
+        return minutes == 1440 ? tr("everyDay") : "\(num(minutes / 60)) \(tr("hours"))"
     }
 }
 
 enum AyahFont: String, CaseIterable, Identifiable {
     case system, quran
     var id: String { rawValue }
-    var title: String { self == .system ? "Simple" : "Quran" }
+    var title: String { tr(self == .system ? "fontSimple" : "fontQuran") }
 
     /// The Quran font has tall lines, so it starts a little smaller.
     func font(size: CGFloat, weight: Font.Weight = .semibold) -> Font {
@@ -62,9 +59,9 @@ enum AyahFont: String, CaseIterable, Identifiable {
 
 struct AppSettings {
     var minutes = 10
-    var homeStyle = HomeStyle.glass
+    var homeStyle = HomeStyle.moon
     var lockStyle = LockStyle.classic
-    var font = AyahFont.system
+    var font = AyahFont.quran
     var textSize = 1.0
     var showHijri = false
     var hijriOffset = 0
@@ -74,9 +71,9 @@ struct AppSettings {
         var settings = AppSettings()
         let minutes = store.integer(forKey: Key.minutes)
         if Interval.choices.contains(minutes) { settings.minutes = minutes }
-        settings.homeStyle = store.string(forKey: Key.homeStyle).flatMap(HomeStyle.init) ?? .glass
+        settings.homeStyle = store.string(forKey: Key.homeStyle).flatMap(HomeStyle.init) ?? .moon
         settings.lockStyle = store.string(forKey: Key.lockStyle).flatMap(LockStyle.init) ?? .classic
-        settings.font = store.string(forKey: Key.font).flatMap(AyahFont.init) ?? .system
+        settings.font = store.string(forKey: Key.font).flatMap(AyahFont.init) ?? .quran
         let size = store.double(forKey: Key.textSize)
         if size > 0 { settings.textSize = size }
         settings.showHijri = store.bool(forKey: Key.showHijri)
