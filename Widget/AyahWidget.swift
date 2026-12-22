@@ -2,140 +2,190 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
+// MARK: - Choices in "Edit Widget"
+
+enum IntervalChoice: String, AppEnum {
+    case app, m5, m10, m15, m30, m60, m180, m360, m720, m1440
+
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Change every"
+    static let caseDisplayRepresentations: [IntervalChoice: DisplayRepresentation] = [
+        .app: "Same as the app", .m5: "5 minutes", .m10: "10 minutes", .m15: "15 minutes", .m30: "30 minutes",
+        .m60: "1 hour", .m180: "3 hours", .m360: "6 hours", .m720: "12 hours", .m1440: "Every day"
+    ]
+    var minutes: Int? { Int(rawValue.dropFirst()) }
+}
+
+enum HomeStyleChoice: String, AppEnum {
+    case app, glass, emerald, night, paper, gold, simple
+
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Style"
+    static let caseDisplayRepresentations: [HomeStyleChoice: DisplayRepresentation] = [
+        .app: "Same as the app", .glass: "Glass", .emerald: "Emerald", .night: "Night",
+        .paper: "Mushaf page", .gold: "Gold", .simple: "Simple"
+    ]
+}
+
+enum LockStyleChoice: String, AppEnum {
+    case app, classic, large, boxed, line, date
+
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Style"
+    static let caseDisplayRepresentations: [LockStyleChoice: DisplayRepresentation] = [
+        .app: "Same as the app", .classic: "Ayah and surah", .large: "Ayah only",
+        .boxed: "Glass box", .line: "Side line", .date: "Hijri date"
+    ]
+}
+
+struct HomeConfiguration: WidgetConfigurationIntent {
+    static let title: LocalizedStringResource = "Ayah"
+    static let description = IntentDescription("Choose the style and how often the ayah changes.")
+
+    @Parameter(title: "Style", default: .app) var style: HomeStyleChoice
+    @Parameter(title: "Change every", default: .app) var interval: IntervalChoice
+}
+
+struct LockConfiguration: WidgetConfigurationIntent {
+    static let title: LocalizedStringResource = "Ayah"
+    static let description = IntentDescription("Choose the style and how often the ayah changes.")
+
+    @Parameter(title: "Style", default: .app) var style: LockStyleChoice
+    @Parameter(title: "Change every", default: .app) var interval: IntervalChoice
+}
+
+// MARK: - Timelines
+
 struct AyahEntry: TimelineEntry {
     let date: Date
     let ayah: Ayah
+    let settings: AppSettings
 }
 
-private let skipKey = "skip"
-
-struct NextAyahIntent: AppIntent {
-    static let title: LocalizedStringResource = "Another ayah"
-    static let isDiscoverable = false
-
-    func perform() async throws -> some IntentResult {
-        let store = UserDefaults.standard
-        store.set(store.integer(forKey: skipKey) + 1, forKey: skipKey)
-        return .result()
+private func makeEntries(_ settings: AppSettings, limit: Int, all: Bool) -> [AyahEntry] {
+    let list = Quran.shuffled(limit: limit)
+    let now = Date()
+    let first = Quran.slot(at: now, minutes: settings.minutes)
+    // Up to 12 hours ahead, 72 pictures at most, and always a few of them
+    let count = all ? min(72, max(3, 720 / settings.minutes)) : 1
+    return (0..<count).map { step in
+        AyahEntry(date: step == 0 ? now : Quran.start(of: first + step, minutes: settings.minutes),
+                  ayah: Quran.ayah(in: list, slot: first + step + settings.skip),
+                  settings: settings)
     }
 }
 
-struct AyahProvider: TimelineProvider {
-    /// The longest ayah, in letters, that each size can show whole.
-    private func limit(for family: WidgetFamily) -> Int {
+struct HomeProvider: AppIntentTimelineProvider {
+    private func entries(_ configuration: HomeConfiguration?, _ family: WidgetFamily, all: Bool) -> [AyahEntry] {
+        var settings = AppSettings.load()
+        if let style = configuration.flatMap({ HomeStyle(rawValue: $0.style.rawValue) }) { settings.homeStyle = style }
+        if let minutes = configuration?.interval.minutes { settings.minutes = minutes }
+        return makeEntries(settings, limit: CardSize(family).limit, all: all)
+    }
+    func placeholder(in context: Context) -> AyahEntry { entries(nil, context.family, all: false)[0] }
+    func snapshot(for configuration: HomeConfiguration, in context: Context) async -> AyahEntry {
+        entries(configuration, context.family, all: false)[0]
+    }
+    func timeline(for configuration: HomeConfiguration, in context: Context) async -> Timeline<AyahEntry> {
+        Timeline(entries: entries(configuration, context.family, all: true), policy: .atEnd)
+    }
+}
+
+struct LockProvider: AppIntentTimelineProvider {
+    private func entries(_ configuration: LockConfiguration?, all: Bool) -> [AyahEntry] {
+        var settings = AppSettings.load()
+        if let style = configuration.flatMap({ LockStyle(rawValue: $0.style.rawValue) }) { settings.lockStyle = style }
+        if let minutes = configuration?.interval.minutes { settings.minutes = minutes }
+        return makeEntries(settings, limit: settings.lockStyle.limit, all: all)
+    }
+    func placeholder(in context: Context) -> AyahEntry { entries(nil, all: false)[0] }
+    func snapshot(for configuration: LockConfiguration, in context: Context) async -> AyahEntry {
+        entries(configuration, all: false)[0]
+    }
+    func timeline(for configuration: LockConfiguration, in context: Context) async -> Timeline<AyahEntry> {
+        Timeline(entries: entries(configuration, all: true), policy: .atEnd)
+    }
+}
+
+extension CardSize {
+    init(_ family: WidgetFamily) {
         switch family {
-        case .systemSmall: return 45
-        case .systemMedium: return 90
-        case .systemLarge: return 220
-        default: return 34
+        case .systemSmall: self = .small
+        case .systemMedium: self = .medium
+        default: self = .large
         }
-    }
-
-    private func entries(for family: WidgetFamily, count: Int) -> [AyahEntry] {
-        let list = Quran.shuffled(limit: limit(for: family))
-        let skip = UserDefaults.standard.integer(forKey: skipKey)
-        let now = Date()
-        let first = Quran.slot(at: now)
-        return (0..<count).map { step in
-            let slot = first + step
-            let date = step == 0 ? now : Date(timeIntervalSince1970: Double(slot) * Quran.interval)
-            return AyahEntry(date: date, ayah: Quran.ayah(in: list, slot: slot + skip))
-        }
-    }
-
-    func placeholder(in context: Context) -> AyahEntry { entries(for: context.family, count: 1)[0] }
-
-    func getSnapshot(in context: Context, completion: @escaping (AyahEntry) -> Void) {
-        completion(entries(for: context.family, count: 1)[0])
-    }
-
-    func getTimeline(in context: Context, completion: @escaping (Timeline<AyahEntry>) -> Void) {
-        completion(Timeline(entries: entries(for: context.family, count: 72), policy: .atEnd))   // 12 hours ahead
     }
 }
 
-struct AyahWidgetView: View {
+// MARK: - Widgets
+
+struct HomeEntryView: View {
     @Environment(\.widgetFamily) private var family
     let entry: AyahEntry
+    var body: some View {
+        let settings = entry.settings
+        HomeCard(ayah: entry.ayah, style: settings.homeStyle, size: CardSize(family), font: settings.font,
+                 textSize: settings.textSize,
+                 hijri: settings.showHijri ? Hijri.text(for: entry.date, offset: settings.hijriOffset) : nil)
+            .containerBackground(for: .widget) { HomeBackground(style: settings.homeStyle) }
+    }
+}
 
+struct LockEntryView: View {
+    @Environment(\.widgetFamily) private var family
+    let entry: AyahEntry
+    private func hijri(_ format: String = "d MMMM y") -> String {
+        Hijri.text(for: entry.date, offset: entry.settings.hijriOffset, format: format)
+    }
     var body: some View {
         Group {
             switch family {
-            case .accessoryInline: Text(entry.ayah.reference)
-            case .accessoryRectangular: lockScreen
-            default: homeScreen
-            }
-        }
-        .containerBackground(for: .widget) {
-            // iOS swaps this for its own glass when the Home Screen is set to Clear
-            LinearGradient(colors: [Color(red: 0.27, green: 0.29, blue: 0.32), Color(red: 0.13, green: 0.14, blue: 0.16)],
-                           startPoint: .top, endPoint: .bottom)
-        }
-    }
-
-    private var lockScreen: some View {
-        VStack(spacing: 1) {
-            Text(entry.ayah.text)
-                .font(.system(size: 15, weight: .semibold))
-                .lineLimit(2)
-                .minimumScaleFactor(0.6)
-                .frame(maxHeight: .infinity)
-            Text(entry.ayah.reference)
-                .font(.system(size: 12))
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-        }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-        .environment(\.layoutDirection, .rightToLeft)
-    }
-
-    private var ayahSize: CGFloat {
-        switch family {
-        case .systemSmall: return 18
-        case .systemMedium: return 22
-        default: return 30
-        }
-    }
-
-    private var homeScreen: some View {
-        VStack(spacing: 8) {
-            Text(entry.ayah.text)
-                .font(.system(size: ayahSize, weight: .semibold))
-                .lineSpacing(family == .systemLarge ? 10 : 4)
-                .minimumScaleFactor(0.5)
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .widgetAccentable()
-            HStack(spacing: 6) {
-                Text(entry.ayah.reference)
-                    .font(.system(size: family == .systemSmall ? 12 : 15, weight: .medium))
+            case .accessoryInline:
+                Text(entry.settings.lockStyle == .date ? hijri() : entry.ayah.reference)
+            case .accessoryCircular:
+                ZStack {
+                    AccessoryWidgetBackground()
+                    VStack(spacing: 0) {
+                        Text(entry.settings.lockStyle == .date ? hijri("d") : entry.ayah.numberInArabic)
+                            .font(.system(size: 20, weight: .bold))
+                        Text(entry.settings.lockStyle == .date ? hijri("MMMM") : Quran.surahNames[entry.ayah.surah - 1])
+                            .font(.system(size: 11, weight: .medium))
+                    }
                     .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .frame(maxWidth: .infinity)
-                Button(intent: NextAyahIntent()) {
-                    Image(systemName: "shuffle")
-                        .font(.system(size: 13, weight: .semibold))
-                        .frame(width: 32, height: 32)
-                        .background(.white.opacity(0.18), in: Circle())
+                    .minimumScaleFactor(0.5)
+                    .padding(6)
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Another ayah")
+            default:
+                LockCard(ayah: entry.ayah, style: entry.settings.lockStyle, hijri: hijri())
             }
         }
-        .foregroundStyle(.white)
-        .environment(\.layoutDirection, .rightToLeft)
+        .containerBackground(.clear, for: .widget)
+    }
+}
+
+struct AyahHomeWidget: Widget {
+    var body: some WidgetConfiguration {
+        AppIntentConfiguration(kind: "AyahHomeWidget", intent: HomeConfiguration.self, provider: HomeProvider()) {
+            HomeEntryView(entry: $0)
+        }
+        .configurationDisplayName("Random Ayah")
+        .description("Touch and hold the widget to choose its style and timer.")
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+    }
+}
+
+struct AyahLockWidget: Widget {
+    var body: some WidgetConfiguration {
+        AppIntentConfiguration(kind: "AyahWidget", intent: LockConfiguration.self, provider: LockProvider()) {
+            LockEntryView(entry: $0)
+        }
+        .configurationDisplayName("Random Ayah")
+        .description("Tap the widget while customizing to choose its style and timer.")
+        .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryInline])
     }
 }
 
 @main
-struct AyahWidget: Widget {
-    var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "AyahWidget", provider: AyahProvider()) { entry in
-            AyahWidgetView(entry: entry)
-        }
-        .configurationDisplayName("Random Ayah")
-        .description("A random ayah every 10 minutes.")
-        .supportedFamilies([.accessoryRectangular, .accessoryInline, .systemSmall, .systemMedium, .systemLarge])
+struct AyahWidgets: WidgetBundle {
+    var body: some Widget {
+        AyahHomeWidget()
+        AyahLockWidget()
     }
 }

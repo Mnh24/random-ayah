@@ -3,7 +3,7 @@ import SwiftUI
 @main
 struct RandomAyahApp: App {
     var body: some Scene {
-        WindowGroup { ContentView() }
+        WindowGroup { RootView() }
     }
 }
 
@@ -21,16 +21,35 @@ struct Glass<S: Shape>: ViewModifier {
     }
 }
 
+struct RootView: View {
+    @State private var tab = UserDefaults.standard.integer(forKey: "startTab")
+
+    var body: some View {
+        TabView(selection: $tab) {
+            ContentView().tabItem { Label("Ayah", systemImage: "book") }.tag(0)
+            StylesView(kind: .home).tabItem { Label("Home Screen", systemImage: "square.grid.2x2") }.tag(1)
+            StylesView(kind: .lock).tabItem { Label("Lock Screen", systemImage: "lock") }.tag(2)
+            SettingsView().tabItem { Label("Settings", systemImage: "gearshape") }.tag(3)
+        }
+        .preferredColorScheme(.dark)
+        .tint(Color(red: 0.45, green: 0.88, blue: 0.72))
+    }
+}
+
 struct ContentView: View {
     private let ayat = Quran.shuffled()
     @State private var skip = 0
+    @AppStorage(Key.minutes, store: SharedStore.defaults) private var minutes = 10
+    @AppStorage(Key.font, store: SharedStore.defaults) private var font = AyahFont.system
+    @AppStorage(Key.textSize, store: SharedStore.defaults) private var textSize = 1.0
+    @AppStorage(Key.showHijri, store: SharedStore.defaults) private var showHijri = false
+    @AppStorage(Key.hijriOffset, store: SharedStore.defaults) private var hijriOffset = 0
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
-            page(Quran.ayah(in: ayat, slot: Quran.slot(at: context.date) + skip))
+            page(Quran.ayah(in: ayat, slot: Quran.slot(at: context.date, minutes: minutes) + skip))
         }
-        .background { backdrop }
-        .preferredColorScheme(.dark)
+        .background { Backdrop() }
     }
 
     private func page(_ ayah: Ayah) -> some View {
@@ -71,9 +90,14 @@ struct ContentView: View {
 
     private func card(_ ayah: Ayah) -> some View {
         VStack(spacing: 24) {
+            if showHijri {
+                Text(Hijri.text(for: .now, offset: hijriOffset))
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.white.opacity(0.85))
+            }
             Text(ayah.text)
-                .font(.system(size: 32, weight: .semibold))
-                .lineSpacing(14)
+                .font(font.font(size: 32 * textSize))
+                .lineSpacing(font.lineSpacing(14))
                 .multilineTextAlignment(.center)
             Text(ayah.reference)
                 .font(.title3.weight(.medium))
@@ -84,9 +108,11 @@ struct ContentView: View {
         .frame(maxWidth: .infinity)
         .modifier(Glass(shape: RoundedRectangle(cornerRadius: 32, style: .continuous)))
     }
+}
 
-    /// Soft color behind the glass, so that it has something to bend.
-    private var backdrop: some View {
+/// Soft color behind the glass, so that it has something to bend.
+struct Backdrop: View {
+    var body: some View {
         ZStack {
             Color(red: 0.03, green: 0.12, blue: 0.13)
             Circle().fill(Color(red: 0.05, green: 0.50, blue: 0.42))

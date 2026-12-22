@@ -1,6 +1,7 @@
 name: Build IPA
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 jobs:
   build:
@@ -21,8 +22,13 @@ jobs:
           -derivedDataPath build CODE_SIGNING_ALLOWED=NO
       - name: Pack the IPA
         run: |
+          app=build/Build/Products/Release-iphoneos/RandomAyah.app
+          # A local signature carries the App Group, so that signing tools keep it
+          codesign --force --sign - --entitlements Support/widget.entitlements "$app/PlugIns/AyahWidget.appex"
+          codesign --force --sign - --entitlements Support/app.entitlements "$app"
+          codesign -d --entitlements - "$app"
           mkdir Payload
-          cp -R build/Build/Products/Release-iphoneos/RandomAyah.app Payload/
+          cp -R "$app" Payload/
           zip -qry RandomAyah-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with:

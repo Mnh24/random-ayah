@@ -1,6 +1,6 @@
 # Random Ayah
 
-An iPhone app with Lock Screen and Home Screen widgets. It shows a random ayah in Arabic, with the surah's Arabic name under it, and changes every 10 minutes. It works offline.
+An iPhone app with Lock Screen and Home Screen widgets. It shows a random ayah in Arabic, with the surah's Arabic name under it, and changes on a timer you choose. It works offline.
 
 ## Get the IPA (no Mac needed)
 
@@ -19,3 +19,9 @@ Run `brew install xcodegen && xcodegen generate`, open `RandomAyah.xcodeproj`, c
 ## Quran text
 
 Tanzil Quran Text (Uthmani, Version 1.1), Copyright (C) 2007-2024 Tanzil Project, https://tanzil.net, CC BY 3.0. The text is unchanged. The full notice is in `TANZIL-LICENSE.txt`.
+
+## Settings
+
+The timer, styles, font and Hijri date are set in the app. Each widget can also have its own style and timer under **Edit Widget**. The app passes its settings to the widgets through an App Group. If your signing tool drops it, the app says so and Edit Widget still works.
+
+The Quran font is Amiri Quran, SIL Open Font License 1.1 (`AMIRI-QURAN-LICENSE.txt`).

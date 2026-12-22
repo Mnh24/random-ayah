@@ -29,8 +29,6 @@ private struct SeededGenerator: RandomNumberGenerator {
 }
 
 enum Quran {
-    static let interval: TimeInterval = 600   // a new ayah every 10 minutes
-
     static let surahNames: [String] = lines(of: "surahs")
 
     static let all: [Ayah] = lines(of: "quran").compactMap { line in
@@ -46,8 +44,15 @@ enum Quran {
         return all.filter { $0.letters <= limit }.shuffled(using: &generator)
     }
 
-    static func slot(at date: Date) -> Int {
-        Int((date.timeIntervalSince1970 / interval).rounded(.down))
+    /// Counts periods of `minutes` in local time, so that a daily ayah changes at midnight.
+    static func slot(at date: Date, minutes: Int) -> Int {
+        let local = date.timeIntervalSince1970 + Double(TimeZone.current.secondsFromGMT(for: date))
+        return Int((local / Double(minutes * 60)).rounded(.down))
+    }
+
+    static func start(of slot: Int, minutes: Int) -> Date {
+        let local = Date(timeIntervalSince1970: Double(slot) * Double(minutes * 60))
+        return local.addingTimeInterval(-Double(TimeZone.current.secondsFromGMT(for: local)))
     }
 
     static func ayah(in list: [Ayah], slot: Int) -> Ayah {
