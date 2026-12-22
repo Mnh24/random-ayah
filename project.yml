@@ -34,7 +34,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.randomayah.app
         CODE_SIGN_ENTITLEMENTS: Support/app.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-    scheme: {}
+    scheme:
+      testTargets: [WidgetUITests]
   AyahWidget:
     type: app-extension
     platform: iOS
@@ -52,3 +53,13 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.randomayah.app.widget
         CODE_SIGN_ENTITLEMENTS: Support/widget.entitlements
+  WidgetUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: RandomAyah
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.randomayah.uitests
