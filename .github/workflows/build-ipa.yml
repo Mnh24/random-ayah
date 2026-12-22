@@ -4,9 +4,14 @@ on:
   workflow_dispatch:
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - name: Use the newest Xcode 26
+        run: |
+          app=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$app"
+          xcodebuild -version
       - run: brew install xcodegen
       - run: xcodegen generate
       - name: Build without signing
