@@ -8,27 +8,19 @@ jobs:
     steps:
       - run: |
           mkdir o; cd o
-          cat > p.py <<'P'
-          import urllib.request,urllib.error,re,concurrent.futures as c
-          n=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6]
-          need={f'{s:03d}{a:03d}.mp3' for s,k in enumerate(n,1) for a in range(1,k+1)}
-          R="Minshawy_Mujawwad_64kbps Minshawy_Mujawwad_192kbps Abdul_Basit_Mujawwad_128kbps Husary_Mujawwad_64kbps Husary_128kbps_Mujawwad Mustafa_Ismail_48kbps Mohammad_al_Tablaway_64kbps mahmoud_ali_al_banna_32kbps Saood_ash-Shuraym_64kbps Hudhaify_64kbps Muhammad_Ayyoub_64kbps Muhammad_Jibreel_64kbps Hani_Rifai_64kbps Nasser_Alqatami_128kbps Fares_Abbad_64kbps Ali_Jaber_64kbps Abdullaah_3awwaad_Al-Juhaynee_128kbps ahmed_ibn_ali_al_ajamy_128kbps Abdullah_Matroud_128kbps Khaalid_Abdullaah_al-Qahtaanee_192kbps Abdullah_Basfar_64kbps Ibrahim_Akhdar_64kbps Alafasy_64kbps Yasser_Ad-Dussary_128kbps MaherAlMuaiqly128kbps".split()
-          def g(u,m='GET'):
-              for _ in range(3):
-                  try:
-                      r=urllib.request.urlopen(urllib.request.Request(u,method=m,headers={'User-Agent':'Mozilla/5.0'}),timeout=60);return r.status,int(r.headers.get('Content-Length') or 0),(r.read().decode('utf8','ignore') if m=='GET' else '')
-                  except urllib.error.HTTPError as e:return e.code,0,''
-                  except Exception as e:err=str(e)
-              return -1,0,err
-          for r in R:
-              s,_,t=g(f'https://everyayah.com/data/{r}/')
-              have=set(re.findall(r'\d{6}\.mp3',t));miss=sorted(need-have) if have else None
-              size=0
-              with c.ThreadPoolExecutor(6) as x:
-                  z=list(x.map(lambda k:(k,)+g(f'https://everyayah.com/data/{r}/{k}','HEAD')[:2],[f'{s:03d}{k:03d}.mp3' for s,k in enumerate(n,1)]+['002282.mp3','001001.mp3','009001.mp3']))
-              bad=[k[:2] for k in z if k[1]!=200 or k[2]<1500]
-              print(r,'index',s,len(have),'missing',None if miss is None else (len(miss),miss[:6]),'bad',bad[:6],'002282',[k[2] for k in z if k[0]=='002282.mp3'][:1],flush=True)
+          curl -s -m 30 https://quranenc.com/api/v1/translations/list | python3 -c "import json,sys;[print(json.dumps(t,ensure_ascii=False)) for t in json.load(sys.stdin)['translations'] if t['key'] in ('kurdish_bamoki','kurdish_salahuddin','arabic_moyassar','english_rwwad','english_saheeh')]" > list.txt
+          for k in kurdish_bamoki arabic_moyassar english_rwwad english_saheeh; do for s in $(seq 114); do for t in 1 2 3; do curl -s -m 40 -o $k-$s.json https://quranenc.com/api/v1/translation/sura/$k/$s && python3 -c "import json;json.load(open('$k-$s.json'))" 2>/dev/null && break; sleep 1; done; done; done
+          python3 - <<'P'
+          import json,os
+          for k in ('kurdish_bamoki','arabic_moyassar','english_rwwad','english_saheeh'):
+              r=[]
+              for s in range(1,115):
+                  try:r+=[[int(x['sura']),int(x['aya']),x['translation'],x.get('footnotes')] for x in json.load(open(f'{k}-{s}.json'))['result']]
+                  except Exception as e:print(k,s,e)
+              json.dump(r,open(k+'.json','w'),ensure_ascii=False);print(k,len(r))
           P
-          python3 p.py > all.txt 2>&1 || true
+          rm -f *-*.json
+          for i in 1 2 3 4 5 6 7 8 9 10 11; do curl -s -m 20 -o /dev/null -w "a$i %{http_code} %{size_download}\n" https://cdn.aladhan.com/audio/adhans/a$i.mp3; done > adhans.txt
+          curl -s "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=adhan%20filetype:audio&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&format=json" -A "QuranApp/1.0" > commons.json
           git init -q -b probe-out; git add .; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm o
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-out
