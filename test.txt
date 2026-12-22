@@ -1,0 +1,60 @@
+    t =    53.96s     Check for interrupting elements affecting "Search Widgets" SearchField
+    t =    54.07s     Synthesize event
+    t =    54.82s     Wait for com.apple.springboard to idle
+    t =    54.89s Type 'القرآن' into "Search Widgets" SearchField
+    t =    54.89s     Wait for com.apple.springboard to idle
+    t =    55.34s     Find the "Search Widgets" SearchField
+    t =    55.90s     Check for interrupting elements affecting "Search Widgets" SearchField
+    t =    56.19s     Synthesize event
+    t =    56.55s     Wait for com.apple.springboard to idle
+    t =    59.93s Added attachment named 'w4'
+    t =    60.11s Waiting 5.0s for "القرآن الكريم" StaticText to exist
+    t =    61.15s     Checking `Expect predicate `existsNoRetry == 1` for object "القرآن الكريم" StaticText`
+    t =    61.15s         Checking existence of `"القرآن الكريم" StaticText`
+    t =    61.34s Tap "القرآن الكريم" StaticText
+    t =    61.34s     Wait for com.apple.springboard to idle
+    t =    61.34s     Find the "القرآن الكريم" StaticText
+    t =    61.51s     Check for interrupting elements affecting "القرآن الكريم" StaticText
+    t =    61.58s     Synthesize event
+    t =    61.60s         Scroll element to visible
+    t =    61.61s         Find the "القرآن الكريم" StaticText
+    t =    61.79s         Computed hit point {-1, -1} after scrolling to visible
+    t =    61.79s         Failed: Not hittable: StaticText, {{93.0, 246.0}, {89.7, 20.3}}, label: 'القرآن الكريم'
+    t =    62.80s     Retrying `Tap "القرآن الكريم" StaticText` (attempt #2)
+    t =    62.80s         Wait for com.apple.springboard to idle
+    t =    62.80s         Find the "القرآن الكريم" StaticText
+    t =    63.03s         Check for interrupting elements affecting "القرآن الكريم" StaticText
+    t =    63.11s         Synthesize event
+    t =    63.13s             Scroll element to visible
+    t =    63.14s             Find the "القرآن الكريم" StaticText
+    t =    63.41s             Computed hit point {-1, -1} after scrolling to visible
+    t =    63.41s             Failed: Not hittable: StaticText, {{93.0, 246.0}, {89.7, 20.3}}, label: 'القرآن الكريم'
+    t =    64.41s     Retrying `Tap "القرآن الكريم" StaticText` (attempt #3)
+    t =    64.41s         Wait for com.apple.springboard to idle
+    t =    64.42s         Find the "القرآن الكريم" StaticText
+    t =    64.63s         Check for interrupting elements affecting "القرآن الكريم" StaticText
+    t =    64.73s         Synthesize event
+    t =    64.77s             Scroll element to visible
+    t =    64.77s             Find the "القرآن الكريم" StaticText
+    t =    64.94s             Computed hit point {-1, -1} after scrolling to visible
+    t =    64.95s             Failed: Not hittable: StaticText, {{93.0, 246.0}, {89.7, 20.3}}, label: 'القرآن الكريم'
+    t =    64.95s Requesting snapshot of accessibility hierarchy for app with pid 1522
+/Users/runner/work/random-ayah/random-ayah/UITests/WidgetTest.swift:24: error: -[WidgetUITests.WidgetTest testAddWidget] : Failed to not hittable: StaticText, {{93.0, 246.0}, {89.7, 20.3}}, label: 'القرآن الكريم'
+    t =    66.54s Tear Down
+Test Case '-[WidgetUITests.WidgetTest testAddWidget]' failed (67.085 seconds).
+Test Suite 'WidgetTest' failed at 2026-12-22 12:11:09.918.
+	 Executed 1 test, with 1 failure (0 unexpected) in 67.085 (67.087) seconds
+Test Suite 'WidgetUITests.xctest' failed at 2026-12-22 12:11:09.918.
+	 Executed 1 test, with 1 failure (0 unexpected) in 67.085 (67.087) seconds
+Test Suite 'All tests' failed at 2026-12-22 12:11:09.919.
+	 Executed 1 test, with 1 failure (0 unexpected) in 67.085 (67.089) seconds
+2026-12-22 12:11:44.946 xcodebuild[2636:12193] [MT] IDETestOperationsObserverDebug: 141.656 elapsed -- Testing started completed.
+2026-12-22 12:11:44.947 xcodebuild[2636:12193] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 12:11:44.947 xcodebuild[2636:12193] [MT] IDETestOperationsObserverDebug: 141.656 sec, +141.656 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/random-ayah/random-ayah/build/Logs/Test/Test-RandomAyah-2026.12.22_12-07-22-+0000.xcresult
+
+** TEST FAILED **
+
+Testing started

@@ -1,0 +1,600 @@
+2026-12-22 12:10:19.710 Df chronod[1586:8c4d] [com.apple.chrono:widgetEntryDescriptorObserver-verbose] [Placeholder] Updating descriptor: [com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemSmall::(null)~(null)] with: <CHSWidgetDescriptor: 0x105456d70> {
+    extensionIdentity = com.randomayah.app::com.randomayah.app.widget;
+    kind = quran.home.word;
+    displayName = "وشە · Word";
+    intentType = 0x0;
+    enabled = YES;
+    enablement = 0;
+    version = 2;
+    preferredBackgroundStyle = 0;
+    supportsVibrantContent = NO;
+    supportsAccentedContent = YES;
+    backgroundRemovable = YES;
+    sdkVersion = 26.2;
+    platform = 3;
+    hasDefaultIntent = NO;
+    supportedFamilies = "(systemSmall, systemMedium, systemLarge)";
+    localeToken = aSHSfDpaK2Xr+O03r4oPJj3ufh0=;
+    spatialChromeStyles = (none);
+    spatialSurface = glass;
+    wantsLiveScene = NO;
+    requestedDataProtection = 2;
+    widgetDescription = "وشەیەک و واتاکەی · A word and its meaning";
+    configurationBackgroundColor = 0x0;
+    configurationAccentColor = 0x0;
+}
+2026-12-22 12:10:19.710 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemSmall::174.67/174.67/29.69:(null)~(null)] on local Add to store.  Marked as state: reload
+2026-12-22 12:10:19.710 Df chronod[1586:8c4d] [com.apple.chrono:placeholder] Will fetch placeholder for variantKey: [com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemSmall::174.67/174.67/29.69:(null)~(null)] on local
+2026-12-22 12:10:19.711 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget scheduled [initial-immediate-free-1]
+2026-12-22 12:10:19.711 Df chronod[1586:8c4d] [com.apple.chrono:widgetEntryDescriptorObserver-verbose] [Placeholder] Updating descriptor: [com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemMedium::(null)~(null)] with: <CHSWidgetDescriptor: 0x105456d70> {
+    extensionIdentity = com.randomayah.app::com.randomayah.app.widget;
+    kind = quran.home.word;
+    displayName = "وشە · Word";
+    intentType = 0x0;
+    enabled = YES;
+    enablement = 0;
+    version = 2;
+    preferredBackgroundStyle = 0;
+    supportsVibrantContent = NO;
+    supportsAccentedContent = YES;
+    backgroundRemovable = YES;
+    sdkVersion = 26.2;
+    platform = 3;
+    hasDefaultIntent = NO;
+    supportedFamilies = "(systemSmall, systemMedium, systemLarge)";
+    localeToken = aSHSfDpaK2Xr+O03r4oPJj3ufh0=;
+    spatialChromeStyles = (none);
+    spatialSurface = glass;
+    wantsLiveScene = NO;
+    requestedDataProtection = 2;
+    widgetDescription = "وشەیەک و واتاکەی · A word and its meaning";
+    configurationBackgroundColor = 0x0;
+    configurationAccentColor = 0x0;
+}
+2026-12-22 12:10:19.711 Df chronod[1586:3710] [com.apple.chrono:taskservice] [F5180F67]: task submitted placeholder<com.randomayah.app::com.randomayah.app.widget>.F5180F67
+2026-12-22 12:10:19.713 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemMedium::372.00/174.67/29.69:(null)~(null)] on local Add to store.  Marked as state: reload
+2026-12-22 12:10:19.714 Df chronod[1586:8c4d] [com.apple.chrono:placeholder] Will fetch placeholder for variantKey: [com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemMedium::372.00/174.67/29.69:(null)~(null)] on local
+2026-12-22 12:10:19.714 Df chronod[1586:8c4d] [com.apple.chrono:widgetEntryDescriptorObserver-verbose] [Placeholder] Updating descriptor: [com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemLarge::(null)~(null)] with: <CHSWidgetDescriptor: 0x105456d70> {
+    extensionIdentity = com.randomayah.app::com.randomayah.app.widget;
+    kind = quran.home.word;
+    displayName = "وشە · Word";
+    intentType = 0x0;
+    enabled = YES;
+    enablement = 0;
+    version = 2;
+    preferredBackgroundStyle = 0;
+    supportsVibrantContent = NO;
+    supportsAccentedContent = YES;
+    backgroundRemovable = YES;
+    sdkVersion = 26.2;
+    platform = 3;
+    hasDefaultIntent = NO;
+    supportedFamilies = "(systemSmall, systemMedium, systemLarge)";
+    localeToken = aSHSfDpaK2Xr+O03r4oPJj3ufh0=;
+    spatialChromeStyles = (none);
+    spatialSurface = glass;
+    wantsLiveScene = NO;
+    requestedDataProtection = 2;
+    widgetDescription = "وشەیەک و واتاکەی · A word and its meaning";
+    configurationBackgroundColor = 0x0;
+    configurationAccentColor = 0x0;
+}
+2026-12-22 12:10:19.716 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemLarge::372.00/388.00/29.69:(null)~(null)] on local Add to store.  Marked as state: reload
+2026-12-22 12:10:19.718 Df chronod[1586:8c4d] [com.apple.chrono:placeholder] Will fetch placeholder for variantKey: [com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemLarge::372.00/388.00/29.69:(null)~(null)] on local
+2026-12-22 12:10:19.719 Df chronod[1586:3710] [com.apple.chrono:taskservice] [F5180F67]: placeholder<com.randomayah.app::com.randomayah.app.widget>.F5180F67 overridden for budget exempt reason: free
+2026-12-22 12:10:19.719 Df chronod[1586:1ee8] [com.apple.chrono:taskservice] Add pending task: placeholder<com.randomayah.app::com.randomayah.app.widget>.F5180F67
+2026-12-22 12:10:19.720 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Task [61] com.randomayah.app::com.randomayah.app.widget Scheduled with cancellable token: [<TaskService.TaskCancellable: TaskID: F5180F67>]
+2026-12-22 12:10:19.720 Df chronod[1586:1ee8] [com.apple.chrono:taskservice] Popped next task: placeholder<com.randomayah.app::com.randomayah.app.widget>.F5180F67 from backgroundOpportunistic
+2026-12-22 12:10:19.720 Df chronod[1586:1ee8] [com.apple.chrono:taskservice] Remove pending task: placeholder<com.randomayah.app::com.randomayah.app.widget>.F5180F67
+2026-12-22 12:10:19.720 Df chronod[1586:1ee8] [com.apple.chrono:taskservice] [F5180F67]: starting pended task placeholder<com.randomayah.app::com.randomayah.app.widget>.F5180F67; pendingTasks.count = 0
+2026-12-22 12:10:19.721 Df chronod[1586:2afd] [com.apple.chrono:tasksession] [F5180F67]: start() with task placeholder<com.randomayah.app::com.randomayah.app.widget>.F5180F67
+2026-12-22 12:10:19.721 Df chronod[1586:2afd] [com.apple.chrono:tasksession] [F5180F67]: _taskQueue_setup() with task placeholder<com.randomayah.app::com.randomayah.app.widget>.F5180F67
+2026-12-22 12:10:19.721 Df chronod[1586:2afd] [com.apple.chrono:session] [com.randomayah.app.widget] Creating session...
+2026-12-22 12:10:19.721 Df chronod[1586:2afd] [com.apple.chrono:session] Overriding assertion attributes in launch case: com.randomayah.app.widget
+2026-12-22 12:10:19.721 Df chronod[1586:2afd] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.randomayah.app.widget instance ID: Optional([_EXExtensionInstanceIdentifier: 4A1B93EC-61DB-4324-8C8C-19E365954499])
+2026-12-22 12:10:19.723 Df chronod[1586:3934] [com.apple.chrono:replication-verbose] Requesting reload of local icons for replication: [com.randomayah.app]
+2026-12-22 12:10:19.724 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemSmall::174.67/174.67/29.69:(null)~(null)] on local assertion: acquired (1)
+2026-12-22 12:10:19.725 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemSmall::174.67/174.67/29.69:(null)~(null)] on local assertion: acquired (1)
+2026-12-22 12:10:19.729 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemLarge::372.00/388.00/29.69:(null)~(null)] on local assertion: acquired (1)
+2026-12-22 12:10:19.729 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemMedium::372.00/174.67/29.69:(null)~(null)] on local assertion: acquired (1)
+2026-12-22 12:10:19.729 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget Reload with configuration [initial-immediate-free-1]
+2026-12-22 12:10:19.729 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] record reload: com.randomayah.app::com.randomayah.app.widget = initial
+2026-12-22 12:10:19.730 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Task [62] com.randomayah.app::com.randomayah.app.widget Preparing reload
+2026-12-22 12:10:19.740 Df chronod[1586:2afd] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.randomayah.app.widget([osservice<com.apple.chronod>:1586])>{vt hash: 100468119}[uuid:4A1B93EC-61DB-4324-8C8C-19E365954499]{definition:com.randomayah.app.widget[extension][client]}:12029]
+2026-12-22 12:10:19.744 Df chronod[1586:3934] [com.apple.chrono:replication-verbose] Requesting replication of 1 out of 1 extensions: [com.randomayah.app::com.randomayah.app.widget]
+2026-12-22 12:10:19.746 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Task [62] com.randomayah.app::com.randomayah.app.widget Replacing all tasks
+2026-12-22 12:10:19.747 Df chronod[1586:2afd] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.randomayah.app.widget instance ID: Optional([_EXExtensionInstanceIdentifier: 4A1B93EC-61DB-4324-8C8C-19E365954499]) pid: 12029.
+2026-12-22 12:10:19.748 Df chronod[1586:2afd] [com.apple.chrono:keepalive] Added: <Task 35983CEA-31C0-416E-BFB1-513F93D42FCF: placeholder<com.randomayah.app::com.randomayah.app.widget>>
+2026-12-22 12:10:19.748 Df chronod[1586:2afd] [com.apple.chrono:tasksession] [F5180F67]: _taskQueue_execute() with task placeholder<com.randomayah.app::com.randomayah.app.widget>.F5180F67
+2026-12-22 12:10:19.748 Df chronod[1586:2afd] [com.apple.chrono:placeholder.store] Reload com.randomayah.app::com.randomayah.app.widget: begin
+2026-12-22 12:10:19.748 Df chronod[1586:2afd] [com.apple.chrono:keepalive] Added: Reload placeholders: com.randomayah.app::com.randomayah.app.widget
+2026-12-22 12:10:19.750 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Task [62] com.randomayah.app::com.randomayah.app.widget Dispatching new task
+2026-12-22 12:10:19.750 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Task [62] com.randomayah.app::com.randomayah.app.widget Scheduling reload with configuration: [initial-immediate-free-1]
+2026-12-22 12:10:19.750 Df chronod[1586:1ee8] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget Checking cache because config reason is initial
+2026-12-22 12:10:19.751 Df chronod[1586:1ee8] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget scheduled [initial-immediate-free-1]
+2026-12-22 12:10:19.751 Df chronod[1586:1ee8] [com.apple.chrono:taskservice] [C7C00D19]: task submitted placeholder<com.randomayah.app::com.randomayah.app.widget>.C7C00D19
+2026-12-22 12:10:19.760 Df chronod[1586:1ee8] [com.apple.chrono:taskservice] [C7C00D19]: placeholder<com.randomayah.app::com.randomayah.app.widget>.C7C00D19 overridden for budget exempt reason: free
+2026-12-22 12:10:19.760 Df chronod[1586:1ee8] [com.apple.chrono:placeholder.store] Task [62] com.randomayah.app::com.randomayah.app.widget Scheduled with cancellable token: [<TaskService.TaskCancellable: TaskID: C7C00D19>]
+2026-12-22 12:10:19.760 Df chronod[1586:1ee8] [com.apple.chrono:taskservice] Add pending task: placeholder<com.randomayah.app::com.randomayah.app.widget>.C7C00D19
+2026-12-22 12:10:19.761 Df chronod[1586:1ee8] [com.apple.chrono:taskservice] Would pop task, but all extensions are busy, namely [com.randomayah.app::com.randomayah.app.widget]
+2026-12-22 12:10:19.763 Df chronod[1586:3934] [com.apple.chrono:replication-verbose] Requesting reload of local icons for replication: [com.randomayah.app]
+2026-12-22 12:10:19.764 Df chronod[1586:8c4d] [com.apple.chrono:widgetEntryDescriptorObserver-verbose] [Placeholder] Updating descriptor: [com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryCircular::(null)~(null)] with: <CHSWidgetDescriptor: 0x105475760> {
+    extensionIdentity = com.randomayah.app::com.randomayah.app.widget;
+    kind = quran.lock.ayah;
+    displayName = "ئایەت · Ayah";
+    intentType = 0x0;
+    enabled = YES;
+    enablement = 0;
+    version = 2;
+    preferredBackgroundStyle = 0;
+    supportsVibrantContent = NO;
+    supportsAccentedContent = YES;
+    backgroundRemovable = YES;
+    sdkVersion = 26.2;
+    platform = 3;
+    hasDefaultIntent = NO;
+    supportedFamilies = "(accessoryCircular, accessoryRectangular, accessoryInline)";
+    localeToken = aSHSfDpaK2Xr+O03r4oPJj3ufh0=;
+    spatialChromeStyles = (none);
+    spatialSurface = glass;
+    wantsLiveScene = NO;
+    requestedDataProtection = 2;
+    widgetDescription = "ئایەتێکی قورئان · An ayah of the Quran";
+    configurationBackgroundColor = 0x0;
+    configurationAccentColor = 0x0;
+}
+2026-12-22 12:10:19.764 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryCircular::76.00/76.00/38.00:(null)~(null)] on local Add to store.  Marked as state: reload
+2026-12-22 12:10:19.769 Df chronod[1586:8c4d] [com.apple.chrono:placeholder] Will fetch placeholder for variantKey: [com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryCircular::76.00/76.00/38.00:(null)~(null)] on local
+2026-12-22 12:10:19.770 Df chronod[1586:8c4d] [com.apple.chrono:widgetEntryDescriptorObserver-verbose] [Placeholder] Updating descriptor: [com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryRectangular::(null)~(null)] with: <CHSWidgetDescriptor: 0x105475760> {
+    extensionIdentity = com.randomayah.app::com.randomayah.app.widget;
+    kind = quran.lock.ayah;
+    displayName = "ئایەت · Ayah";
+    intentType = 0x0;
+    enabled = YES;
+    enablement = 0;
+    version = 2;
+    preferredBackgroundStyle = 0;
+    supportsVibrantContent = NO;
+    supportsAccentedContent = YES;
+    backgroundRemovable = YES;
+    sdkVersion = 26.2;
+    platform = 3;
+    hasDefaultIntent = NO;
+    supportedFamilies = "(accessoryCircular, accessoryRectangular, accessoryInline)";
+    localeToken = aSHSfDpaK2Xr+O03r4oPJj3ufh0=;
+    spatialChromeStyles = (none);
+    spatialSurface = glass;
+    wantsLiveScene = NO;
+    requestedDataProtection = 2;
+    widgetDescription = "ئایەتێکی قورئان · An ayah of the Quran";
+    configurationBackgroundColor = 0x0;
+    configurationAccentColor = 0x0;
+}
+2026-12-22 12:10:19.770 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryRectangular::174.00/76.00/0.00:(null)~(null)] on local Add to store.  Marked as state: reload
+2026-12-22 12:10:19.770 Df chronod[1586:8c4d] [com.apple.chrono:placeholder] Will fetch placeholder for variantKey: [com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryRectangular::174.00/76.00/0.00:(null)~(null)] on local
+2026-12-22 12:10:19.772 Df chronod[1586:8c4d] [com.apple.chrono:widgetEntryDescriptorObserver-verbose] [Placeholder] Updating descriptor: [com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryInline::(null)~(null)] with: <CHSWidgetDescriptor: 0x105475760> {
+    extensionIdentity = com.randomayah.app::com.randomayah.app.widget;
+    kind = quran.lock.ayah;
+    displayName = "ئایەت · Ayah";
+    intentType = 0x0;
+    enabled = YES;
+    enablement = 0;
+    version = 2;
+    preferredBackgroundStyle = 0;
+    supportsVibrantContent = NO;
+    supportsAccentedContent = YES;
+    backgroundRemovable = YES;
+    sdkVersion = 26.2;
+    platform = 3;
+    hasDefaultIntent = NO;
+    supportedFamilies = "(accessoryCircular, accessoryRectangular, accessoryInline)";
+    localeToken = aSHSfDpaK2Xr+O03r4oPJj3ufh0=;
+    spatialChromeStyles = (none);
+    spatialSurface = glass;
+    wantsLiveScene = NO;
+    requestedDataProtection = 2;
+    widgetDescription = "ئایەتێکی قورئان · An ayah of the Quran";
+    configurationBackgroundColor = 0x0;
+    configurationAccentColor = 0x0;
+}
+2026-12-22 12:10:19.773 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryInline::370.00/36.00/0.00:(null)~(null)] on local Add to store.  Marked as state: reload
+2026-12-22 12:10:19.773 Df chronod[1586:8c4d] [com.apple.chrono:placeholder] Will fetch placeholder for variantKey: [com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryInline::370.00/36.00/0.00:(null)~(null)] on local
+2026-12-22 12:10:19.774 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryInline::370.00/36.00/0.00:(null)~(null)] on local assertion: acquired (1)
+2026-12-22 12:10:19.774 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryCircular::76.00/76.00/38.00:(null)~(null)] on local assertion: acquired (1)
+2026-12-22 12:10:19.776 Df AyahWidget[12029:924f] [com.apple.chrono:placeholder] Batch begin (pl-b61e27) - locale: en_US (fixed en_US)
+2026-12-22 12:10:19.776 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryRectangular::174.00/76.00/0.00:(null)~(null)] on local assertion: acquired (1)
+2026-12-22 12:10:19.776 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget Reload with configuration [initial-immediate-free-1]
+2026-12-22 12:10:19.776 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] record reload: com.randomayah.app::com.randomayah.app.widget = initial
+2026-12-22 12:10:19.777 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Task [63] com.randomayah.app::com.randomayah.app.widget Preparing reload
+2026-12-22 12:10:19.777 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Task [63] com.randomayah.app::com.randomayah.app.widget Replacing all tasks
+2026-12-22 12:10:19.777 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Task [63] com.randomayah.app::com.randomayah.app.widget Dispatching new task
+2026-12-22 12:10:19.777 Df chronod[1586:8c4d] [com.apple.chrono:taskservice] Remove pending task: placeholder<com.randomayah.app::com.randomayah.app.widget>.C7C00D19
+2026-12-22 12:10:19.777 Df chronod[1586:8c4d] [com.apple.chrono:taskservice] [C7C00D19]: cancelling placeholder<com.randomayah.app::com.randomayah.app.widget>.C7C00D19
+2026-12-22 12:10:19.777 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Task [63] com.randomayah.app::com.randomayah.app.widget Scheduling reload with configuration: [initial-immediate-free-1]
+2026-12-22 12:10:19.778 Df chronod[1586:3934] [com.apple.chrono:placeholder.store] Task [62] com.randomayah.app::com.randomayah.app.widget Completed
+2026-12-22 12:10:19.778 Df chronod[1586:3934] [com.apple.chrono:placeholder.store] Task [62] com.randomayah.app::com.randomayah.app.widget Ignored as it was replaced by task [63]
+2026-12-22 12:10:19.778 Df chronod[1586:3934] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget Checking cache because config reason is initial
+2026-12-22 12:10:19.779 Df chronod[1586:3934] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget scheduled [initial-immediate-free-1]
+2026-12-22 12:10:19.779 Df chronod[1586:8c4d] [com.apple.chrono:widgetEntryDescriptorObserver-verbose] [Placeholder] Updating descriptor: [com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryRectangular::(null)~(null)] with: <CHSWidgetDescriptor: 0x105452300> {
+    extensionIdentity = com.randomayah.app::com.randomayah.app.widget;
+    kind = quran.lock.word;
+    displayName = "وشە · Word";
+    intentType = 0x0;
+    enabled = YES;
+    enablement = 0;
+    version = 2;
+    preferredBackgroundStyle = 0;
+    supportsVibrantContent = NO;
+    supportsAccentedContent = YES;
+    backgroundRemovable = YES;
+    sdkVersion = 26.2;
+    platform = 3;
+    hasDefaultIntent = NO;
+    supportedFamilies = "(accessoryRectangular, accessoryInline)";
+    localeToken = aSHSfDpaK2Xr+O03r4oPJj3ufh0=;
+    spatialChromeStyles = (none);
+    spatialSurface = glass;
+    wantsLiveScene = NO;
+    requestedDataProtection = 2;
+    widgetDescription = "وشەیەک و واتاکەی · A word and its meaning";
+    configurationBackgroundColor = 0x0;
+    configurationAccentColor = 0x0;
+}
+2026-12-22 12:10:19.779 Df chronod[1586:3934] [com.apple.chrono:taskservice] [A14B5C4D]: task submitted placeholder<com.randomayah.app::com.randomayah.app.widget>.A14B5C4D
+2026-12-22 12:10:19.779 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryRectangular::174.00/76.00/0.00:(null)~(null)] on local Add to store.  Marked as state: reload
+2026-12-22 12:10:19.780 Df chronod[1586:8c4d] [com.apple.chrono:placeholder] Will fetch placeholder for variantKey: [com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryRectangular::174.00/76.00/0.00:(null)~(null)] on local
+2026-12-22 12:10:19.781 Df chronod[1586:8c4d] [com.apple.chrono:widgetEntryDescriptorObserver-verbose] [Placeholder] Updating descriptor: [com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryInline::(null)~(null)] with: <CHSWidgetDescriptor: 0x105452300> {
+    extensionIdentity = com.randomayah.app::com.randomayah.app.widget;
+    kind = quran.lock.word;
+    displayName = "وشە · Word";
+    intentType = 0x0;
+    enabled = YES;
+    enablement = 0;
+    version = 2;
+    preferredBackgroundStyle = 0;
+    supportsVibrantContent = NO;
+    supportsAccentedContent = YES;
+    backgroundRemovable = YES;
+    sdkVersion = 26.2;
+    platform = 3;
+    hasDefaultIntent = NO;
+    supportedFamilies = "(accessoryRectangular, accessoryInline)";
+    localeToken = aSHSfDpaK2Xr+O03r4oPJj3ufh0=;
+    spatialChromeStyles = (none);
+    spatialSurface = glass;
+    wantsLiveScene = NO;
+    requestedDataProtection = 2;
+    widgetDescription = "وشەیەک و واتاکەی · A word and its meaning";
+    configurationBackgroundColor = 0x0;
+    configurationAccentColor = 0x0;
+}
+2026-12-22 12:10:19.781 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryInline::370.00/36.00/0.00:(null)~(null)] on local Add to store.  Marked as state: reload
+2026-12-22 12:10:19.781 Df chronod[1586:8c4d] [com.apple.chrono:placeholder] Will fetch placeholder for variantKey: [com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryInline::370.00/36.00/0.00:(null)~(null)] on local
+2026-12-22 12:10:19.784 Df chronod[1586:3934] [com.apple.chrono:taskservice] [A14B5C4D]: placeholder<com.randomayah.app::com.randomayah.app.widget>.A14B5C4D overridden for budget exempt reason: free
+2026-12-22 12:10:19.784 Df chronod[1586:3934] [com.apple.chrono:placeholder.store] Task [63] com.randomayah.app::com.randomayah.app.widget Scheduled with cancellable token: [<TaskService.TaskCancellable: TaskID: A14B5C4D>]
+2026-12-22 12:10:19.784 Df chronod[1586:3710] [com.apple.chrono:taskservice] Add pending task: placeholder<com.randomayah.app::com.randomayah.app.widget>.A14B5C4D
+2026-12-22 12:10:19.784 Df chronod[1586:3710] [com.apple.chrono:taskservice] Would pop task, but all extensions are busy, namely [com.randomayah.app::com.randomayah.app.widget]
+2026-12-22 12:10:19.785 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryInline::370.00/36.00/0.00:(null)~(null)] on local assertion: acquired (1)
+2026-12-22 12:10:19.788 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryRectangular::174.00/76.00/0.00:(null)~(null)] on local assertion: acquired (1)
+2026-12-22 12:10:19.788 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget Reload with configuration [initial-immediate-free-1]
+2026-12-22 12:10:19.788 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] record reload: com.randomayah.app::com.randomayah.app.widget = initial
+2026-12-22 12:10:19.788 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Task [64] com.randomayah.app::com.randomayah.app.widget Preparing reload
+2026-12-22 12:10:19.788 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Task [64] com.randomayah.app::com.randomayah.app.widget Replacing all tasks
+2026-12-22 12:10:19.788 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Task [64] com.randomayah.app::com.randomayah.app.widget Dispatching new task
+2026-12-22 12:10:19.788 Df chronod[1586:8c4d] [com.apple.chrono:taskservice] Remove pending task: placeholder<com.randomayah.app::com.randomayah.app.widget>.A14B5C4D
+2026-12-22 12:10:19.788 Df chronod[1586:8c4d] [com.apple.chrono:taskservice] [A14B5C4D]: cancelling placeholder<com.randomayah.app::com.randomayah.app.widget>.A14B5C4D
+2026-12-22 12:10:19.789 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Task [64] com.randomayah.app::com.randomayah.app.widget Scheduling reload with configuration: [initial-immediate-free-1]
+2026-12-22 12:10:19.789 Df chronod[1586:1ee8] [com.apple.chrono:placeholder.store] Task [63] com.randomayah.app::com.randomayah.app.widget Completed
+2026-12-22 12:10:19.789 Df chronod[1586:1ee8] [com.apple.chrono:placeholder.store] Task [63] com.randomayah.app::com.randomayah.app.widget Ignored as it was replaced by task [64]
+2026-12-22 12:10:19.790 Df chronod[1586:1ee8] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget Checking cache because config reason is initial
+2026-12-22 12:10:19.791 Df chronod[1586:1ee8] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget scheduled [initial-immediate-free-1]
+2026-12-22 12:10:19.791 Df chronod[1586:1ee8] [com.apple.chrono:taskservice] [CCEDF701]: task submitted placeholder<com.randomayah.app::com.randomayah.app.widget>.CCEDF701
+2026-12-22 12:10:19.798 Df chronod[1586:1ee8] [com.apple.chrono:taskservice] [CCEDF701]: placeholder<com.randomayah.app::com.randomayah.app.widget>.CCEDF701 overridden for budget exempt reason: free
+2026-12-22 12:10:19.798 Df chronod[1586:1ee8] [com.apple.chrono:placeholder.store] Task [64] com.randomayah.app::com.randomayah.app.widget Scheduled with cancellable token: [<TaskService.TaskCancellable: TaskID: CCEDF701>]
+2026-12-22 12:10:19.798 Df chronod[1586:8c4d] [com.apple.chrono:taskservice] Add pending task: placeholder<com.randomayah.app::com.randomayah.app.widget>.CCEDF701
+2026-12-22 12:10:19.798 Df chronod[1586:8c4d] [com.apple.chrono:taskservice] Would pop task, but all extensions are busy, namely [com.randomayah.app::com.randomayah.app.widget]
+2026-12-22 12:10:19.806 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.home.ayah:systemMedium - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_gpGpEt/systemMedium----372.00w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline
+2026-12-22 12:10:19.808 A  AyahWidget[12029:91ab] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-22 12:10:19.809 Df AyahWidget[12029:91ab] [com.apple.containermanager:xpc] Requesting app group container lookup; identifier = group.com.randomayah.app, euid = 501, uid = 501, platform = 7
+2026-12-22 12:10:19.816 Df AyahWidget[12029:91ab] [com.apple.containermanager:sandbox] Consumed sandbox extension; path = [/Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Shared/AppGroup/228FCCC2-2935-4FC1-977B-28FB4C4FDF55], handle = 0
+2026-12-22 12:10:19.816 Df AyahWidget[12029:91ab] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-22 12:10:19.816 A  AyahWidget[12029:91ab] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-22 12:10:19.816 Df AyahWidget[12029:91ab] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-22 12:10:19.869 Df AyahWidget[12029:924f] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.frontboard.systemappservices
+2026-12-22 12:10:19.869 Df AyahWidget[12029:924f] [com.apple.xpc:connection] [0x104e71080] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-22 12:10:19.884 Df AyahWidget[12029:91ab] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x105808350> for initial
+2026-12-22 12:10:19.885 Df AyahWidget[12029:91ab] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x105808350> for CADisplay KVO
+2026-12-22 12:10:19.887 Df AyahWidget[12029:91ab] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-22 12:10:19.888 Df AyahWidget[12029:91ab] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-22 12:10:19.905 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:19.951 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:19.997 Df AyahWidget[12029:924f] [com.apple.xpc:connection] [0x104f45640] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-22 12:10:20.102 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.103 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.148 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.155 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.162 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.163 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.167 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.171 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.201 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.home.ayah:systemMedium - success.
+2026-12-22 12:10:20.201 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.home.ayah:systemSmall - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_hQSoEq/systemSmall----390.00w-390.00h-66.30r-2azMs3jP#ejKodteh59YrbEwN6shGPgjuKmOpW54LWQ=.chrono-timeline
+2026-12-22 12:10:20.202 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.202 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.203 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.208 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.209 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.213 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.216 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.216 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.219 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.222 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.223 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.226 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.228 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.231 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.233 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.270 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.285 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.home.ayah:systemSmall - success.
+2026-12-22 12:10:20.285 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.home.ayah:systemSmall - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_94H1zw/systemSmall----174.67w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline
+2026-12-22 12:10:20.286 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.287 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.294 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.535 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.539 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.539 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.544 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.551 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.558 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.561 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.562 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.569 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.home.ayah:systemSmall - success.
+2026-12-22 12:10:20.569 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.home.ayah:systemLarge - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_TvvCA8/systemLarge----372.00w-388.00h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline
+2026-12-22 12:10:20.571 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.573 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.576 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.579 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.584 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.589 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.593 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.596 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.home.ayah:systemLarge - success.
+2026-12-22 12:10:20.596 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Batch ended (pl-b61e27) - success
+2026-12-22 12:10:20.596 Df AyahWidget[12029:91ab] [com.apple.BackBoard:Display] [FBSDisplaySource 1-1] silently connecting raw configuration: <FBSDisplayConfiguration: 0x600003d24b40; Main; mode: "430x932@3x 60Hz p3 SDR">
+2026-12-22 12:10:20.602 Df chronod[1586:8c4d] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemMedium::372.00/174.67/29.69:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemMedium----372.00w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemMedium----372.00w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_gpGpEt/systemMedium----372.00w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q<…>
+2026-12-22 12:10:20.605 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.home.ayah:systemMedium: succeeded with 1 entries
+2026-12-22 12:10:20.607 Df chronod[1586:8c4d] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemSmall::174.67/174.67/29.69:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemSmall----390.00w-390.00h-66.30r-2azMs3jP%23ejKodteh59YrbEwN6shGPgjuKmOpW54LWQ=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemSmall----390.00w-390.00h-66.30r-2azMs3jP%23ejKodteh59YrbEwN6shGPgjuKmOpW54LWQ=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_hQSoEq/systemSmall----390.00w-390.00h-66.30r-2azMs3jP#ejKodteh59Y<…>
+2026-12-22 12:10:20.608 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.home.ayah:systemSmall: succeeded with 1 entries
+2026-12-22 12:10:20.610 Df chronod[1586:8c4d] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemSmall::174.67/174.67/29.69:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemSmall----174.67w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemSmall----174.67w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_94H1zw/systemSmall----174.67w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFm<…>
+2026-12-22 12:10:20.611 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.home.ayah:systemSmall: succeeded with 1 entries
+2026-12-22 12:10:20.614 Df chronod[1586:8c4d] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemLarge::372.00/388.00/29.69:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemLarge----372.00w-388.00h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemLarge----372.00w-388.00h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_TvvCA8/systemLarge----372.00w-388.00h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFm<…>
+2026-12-22 12:10:20.615 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.home.ayah:systemLarge: succeeded with 1 entries
+2026-12-22 12:10:20.615 Df chronod[1586:8c4d] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget reload: end
+2026-12-22 12:10:20.616 Df chronod[1586:8c4d] [com.apple.chrono:keepalive] Removed: Reload placeholders: com.randomayah.app::com.randomayah.app.widget
+2026-12-22 12:10:20.616 Df chronod[1586:3934] [com.apple.chrono:keepalive] Removed: <Task 35983CEA-31C0-416E-BFB1-513F93D42FCF: placeholder<com.randomayah.app::com.randomayah.app.widget>>
+2026-12-22 12:10:20.616 Df chronod[1586:3934] [com.apple.chrono:tasksession] [F5180F67]: _taskQueue_evaluate() with task placeholder<com.randomayah.app::com.randomayah.app.widget>.F5180F67
+2026-12-22 12:10:20.616 Df chronod[1586:3934] [com.apple.chrono:tasksession] [F5180F67]: _taskQueue_teardown() with task placeholder<com.randomayah.app::com.randomayah.app.widget>.F5180F67
+2026-12-22 12:10:20.616 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Task [61] com.randomayah.app::com.randomayah.app.widget Completed
+2026-12-22 12:10:20.616 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Task [61] com.randomayah.app::com.randomayah.app.widget Ignored as it was replaced by task [62]
+2026-12-22 12:10:20.617 Df chronod[1586:3934] [com.apple.chrono:tasksession] [F5180F67]: _taskQueue_complete() with task placeholder<com.randomayah.app::com.randomayah.app.widget>.F5180F67
+2026-12-22 12:10:20.617 Df chronod[1586:3934] [com.apple.chrono:session] Connection to extension process was invalidated: com.randomayah.app.widget
+2026-12-22 12:10:20.617 Df chronod[1586:1ee8] [com.apple.chrono:taskservice] Popped next task: placeholder<com.randomayah.app::com.randomayah.app.widget>.CCEDF701 from backgroundOpportunistic
+2026-12-22 12:10:20.617 Df chronod[1586:1ee8] [com.apple.chrono:taskservice] Remove pending task: placeholder<com.randomayah.app::com.randomayah.app.widget>.CCEDF701
+2026-12-22 12:10:20.618 Df chronod[1586:1ee8] [com.apple.chrono:taskservice] [CCEDF701]: starting pended task placeholder<com.randomayah.app::com.randomayah.app.widget>.CCEDF701; pendingTasks.count = 0
+2026-12-22 12:10:20.618 Df chronod[1586:3934] [com.apple.chrono:tasksession] [CCEDF701]: start() with task placeholder<com.randomayah.app::com.randomayah.app.widget>.CCEDF701
+2026-12-22 12:10:20.618 Df chronod[1586:3934] [com.apple.chrono:tasksession] [CCEDF701]: _taskQueue_setup() with task placeholder<com.randomayah.app::com.randomayah.app.widget>.CCEDF701
+2026-12-22 12:10:20.618 Df chronod[1586:3934] [com.apple.chrono:session] [com.randomayah.app.widget] Creating session...
+2026-12-22 12:10:20.618 Df chronod[1586:3934] [com.apple.chrono:session] Overriding assertion attributes in launch case: com.randomayah.app.widget
+2026-12-22 12:10:20.618 Df chronod[1586:1ee8] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.randomayah.app.widget instance ID: Optional([_EXExtensionInstanceIdentifier: 4A1B93EC-61DB-4324-8C8C-19E365954499])
+2026-12-22 12:10:20.628 Df chronod[1586:1ee8] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.randomayah.app.widget([osservice<com.apple.chronod>:1586])>{vt hash: 100468119}[uuid:4A1B93EC-61DB-4324-8C8C-19E365954499]{definition:com.randomayah.app.widget[extension][client]}:12029]
+2026-12-22 12:10:20.630 Df chronod[1586:1ee8] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.randomayah.app.widget instance ID: Optional([_EXExtensionInstanceIdentifier: 4A1B93EC-61DB-4324-8C8C-19E365954499]) pid: 12029.
+2026-12-22 12:10:20.632 Df chronod[1586:1ee8] [com.apple.chrono:keepalive] Added: <Task 33A08ABC-E55E-4F41-A9D7-2E4BED72F32A: placeholder<com.randomayah.app::com.randomayah.app.widget>>
+2026-12-22 12:10:20.632 Df chronod[1586:1ee8] [com.apple.chrono:tasksession] [CCEDF701]: _taskQueue_execute() with task placeholder<com.randomayah.app::com.randomayah.app.widget>.CCEDF701
+2026-12-22 12:10:20.632 Df chronod[1586:1ee8] [com.apple.chrono:placeholder.store] Reload com.randomayah.app::com.randomayah.app.widget: begin
+2026-12-22 12:10:20.632 Df chronod[1586:1ee8] [com.apple.chrono:keepalive] Added: Reload placeholders: com.randomayah.app::com.randomayah.app.widget
+2026-12-22 12:10:20.654 Df AyahWidget[12029:924f] [com.apple.chrono:placeholder] Batch begin (pl-015767) - locale: en_US (fixed en_US)
+2026-12-22 12:10:20.685 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.lock.word:accessoryInline - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_nqv7G5/accessoryInline----370.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline
+2026-12-22 12:10:20.688 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.688 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.695 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.696 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.697 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.701 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.lock.word:accessoryInline - success.
+2026-12-22 12:10:20.701 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.lock.word:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_MeQ65H/accessoryRectangular----174.00w-76.00h-0.00r-3sdM8HuBNttupQEnncTCPYRHGysOjH#OFbphrCETUoQ=.chrono-timeline
+2026-12-22 12:10:20.701 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.702 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.707 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.709 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.711 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.713 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.lock.word:accessoryRectangular - success.
+2026-12-22 12:10:20.713 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.home.word:systemSmall - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_BpvdWe/systemSmall----174.67w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline
+2026-12-22 12:10:20.714 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.715 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.725 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.728 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.731 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.733 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.737 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.764 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.769 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.776 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.781 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.787 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.home.word:systemSmall - success.
+2026-12-22 12:10:20.787 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.home.word:systemMedium - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_n5kCJZ/systemMedium----372.00w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline
+2026-12-22 12:10:20.789 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.789 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.793 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.795 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.798 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.802 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.805 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.808 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.home.word:systemMedium - success.
+2026-12-22 12:10:20.808 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.home.word:systemLarge - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_Dckde7/systemLarge----372.00w-388.00h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline
+2026-12-22 12:10:20.809 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.809 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.813 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.815 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.818 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.820 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.822 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.824 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.home.word:systemLarge - success.
+2026-12-22 12:10:20.825 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.home.word:systemSmall - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_J9aszu/systemSmall----390.00w-390.00h-66.30r-2azMs3jP#ejKodteh59YrbEwN6shGPgjuKmOpW54LWQ=.chrono-timeline
+2026-12-22 12:10:20.826 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.826 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.827 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.830 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.834 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.837 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.840 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.844 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.846 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.848 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.851 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.854 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.858 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.home.word:systemSmall - success.
+2026-12-22 12:10:20.858 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.lock.ayah:accessoryInline - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_niTDFq/accessoryInline----370.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline
+2026-12-22 12:10:20.859 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.859 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.862 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.863 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.864 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.865 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.lock.ayah:accessoryInline - success.
+2026-12-22 12:10:20.865 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.lock.ayah:accessoryCircular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_jiRrhU/accessoryCircular----76.00w-76.00h-38.00r-3sdM8HuBNttupQEnncTCPYRHGysOjH#OFbphrCETUoQ=.chrono-timeline
+2026-12-22 12:10:20.866 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.867 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.871 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.874 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.876 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.878 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.lock.ayah:accessoryCircular - success.
+2026-12-22 12:10:20.878 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.lock.ayah:accessoryRectangular - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_FqTj50/accessoryRectangular----174.00w-76.00h-0.00r-3sdM8HuBNttupQEnncTCPYRHGysOjH#OFbphrCETUoQ=.chrono-timeline
+2026-12-22 12:10:20.879 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.879 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.897 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.900 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.902 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.911 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.lock.ayah:accessoryRectangular - success.
+2026-12-22 12:10:20.911 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.home.ayah:systemLarge - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_IkELs4/systemLarge----372.00w-388.00h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline
+2026-12-22 12:10:20.912 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.913 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.913 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.917 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.921 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.923 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.926 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.929 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.933 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.home.ayah:systemLarge - success.
+2026-12-22 12:10:20.933 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.home.ayah:systemSmall - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_VWZjzc/systemSmall----390.00w-390.00h-66.30r-2azMs3jP#ejKodteh59YrbEwN6shGPgjuKmOpW54LWQ=.chrono-timeline
+2026-12-22 12:10:20.933 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.934 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.938 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.941 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.941 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.972 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.975 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.981 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.984 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.985 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.986 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.992 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.994 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:20.998 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.home.ayah:systemSmall - success.
+2026-12-22 12:10:20.998 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.home.ayah:systemMedium - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_FA81ha/systemMedium----372.00w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline
+2026-12-22 12:10:20.999 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:20.999 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:21.002 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:21.007 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:21.021 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:21.026 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:21.028 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:21.031 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:21.034 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.home.ayah:systemMedium - success.
+2026-12-22 12:10:21.034 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request began for quran.home.ayah:systemSmall - to archive: /Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_wtwscJ/systemSmall----174.67w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline
+2026-12-22 12:10:21.035 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Archive deployment version: DeploymentVersion(base: SwiftUI.ArchivedViewInput.DeploymentVersion(rawValue: 2))
+2026-12-22 12:10:21.036 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:21.040 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:21.045 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:21.047 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:21.050 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:21.053 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:21.059 Df AyahWidget[12029:91ab] [com.apple.chrono:widget] Supports content layers? true, archiveVersion=3
+2026-12-22 12:10:21.075 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Request ended for quran.home.ayah:systemSmall - success.
+2026-12-22 12:10:21.075 Df AyahWidget[12029:91ab] [com.apple.chrono:placeholder] Batch ended (pl-015767) - success
+2026-12-22 12:10:21.079 Df chronod[1586:3710] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryInline::370.00/36.00/0.00:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.lock.word/accessoryInline----370.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.lock.word/accessoryInline----370.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_nqv7G5/accessoryInline----370.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline>
+2026-12-22 12:10:21.081 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.lock.word:accessoryInline: succeeded with 1 entries
+2026-12-22 12:10:21.083 Df chronod[1586:3710] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryRectangular::174.00/76.00/0.00:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.lock.word/accessoryRectangular----174.00w-76.00h-0.00r-3sdM8HuBNttupQEnncTCPYRHGysOjH%23OFbphrCETUoQ=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.lock.word/accessoryRectangular----174.00w-76.00h-0.00r-3sdM8HuBNttupQEnncTCPYRHGysOjH%23OFbphrCETUoQ=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_MeQ65H/accessoryRectangular----174.00w-76.00<…>
+2026-12-22 12:10:21.084 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.lock.word:accessoryRectangular: succeeded with 1 entries
+2026-12-22 12:10:21.086 Df chronod[1586:3710] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemSmall::174.67/174.67/29.69:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.word/systemSmall----174.67w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.word/systemSmall----174.67w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_BpvdWe/systemSmall----174.67w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFm<…>
+2026-12-22 12:10:21.087 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.home.word:systemSmall: succeeded with 1 entries
+2026-12-22 12:10:21.090 Df chronod[1586:3710] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemMedium::372.00/174.67/29.69:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.word/systemMedium----372.00w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.word/systemMedium----372.00w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_n5kCJZ/systemMedium----372.00w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q<…>
+2026-12-22 12:10:21.092 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.home.word:systemMedium: succeeded with 1 entries
+2026-12-22 12:10:21.093 Df chronod[1586:3710] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemLarge::372.00/388.00/29.69:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.word/systemLarge----372.00w-388.00h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.word/systemLarge----372.00w-388.00h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_Dckde7/systemLarge----372.00w-388.00h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFm<…>
+2026-12-22 12:10:21.095 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.home.word:systemLarge: succeeded with 1 entries
+2026-12-22 12:10:21.097 Df chronod[1586:3710] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemSmall::174.67/174.67/29.69:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.word/systemSmall----390.00w-390.00h-66.30r-2azMs3jP%23ejKodteh59YrbEwN6shGPgjuKmOpW54LWQ=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.word/systemSmall----390.00w-390.00h-66.30r-2azMs3jP%23ejKodteh59YrbEwN6shGPgjuKmOpW54LWQ=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_J9aszu/systemSmall----390.00w-390.00h-66.30r-2azMs3jP#ejKodteh59Y<…>
+2026-12-22 12:10:21.099 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.home.word:systemSmall: succeeded with 1 entries
+2026-12-22 12:10:21.100 Df chronod[1586:3710] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryInline::370.00/36.00/0.00:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.lock.ayah/accessoryInline----370.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.lock.ayah/accessoryInline----370.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_niTDFq/accessoryInline----370.00w--36.00h--0.00r--0f--0.00t-0.00l-0.00b0.00t.chrono-timeline>
+2026-12-22 12:10:21.102 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.lock.ayah:accessoryInline: succeeded with 1 entries
+2026-12-22 12:10:21.104 Df chronod[1586:3710] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryCircular::76.00/76.00/38.00:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.lock.ayah/accessoryCircular----76.00w-76.00h-38.00r-3sdM8HuBNttupQEnncTCPYRHGysOjH%23OFbphrCETUoQ=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.lock.ayah/accessoryCircular----76.00w-76.00h-38.00r-3sdM8HuBNttupQEnncTCPYRHGysOjH%23OFbphrCETUoQ=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_jiRrhU/accessoryCircular----76.00w-76.00h-38.00r-3sdM<…>
+2026-12-22 12:10:21.106 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.lock.ayah:accessoryCircular: succeeded with 1 entries
+2026-12-22 12:10:21.107 Df chronod[1586:3710] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryRectangular::174.00/76.00/0.00:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.lock.ayah/accessoryRectangular----174.00w-76.00h-0.00r-3sdM8HuBNttupQEnncTCPYRHGysOjH%23OFbphrCETUoQ=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.lock.ayah/accessoryRectangular----174.00w-76.00h-0.00r-3sdM8HuBNttupQEnncTCPYRHGysOjH%23OFbphrCETUoQ=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_FqTj50/accessoryRectangular----174.00w-76.00<…>
+2026-12-22 12:10:21.109 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.lock.ayah:accessoryRectangular: succeeded with 1 entries
+2026-12-22 12:10:21.110 Df chronod[1586:3710] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemLarge::372.00/388.00/29.69:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemLarge----372.00w-388.00h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemLarge----372.00w-388.00h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_IkELs4/systemLarge----372.00w-388.00h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFm<…>
+2026-12-22 12:10:21.112 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.home.ayah:systemLarge: succeeded with 1 entries
+2026-12-22 12:10:21.114 Df chronod[1586:3710] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemSmall::174.67/174.67/29.69:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemSmall----390.00w-390.00h-66.30r-2azMs3jP%23ejKodteh59YrbEwN6shGPgjuKmOpW54LWQ=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemSmall----390.00w-390.00h-66.30r-2azMs3jP%23ejKodteh59YrbEwN6shGPgjuKmOpW54LWQ=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_VWZjzc/systemSmall----390.00w-390.00h-66.30r-2azMs3jP#ejKodteh59Y<…>
+2026-12-22 12:10:21.115 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.home.ayah:systemSmall: succeeded with 1 entries
+2026-12-22 12:10:21.116 Df chronod[1586:3710] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemMedium::372.00/174.67/29.69:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemMedium----372.00w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemMedium----372.00w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_FA81ha/systemMedium----372.00w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q<…>
+2026-12-22 12:10:21.118 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.home.ayah:systemMedium: succeeded with 1 entries
+2026-12-22 12:10:21.119 Df chronod[1586:3710] [com.apple.chrono:archiving] [com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemSmall::174.67/174.67/29.69:(null)~(null)] on local-file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemSmall----174.67w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline destroying promise for 'Accepted successfully to file:///Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/Containers/Data/PluginKitPlugin/A6B89B5D-6552-4DD1-9365-BF19754DE2E5/SystemData/com.apple.chrono/placeholders/quran.home.ayah/systemSmall----174.67w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFmfJFp0KZ4yiXDMFRf1ug=.chrono-timeline.' - </Users/runner/Library/Developer/CoreSimulator/Devices/DA06DE67-9433-47C5-A674-C5A8905E0123/data/tmp/com.apple.chrono/NSIRD_chronod_wtwscJ/systemSmall----174.67w-174.67h-29.69r-jBR5dxSaNRBZIYYZxF9Q9zFm<…>
+2026-12-22 12:10:21.121 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] Reload com.randomayah.app.widget:quran.home.ayah:systemSmall: succeeded with 1 entries
+2026-12-22 12:10:21.121 Df chronod[1586:3710] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget reload: end
+2026-12-22 12:10:21.121 Df chronod[1586:3710] [com.apple.chrono:keepalive] Removed: Reload placeholders: com.randomayah.app::com.randomayah.app.widget
+2026-12-22 12:10:21.121 Df chronod[1586:1ee8] [com.apple.chrono:keepalive] Removed: <Task 33A08ABC-E55E-4F41-A9D7-2E4BED72F32A: placeholder<com.randomayah.app::com.randomayah.app.widget>>
+2026-12-22 12:10:21.121 Df chronod[1586:1ee8] [com.apple.chrono:tasksession] [CCEDF701]: _taskQueue_evaluate() with task placeholder<com.randomayah.app::com.randomayah.app.widget>.CCEDF701
+2026-12-22 12:10:21.121 Df chronod[1586:1ee8] [com.apple.chrono:tasksession] [CCEDF701]: _taskQueue_teardown() with task placeholder<com.randomayah.app::com.randomayah.app.widget>.CCEDF701
+2026-12-22 12:10:21.121 Df chronod[1586:3934] [com.apple.chrono:placeholder.store] Task [64] com.randomayah.app::com.randomayah.app.widget Completed
+2026-12-22 12:10:21.121 Df chronod[1586:3934] [com.apple.chrono:placeholder.store] Task [64] com.randomayah.app::com.randomayah.app.widget Reload success
+2026-12-22 12:10:21.122 Df chronod[1586:3934] [com.apple.chrono:placeholder.store] Task [64] com.randomayah.app::com.randomayah.app.widget New state: clean
+2026-12-22 12:10:21.122 Df chronod[1586:3934] [com.apple.chrono:placeholder.store] Task [64] com.randomayah.app::com.randomayah.app.widget No remaining tasks
+2026-12-22 12:10:21.122 Df chronod[1586:1ee8] [com.apple.chrono:tasksession] [CCEDF701]: _taskQueue_complete() with task placeholder<com.randomayah.app::com.randomayah.app.widget>.CCEDF701
+2026-12-22 12:10:21.122 Df chronod[1586:3934] [com.apple.chrono:session] Connection to extension process was invalidated: com.randomayah.app.widget
+2026-12-22 12:10:21.123 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryRectangular::174.00/76.00/0.00:(null)~(null)] on local assertion released (0)
+2026-12-22 12:10:21.124 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryRectangular::174.00/76.00/0.00:(null)~(null)] on local:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryRectangular::174.00/76.00/0.00:(null)~(null)] on local Removed variant from store
+2026-12-22 12:10:21.124 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemLarge::372.00/388.00/29.69:(null)~(null)] on local assertion released (0)
+2026-12-22 12:10:21.124 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemLarge::372.00/388.00/29.69:(null)~(null)] on local:[com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemLarge::372.00/388.00/29.69:(null)~(null)] on local Removed variant from store
+2026-12-22 12:10:21.124 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemSmall::174.67/174.67/29.69:(null)~(null)] on local assertion released (0)
+2026-12-22 12:10:21.125 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemSmall::174.67/174.67/29.69:(null)~(null)] on local:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemSmall::174.67/174.67/29.69:(null)~(null)] on local Removed variant from store
+2026-12-22 12:10:21.125 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryRectangular::174.00/76.00/0.00:(null)~(null)] on local assertion released (0)
+2026-12-22 12:10:21.125 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryRectangular::174.00/76.00/0.00:(null)~(null)] on local:[com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryRectangular::174.00/76.00/0.00:(null)~(null)] on local Removed variant from store
+2026-12-22 12:10:21.125 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemSmall::174.67/174.67/29.69:(null)~(null)] on local assertion released (0)
+2026-12-22 12:10:21.125 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemSmall::174.67/174.67/29.69:(null)~(null)] on local:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemSmall::174.67/174.67/29.69:(null)~(null)] on local Removed variant from store
+2026-12-22 12:10:21.125 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemSmall::174.67/174.67/29.69:(null)~(null)] on local assertion released (0)
+2026-12-22 12:10:21.125 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemSmall::174.67/174.67/29.69:(null)~(null)] on local:[com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemSmall::174.67/174.67/29.69:(null)~(null)] on local Removed variant from store
+2026-12-22 12:10:21.125 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemLarge::372.00/388.00/29.69:(null)~(null)] on local assertion released (0)
+2026-12-22 12:10:21.125 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemLarge::372.00/388.00/29.69:(null)~(null)] on local:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemLarge::372.00/388.00/29.69:(null)~(null)] on local Removed variant from store
+2026-12-22 12:10:21.126 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemMedium::372.00/174.67/29.69:(null)~(null)] on local assertion released (0)
+2026-12-22 12:10:21.126 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemMedium::372.00/174.67/29.69:(null)~(null)] on local:[com.randomayah.app::com.randomayah.app.widget:quran.home.word:systemMedium::372.00/174.67/29.69:(null)~(null)] on local Removed variant from store
+2026-12-22 12:10:21.126 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryCircular::76.00/76.00/38.00:(null)~(null)] on local assertion released (0)
+2026-12-22 12:10:21.126 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryCircular::76.00/76.00/38.00:(null)~(null)] on local:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryCircular::76.00/76.00/38.00:(null)~(null)] on local Removed variant from store
+2026-12-22 12:10:21.126 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryInline::370.00/36.00/0.00:(null)~(null)] on local assertion released (0)
+2026-12-22 12:10:21.126 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryInline::370.00/36.00/0.00:(null)~(null)] on local:[com.randomayah.app::com.randomayah.app.widget:quran.lock.word:accessoryInline::370.00/36.00/0.00:(null)~(null)] on local Removed variant from store
+2026-12-22 12:10:21.126 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemMedium::372.00/174.67/29.69:(null)~(null)] on local assertion released (0)
+2026-12-22 12:10:21.127 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemMedium::372.00/174.67/29.69:(null)~(null)] on local:[com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemMedium::372.00/174.67/29.69:(null)~(null)] on local Removed variant from store
+2026-12-22 12:10:21.127 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryInline::370.00/36.00/0.00:(null)~(null)] on local assertion released (0)
+2026-12-22 12:10:21.127 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryInline::370.00/36.00/0.00:(null)~(null)] on local:[com.randomayah.app::com.randomayah.app.widget:quran.lock.ayah:accessoryInline::370.00/36.00/0.00:(null)~(null)] on local Removed variant from store
+2026-12-22 12:10:21.127 Df chronod[1586:1ee8] [com.apple.chrono:placeholder] Completed precaching placeholders for <CHSWidgetDescriptor: 0x105454e30; kind: quran.lock.ayah; supportedFamilies: "(accessoryCircular, accessoryRectangular, accessoryInline)"; hasDefaultIntent: NO>; 1 active reloads; 0 pending descriptors
+2026-12-22 12:10:21.127 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemSmall::174.67/174.67/29.69:(null)~(null)] on local assertion released (0)
+2026-12-22 12:10:21.127 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget:[com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemSmall::174.67/174.67/29.69:(null)~(null)] on local:[com.randomayah.app::com.randomayah.app.widget:quran.home.ayah:systemSmall::174.67/174.67/29.69:(null)~(null)] on local Removed variant from store
+2026-12-22 12:10:21.127 Df chronod[1586:43cb] [com.apple.chrono:placeholder.store] com.randomayah.app::com.randomayah.app.widget Removed from store
+2026-12-22 12:10:21.127 Df chronod[1586:3934] [com.apple.chrono:placeholder] Completed precaching placeholders for <CHSWidgetDescriptor: 0x105473f10; kind: quran.home.ayah; supportedFamilies: "(systemSmall, systemMedium, systemLarge)"; hasDefaultIntent: NO>; 0 active reloads; 0 pending descriptors
+2026-12-22 12:10:49.584 E  chronod[1586:0] [com.apple.os_debug_log:] assertion failed: 24H241 23C54: libxpc.dylib + 56152 [5D3B42DD-89E9-36F1-8E20-F4BBF2B7644E]: 0x87
+2026-12-22 12:10:50.343 E  chronod[1586:8c4d] [com.apple.appintents:Metadata] Failed to register com.apple.AdaptiveMusicApp: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c83900 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-22 12:10:50.344 E  chronod[1586:8c4d] [com.apple.siri:Intents] -[INCWidgetIntentProvider _provideAppIntentWithOptions:completionHandler:]_block_invoke Failed to load default values for <LNFullyQualifiedActionIdentifier: 0x6000002ce5e0, bundleIdentifier: com.apple.AdaptiveMusicApp, actionIdentifier: SelectSleepPlaylistIntent> widget intent: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c83900 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-22 12:10:50.345 E  chronod[1586:8c4d] [com.apple.chrono:descriptor] Unable to resolve default intent (appintent:SelectSleepPlaylistIntent) for extension: com.apple.AdaptiveMusicApp.AdaptiveMusicControl - Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c83900 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-22 12:10:50.381 E  chronod[1586:8c4d] [com.apple.appintents:Metadata] Failed to register com.apple.AdaptiveMusicApp: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c80de0 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-22 12:10:50.382 E  chronod[1586:8c4d] [com.apple.siri:Intents] -[INCWidgetIntentProvider _provideAppIntentWithOptions:completionHandler:]_block_invoke Failed to load default values for <LNFullyQualifiedActionIdentifier: 0x6000002e8f00, bundleIdentifier: com.apple.AdaptiveMusicApp, actionIdentifier: SelectChillPlaylistIntent> widget intent: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c80de0 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-22 12:10:50.382 E  chronod[1586:8c4d] [com.apple.chrono:descriptor] Unable to resolve default intent (appintent:SelectChillPlaylistIntent) for extension: com.apple.AdaptiveMusicApp.AdaptiveMusicControl - Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c80de0 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-22 12:10:50.401 E  chronod[1586:8c4d] [com.apple.appintents:Metadata] Failed to register com.apple.AdaptiveMusicApp: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c80600 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-22 12:10:50.402 E  chronod[1586:8c4d] [com.apple.siri:Intents] -[INCWidgetIntentProvider _provideAppIntentWithOptions:completionHandler:]_block_invoke Failed to load default values for <LNFullyQualifiedActionIdentifier: 0x6000002e2da0, bundleIdentifier: com.apple.AdaptiveMusicApp, actionIdentifier: SelectProductivityPlaylistIntent> widget intent: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c80600 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-22 12:10:50.402 E  chronod[1586:8c4d] [com.apple.chrono:descriptor] Unable to resolve default intent (appintent:SelectProductivityPlaylistIntent) for extension: com.apple.AdaptiveMusicApp.AdaptiveMusicControl - Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c80600 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-22 12:10:50.411 E  chronod[1586:8c4d] [com.apple.appintents:Metadata] Failed to register com.apple.AdaptiveMusicApp: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c815c0 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-22 12:10:50.411 E  chronod[1586:8c4d] [com.apple.siri:Intents] -[INCWidgetIntentProvider _provideAppIntentWithOptions:completionHandler:]_block_invoke Failed to load default values for <LNFullyQualifiedActionIdentifier: 0x6000002e2d60, bundleIdentifier: com.apple.AdaptiveMusicApp, actionIdentifier: SelectWellbeingPlaylistIntent> widget intent: Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c815c0 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-22 12:10:50.411 E  chronod[1586:8c4d] [com.apple.chrono:descriptor] Unable to resolve default intent (appintent:SelectWellbeingPlaylistIntent) for extension: com.apple.AdaptiveMusicApp.AdaptiveMusicControl - Error Domain=LNMetadataProviderErrorDomain Code=9000 "LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty" UserInfo={NSLocalizedDescription=LinkMetadata.BundleMetadataExtractionError.aggregateMetadataIsEmpty, NSUnderlyingError=0x600000c815c0 {Error Domain=LinkMetadata.BundleMetadataExtractionError Code=1 "(null)"}}
+2026-12-22 12:11:40.664 E  chronod[1586:3934] [com.apple.chrono:activityscheduler] [8DCB4881]: activityHandler fired without activity

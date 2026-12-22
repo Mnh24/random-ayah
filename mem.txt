@@ -1,0 +1,165 @@
+clang [6725]: 64-bit    Footprint: 2625 KB (16384 bytes per page)
+    phys_footprint: 2593 KB
+    phys_footprint_peak: 2593 KB
+clang [6725]: 64-bit    Footprint: 2673 KB (16384 bytes per page)
+    phys_footprint: 2689 KB
+    phys_footprint_peak: 2705 KB
+ld [6768]: 64-bit    Footprint: 81 MB (16384 bytes per page)
+    phys_footprint: 81 MB
+    phys_footprint_peak: 81 MB
+clang [6725]: 64-bit    Footprint: 2673 KB (16384 bytes per page)
+    phys_footprint: 2689 KB
+    phys_footprint_peak: 2705 KB
+ld [6768]: 64-bit    Footprint: 220 MB (16384 bytes per page)
+    phys_footprint: 219 MB
+    phys_footprint_peak: 219 MB
+    Footprint: 369 KB (16384 bytes per page)
+    phys_footprint: 7745 KB
+    phys_footprint_peak: 8385 KB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
+AyahWidget [12029]: 64-bit    Footprint: 24 MB (16384 bytes per page)
+    phys_footprint: 24 MB
+    phys_footprint_peak: 24 MB
