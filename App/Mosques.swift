@@ -1,7 +1,11 @@
 import MapKit
 import SwiftUI
 
-struct Mosque: Identifiable { let id = UUID(), item: MKMapItem, meters: Double }
+struct Mosque: Identifiable {
+    let id = UUID()
+    let item: MKMapItem
+    let meters: Double
+}
 
 /// Mosques near the reader, from Apple Maps. Needs the internet.
 struct MosquesView: View {
