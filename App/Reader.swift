@@ -196,18 +196,20 @@ struct ReaderView: View {
                 model.page = Quran.page(of: ayah)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { model.selected = Selection(ayah: ayah, word: nil) }
             })
+            .environment(\.layoutDirection, Language.current.isRTL ? .rightToLeft : .leftToRight)
             .environmentObject(router)
             .environmentObject(library)
             .environmentObject(theme)
             .presentationDetents([.height(500), .large])
             .presentationDragIndicator(.visible)
         }
-        .sheet(isPresented: $showsText) { textOptions }
+        .sheet(isPresented: $showsText) { textOptions.environment(\.layoutDirection, Language.current.isRTL ? .rightToLeft : .leftToRight) }
         .sheet(isPresented: $showsAudio) {
             AudioOptions(ayah: player.ayah ?? Quran.pageStarts[model.page - 1])
                 .environmentObject(player)
                 .environmentObject(downloads)
                 .environmentObject(theme)
+                .environment(\.layoutDirection, Language.current.isRTL ? .rightToLeft : .leftToRight)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }
@@ -365,7 +367,7 @@ struct WordSheet: View {
                     NavigationLink { EntryView(root: root, word: word, onOpen: onOpen) } label: {
                         VStack(alignment: .leading, spacing: 6) {
                             if !Dictionary9.roots[root].gist.isEmpty {
-                                Text("مقاييس اللغة · ابن فارس").font(.caption).foregroundStyle(.secondary)
+                                Text("مقاييس اللغة · ابن فارس").font(.caption).foregroundStyle(.secondary).frame(minHeight: 32)
                                 Text(Dictionary9.roots[root].gist).font(.headline).multilineTextAlignment(.leading).lineLimit(3)
                             }
                             Text(tr("allBooks")).font(.subheadline.weight(.semibold)).foregroundStyle(.tint)

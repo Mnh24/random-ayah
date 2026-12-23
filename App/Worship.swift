@@ -210,7 +210,7 @@ struct MissedView: View {
                         HStack {
                             Text(tr("left2")).font(.headline)
                             Spacer()
-                            Text(say("\(num(prayers)) \(tr("prayersWord")) · \(num(fasts)) \(tr("fastsWord"))")).font(.subheadline.bold()).foregroundStyle(Color.mintAccent)
+                            Text(say("\(num(prayers)) \(tr("prayersWord"))\(fasts > 0 ? " · \(num(fasts)) \(tr("fastsWord"))" : "")")).font(.subheadline.bold()).foregroundStyle(Color.mintAccent)
                         }
                         ProgressView(value: Double(store.made), total: Double(left + store.made)).tint(Color.mintAccent)
                         if prayers > 0 {
@@ -249,7 +249,7 @@ struct MissedView: View {
             Button { withAnimation(.snappy) { store.makeUp(i) } } label: {
                 Image(systemName: "checkmark").font(.subheadline.bold()).foregroundStyle(Color.deepInk).frame(width: 48, height: 38).background(Color.mintAccent, in: Capsule())
             }
-            .disabled(store.owed[i] == 0).opacity(store.owed[i] == 0 ? 0.35 : 1)
+            .disabled(store.owed[i] == 0).opacity(store.owed[i] == 0 ? 0.5 : 1)
             .accessibilityLabel(tr("madeOne"))
         }
         .buttonStyle(.plain)
