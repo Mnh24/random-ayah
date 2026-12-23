@@ -171,7 +171,19 @@ extension NSAttributedString.Key {
 struct Selection: Equatable, Identifiable {
     let ayah: Int
     let word: Int?
+    /// Pressed long, for the word.
+    var long = false
+    /// In the lower part of the screen, so that a bar at the bottom would cover it.
+    var low = false
     var id: Int { ayah * 1000 + (word ?? 999) }
+}
+
+extension UIGestureRecognizer {
+    /// In the lower part of the window.
+    var isLow: Bool {
+        guard let window = view?.window else { return false }
+        return location(in: window).y > window.bounds.height * 0.62
+    }
 }
 
 func isWord(_ token: Substring) -> Bool {
@@ -300,6 +312,9 @@ struct PageText: UIViewRepresentable {
         view.textContainer.lineFragmentPadding = 0
         view.textContainerInset = .zero
         view.addGestureRecognizer(UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.tap)))
+        let hold = UILongPressGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.hold))
+        hold.minimumPressDuration = 0.35
+        view.addGestureRecognizer(hold)
         return view
     }
 
@@ -319,7 +334,9 @@ struct PageText: UIViewRepresentable {
     final class Coordinator: NSObject {
         var onTap: ((Selection) -> Void)?
 
-        @objc func tap(_ gesture: UITapGestureRecognizer) {
+        @objc func tap(_ gesture: UITapGestureRecognizer) { find(gesture, long: false) }
+        @objc func hold(_ gesture: UILongPressGestureRecognizer) { if gesture.state == .began { find(gesture, long: true) } }
+        private func find(_ gesture: UIGestureRecognizer, long: Bool) {
             guard let view = gesture.view as? UITextView, view.textStorage.length > 0 else { return }
             var point = gesture.location(in: view)
             point.y -= view.textContainerInset.top
@@ -327,7 +344,7 @@ struct PageText: UIViewRepresentable {
             let index = view.layoutManager.characterIndexForGlyph(at: glyph)
             guard index < view.textStorage.length else { return }
             let attributes = view.textStorage.attributes(at: index, effectiveRange: nil)
-            if let ayah = attributes[.ayahID] as? Int { onTap?(Selection(ayah: ayah, word: attributes[.wordIndex] as? Int)) }
+            if let ayah = attributes[.ayahID] as? Int { onTap?(Selection(ayah: ayah, word: attributes[.wordIndex] as? Int, long: long, low: gesture.isLow)) }
         }
     }
 }

@@ -168,6 +168,9 @@ final class UthmaniText: UIView {
         backgroundColor = .clear
         contentMode = .redraw
         addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tap)))
+        let hold = UILongPressGestureRecognizer(target: self, action: #selector(hold))
+        hold.minimumPressDuration = 0.35
+        addGestureRecognizer(hold)
     }
     required init?(coder: NSCoder) { nil }
 
@@ -275,11 +278,13 @@ final class UthmaniText: UIView {
         }
     }
 
-    @objc private func tap(_ gesture: UITapGestureRecognizer) {
+    @objc private func tap(_ gesture: UITapGestureRecognizer) { find(gesture, long: false) }
+    @objc private func hold(_ gesture: UILongPressGestureRecognizer) { if gesture.state == .began { find(gesture, long: true) } }
+    private func find(_ gesture: UIGestureRecognizer, long: Bool) {
         var point = gesture.location(in: self)
         point.x -= Self.side
         guard let place = places.first(where: { $0.rect.insetBy(dx: -2, dy: 0).contains(point) }) else { return }
-        onTap?(Selection(ayah: place.word.ayah, word: place.word.index))
+        onTap?(Selection(ayah: place.word.ayah, word: place.word.index, long: long, low: gesture.isLow))
     }
 
     /// Where an ayah starts, to scroll to it.

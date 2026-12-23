@@ -179,6 +179,7 @@ struct DictionaryView: View {
             .plate(18)
         }
         .buttonStyle(.plain)
+        .contextMenu { Button { UIPasteboard.general.string = "\(word): \(meaning)" } label: { Label(tr("copy"), systemImage: "doc.on.doc") } }
         .environment(\.layoutDirection, .rightToLeft)
     }
 }
@@ -229,7 +230,11 @@ struct EntryView: View {
                         ForEach(places.prefix(60), id: \.self) { id in
                             VStack(alignment: .leading, spacing: 0) {
                                 AyahText(text: Quran.all[id - 1].text, size: 20)
-                                Text(Quran.all[id - 1].reference).font(.caption).foregroundStyle(.secondary)
+                                HStack {
+                                    Text(Quran.all[id - 1].reference).font(.caption).foregroundStyle(.secondary)
+                                    Spacer()
+                                    CopyButton(Quran.all[id - 1].shareText)
+                                }
                             }
                             .padding(14)
                             .plate(18)
@@ -259,6 +264,7 @@ struct EntryView: View {
             Text(book.title).font(.headline).foregroundStyle(Color.mintAccent)
             Spacer()
             Text("\(book.author) · \(arabicDigits(book.year))").font(.caption).foregroundStyle(.secondary)
+            CopyButton("\(Dictionary9.spaced(root))\n\((texts[book] ?? []).joined(separator: "\n"))\n(\(book.title) · \(book.author))")
         }
     }
     private func chip(_ text: String, on: Bool, action: @escaping () -> Void) -> some View {

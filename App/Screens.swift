@@ -691,6 +691,9 @@ struct MoreView: View {
                         }
                     }
                     card {
+                        row("arrow.up.doc.fill", 0x1FAE86, tr("backup")) { BackupView() }
+                    }
+                    card {
                         row("info", 0x7A8794, tr("about")) { AboutView() }
                     }
                 }

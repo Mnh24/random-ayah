@@ -51,6 +51,14 @@ final class Library: ObservableObject {
     @Published var khatm: Khatm? { didSet { store.set(try? JSONEncoder().encode(khatm), forKey: "khatm") } }
     @Published var finished: [Date] { didSet { store.set(finished, forKey: "finished") } }
 
+    func reload() {
+        let fresh = Library()
+        saved = fresh.saved
+        lastPage = fresh.lastPage
+        ribbon = fresh.ribbon
+        khatm = fresh.khatm
+        finished = fresh.finished
+    }
     init() {
         saved = store.array(forKey: "saved") as? [Int] ?? []
         lastPage = store.integer(forKey: "lastPage")
@@ -118,6 +126,8 @@ struct RootView: View {
     @StateObject private var downloads = Downloads()
     @StateObject private var prayer = PrayerStore()
     @StateObject private var zikr = ZikrStore()
+    @StateObject private var worship = WorshipStore()
+    @StateObject private var miras = MirasModel()
     @Environment(\.scenePhase) private var phase
     @AppStorage(Key.look, store: SharedStore.defaults) private var look = "auto"
     @AppStorage(Key.language, store: SharedStore.defaults) private var language = Language.ku
@@ -141,6 +151,8 @@ struct RootView: View {
         .environmentObject(downloads)
         .environmentObject(prayer)
         .environmentObject(zikr)
+        .environmentObject(worship)
+        .environmentObject(miras)
         .onChange(of: phase) {
             theme.update()
             if phase == .active { Notify.plan() }
@@ -208,7 +220,13 @@ struct RootView: View {
             router.root = number
         } else if shot.hasPrefix("daily") {
             router.tab = 2
-            let pages: [String: DailyPage] = ["zikr": .zikr(.morning), "sleep": .zikr(.sleep), "qibla": .qibla, "tasbih": .tasbih, "reminders": .reminders, "cities": .cities, "minutes": .minutes]
+            let pages: [String: DailyPage] = ["zikr": .zikr(.morning), "sleep": .zikr(.sleep), "qibla": .qibla, "tasbih": .tasbih, "reminders": .reminders, "cities": .cities, "minutes": .minutes, "tracker": .tracker, "missed": .missed, "miras": .miras, "heirs": .heirs, "shares": .shares]
+            if shot.hasPrefix("dailymiras") || shot.hasPrefix("dailyheirs") || shot.hasPrefix("dailyshares") {
+                miras.estate = 60_000_000
+                miras.funeral = 1_000_000
+                miras.debts = 3_000_000
+                miras.people = [.wife: 1, .son: 2, .daughter: 1, .fullBrother: 1]
+            }
             if let page = pages[String(shot.dropFirst(5))] { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { router.daily = [page] } }
         }
     }

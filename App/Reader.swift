@@ -7,6 +7,8 @@ final class ReaderModel: ObservableObject {
     @Published var testing = false { didSet { shown = [] } }
     @Published var shown: Set<Int> = []
     @Published var sheet: Selection?
+    /// The ayah for which the small bar is open.
+    @Published var bar: Selection?
     /// The ayah that is heard now.
     @Published var reading: Selection?
 
@@ -14,12 +16,25 @@ final class ReaderModel: ObservableObject {
         self.page = min(max(page, 1), Quran.pageCount)
         selected = ayah.map { Selection(ayah: $0, word: nil) }
     }
+    func close() {
+        bar = nil
+        selected = nil
+    }
     func tap(_ selection: Selection) {
         if testing {
             if shown.contains(selection.ayah) { shown.remove(selection.ayah) } else { shown.insert(selection.ayah) }
         } else {
-            selected = selection
-            sheet = selection
+            if selection.long {
+                bar = nil
+                selected = selection
+                sheet = selection
+            } else if bar?.ayah == selection.ayah {
+                close()
+            } else {
+                let whole = Selection(ayah: selection.ayah, word: nil, low: selection.low)
+                selected = whole
+                bar = whole
+            }
         }
     }
 }
@@ -138,6 +153,22 @@ struct ReaderView: View {
             bar
             Pager(model: model, library: library, theme: theme, style: style, scale: scale, curls: curls)
                 .id(curls)
+                .overlay(alignment: model.bar?.low == true ? .top : .bottom) {
+                    if let chosen = model.bar {
+                        AyahBar(ayah: chosen.ayah, onListen: {
+                            model.close()
+                            player.play(from: chosen.ayah)
+                        }, onMeaning: {
+                            model.bar = nil
+                            model.sheet = chosen
+                        }, onClose: model.close)
+                        .padding(.horizontal, 10).padding(.vertical, 6)
+                        .transition(.opacity.combined(with: .scale(scale: 0.96)))
+                    }
+                }
+                .animation(.snappy(duration: 0.2), value: model.bar)
+                .sensoryFeedback(.selection, trigger: model.bar) { _, new in new != nil }
+                .sensoryFeedback(.impact, trigger: model.sheet) { _, new in new?.long == true }
             if target.isKhatm && model.page == Quran.pageCount && library.khatm != nil {
                 Button {
                     library.finishKhatm()
@@ -179,7 +210,9 @@ struct ReaderView: View {
             follow()
         }
         .onChange(of: player.ayah) { follow() }
+        .onChange(of: model.testing) { model.close() }
         .onChange(of: model.page) { old, new in
+            if model.bar != nil { model.close() }
             library.lastPage = new
             if target.isKhatm, new == old + 1, let khatm = library.khatm, old == khatm.page + 1 { library.khatm?.page = old }
         }
@@ -252,6 +285,56 @@ struct ReaderView: View {
     }
 }
 
+/// What one can do with the ayah that was tapped.
+private struct AyahBar: View {
+    let ayah: Int
+    let onListen: () -> Void
+    let onMeaning: () -> Void
+    let onClose: () -> Void
+    @EnvironmentObject private var library: Library
+    @State private var copied = false
+
+    var body: some View {
+        let one = Quran.all[ayah - 1], saved = library.saved.contains(ayah)
+        VStack(spacing: 8) {
+            HStack {
+                Text(one.reference).font(.footnote.weight(.semibold))
+                Spacer()
+                Text(tr("holdHint")).font(.caption2).opacity(0.7).lineLimit(1).minimumScaleFactor(0.7)
+                Button(action: onClose) { Image(systemName: "xmark").font(.caption.bold()).frame(width: 28, height: 28).background(.white.opacity(0.14), in: Circle()) }
+                    .accessibilityLabel(tr("close"))
+            }
+            .padding(.horizontal, 6)
+            HStack(spacing: 2) {
+                Button(action: onListen) { item("play.fill", "listen") }
+                Button(action: onMeaning) { item("text.book.closed.fill", "meaningShort") }
+                Button {
+                    UIPasteboard.general.string = one.shareText
+                    copied = true
+                } label: { item(copied ? "checkmark" : "doc.on.doc", copied ? "copied" : "copy", on: copied) }
+                Button { library.toggle(ayah) } label: { item(saved ? "bookmark.fill" : "bookmark", "save", on: saved) }
+                ShareLink(item: one.shareText) { item("square.and.arrow.up", "share") }
+            }
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(.white)
+        .padding(10)
+        .background(Color(red: 0.05, green: 0.21, blue: 0.21).opacity(0.94), in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(.white.opacity(0.25), lineWidth: 1))
+        .shadow(color: .black.opacity(0.25), radius: 14, y: 6)
+        .frame(maxWidth: 480)
+        .onChange(of: ayah) { copied = false }
+    }
+    private func item(_ icon: String, _ title: String, on: Bool = false) -> some View {
+        VStack(spacing: 5) {
+            Image(systemName: icon).font(.system(size: 18, weight: .medium)).frame(height: 22)
+            Text(tr(title)).font(.caption2.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .foregroundStyle(on ? Color.mintAccent : .white)
+        .frame(maxWidth: .infinity, minHeight: 50).contentShape(Rectangle())
+    }
+}
+
 /// The word that was tapped, its short meaning, and what one can do with its ayah.
 struct WordSheet: View {
     let selection: Selection
@@ -285,6 +368,11 @@ struct WordSheet: View {
                         .background(.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                     }
                     .buttonStyle(.plain)
+                    .overlay(alignment: .topTrailing) {
+                        if !Dictionary9.roots[root].gist.isEmpty {
+                            CopyButton("\(word ?? Dictionary9.spaced(root)): \(Dictionary9.roots[root].gist)\nمقاييس اللغة · ابن فارس").padding(10)
+                        }
+                    }
                 } else if word != nil {
                     Text(tr("noRoot")).font(.subheadline).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
                 }

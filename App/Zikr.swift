@@ -10,6 +10,8 @@ enum ZikrSet: String, CaseIterable, Identifiable, Hashable {
     case morning, evening, prayer, sleep
     var id: String { rawValue }
     var title: String { ["morning": "morning", "evening": "evening", "prayer": "afterPrayer", "sleep": "sleepZikr"][rawValue] ?? rawValue }
+    /// For the small icons of the Daily tab.
+    var short: String { ["morning": "morningShort", "evening": "eveningShort", "prayer": "afterPrayerShort"][rawValue] ?? "sleepShort" }
     var icon: String { ["morning": "sun.horizon.fill", "evening": "sunset.fill", "prayer": "checkmark.seal.fill"][rawValue] ?? "moon.zzz.fill" }
     var color: UInt32 { ["morning": 0xE39A45, "evening": 0xDD6F73, "prayer": 0x3A86D8][rawValue] ?? 0x5B6FD6 }
     var items: [Zikr] { Self.all[self] ?? [] }
@@ -33,6 +35,10 @@ final class ZikrStore: ObservableObject {
         didSet { UserDefaults.standard.set(try? JSONEncoder().encode(states), forKey: "zikr") }
     }
     init() {
+        states = UserDefaults.standard.data(forKey: "zikr").flatMap { try? JSONDecoder().decode([String: State].self, from: $0) } ?? [:]
+        freshen()
+    }
+    func reload() {
         states = UserDefaults.standard.data(forKey: "zikr").flatMap { try? JSONDecoder().decode([String: State].self, from: $0) } ?? [:]
         freshen()
     }
@@ -141,9 +147,10 @@ struct ZikrView: View {
             if !zikr.source.isEmpty { Text(zikr.source).font(.footnote.weight(.semibold)).foregroundStyle(Color.mintAccent).multilineTextAlignment(.center) }
         }
         .environment(\.layoutDirection, .rightToLeft)
-        .padding(20).plate(28)
+        .padding(20).padding(.top, 14).plate(28)
         .contentShape(Rectangle())
         .onTapGesture(perform: count)
+        .overlay(alignment: .topTrailing) { CopyButton(zikr.source.isEmpty ? zikr.text : "\(zikr.text)\n(\(zikr.source))").padding(10) }
     }
     private func ring(_ value: Int, _ of: Int) -> some View {
         ZStack {
@@ -204,7 +211,11 @@ struct MeaningCard: View {
     @State private var meaning: (text: String, notes: String)?
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(tr("meaning")).font(.caption.weight(.semibold)).foregroundStyle(Color.mintAccent)
+            HStack {
+                Text(tr("meaning")).font(.caption.weight(.semibold)).foregroundStyle(Color.mintAccent)
+                Spacer()
+                CopyButton("\(Quran.all[ayah - 1].shareText)\n\n\(meaning?.text ?? "")\n(\(Meanings.source))")
+            }
             Text(meaning?.text ?? " ").font(.body).lineSpacing(5)
             if let notes = meaning?.notes, !notes.isEmpty { Text(notes).font(.footnote).foregroundStyle(.white.opacity(0.75)) }
             Text(Meanings.source).font(.caption2).foregroundStyle(.white.opacity(0.6))

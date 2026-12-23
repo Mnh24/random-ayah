@@ -23,6 +23,11 @@ final class PrayerStore: ObservableObject {
         place = settings.place
         offsets = settings.offsets.count == 6 ? settings.offsets : Array(repeating: 0, count: 6)
     }
+    func reload() {
+        let fresh = PrayerStore()
+        place = fresh.place
+        offsets = fresh.offsets
+    }
     private func changed() {
         Courier.send()
         WidgetCenter.shared.reloadAllTimelines()
@@ -30,7 +35,7 @@ final class PrayerStore: ObservableObject {
     }
 }
 
-enum DailyPage: Hashable { case zikr(ZikrSet), qibla, tasbih, reminders, cities, minutes }
+enum DailyPage: Hashable { case zikr(ZikrSet), qibla, tasbih, reminders, cities, minutes, tracker, missed, miras, heirs, shares }
 
 /// Where the iPhone is and which way it points.
 final class Locator: NSObject, ObservableObject, CLLocationManagerDelegate {
@@ -106,10 +111,10 @@ struct DailyView: View {
     @EnvironmentObject private var router: Router
     @EnvironmentObject private var prayer: PrayerStore
     @EnvironmentObject private var zikr: ZikrStore
+    @EnvironmentObject private var worship: WorshipStore
     @ObservedObject private var adhan = Adhan.shared
     @StateObject private var locator = Locator()
     @AppStorage(Key.hijriOffset, store: SharedStore.defaults) private var hijriOffset = 0
-    @AppStorage("tasbih") private var tasbih = 0
     @AppStorage("adhanOn") private var adhanOn = false
     @AppStorage("popupOn") private var popupOn = false
     /// Only for pictures in tests.
@@ -138,24 +143,17 @@ struct DailyView: View {
                             }
                         }
                     }
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                        ForEach(ZikrSet.allCases) { set in tile(.zikr(set), set.icon, set.color, tr(set.title), zikr.state(set)) }
-                        tile(.qibla, "location.north.circle.fill", 0x1FAE86, tr("qibla"), tr("toMakkah"))
-                        tile(.tasbih, "circle.dotted", 0x29A6B8, tr("tasbih"), num(tasbih))
-                    }
-                    NavigationLink(value: DailyPage.reminders) {
-                        card {
-                            HStack(spacing: 12) {
-                                Tile(icon: "bell.fill", color: 0xDD6F73)
-                                Text(tr("reminders")).font(.headline)
-                                Spacer(minLength: 8)
-                                Text(adhanOn ? tr("adhan") : popupOn ? tr("zikr") : tr("off")).font(.subheadline).foregroundStyle(Color.mintAccent)
-                                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.5))
-                            }
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
+                    group("prayerWord", [
+                        (.tracker, "checkmark.circle.fill", 0x1FAE86, tr("myPrayers"), worship.marks(.now).allSatisfy { $0 == 1 }),
+                        (.qibla, "location.north.circle.fill", 0x3A86D8, tr("qibla"), false),
+                        (.missed, "arrow.uturn.forward", 0xDD6F73, tr("missed"), false),
+                        (.reminders, "bell.fill", 0xE39A45, tr("reminders"), adhanOn || popupOn)
+                    ])
+                    group("zikrGroup", ZikrSet.allCases.map { (.zikr($0), $0.icon, $0.color, tr($0.short), zikr.finished($0) == $0.items.count) })
+                    group("toolsGroup", [
+                        (.miras, "scalemass.fill", 0x8A6D3B, tr("miras"), false),
+                        (.tasbih, "circle.dotted", 0x29A6B8, tr("tasbih"), false)
+                    ])
                 }
                 .padding(16)
             }
@@ -170,6 +168,11 @@ struct DailyView: View {
                 case .reminders: RemindersView()
                 case .cities: CityPicker()
                 case .minutes: MinutesView()
+                case .tracker: TrackerView()
+                case .missed: MissedView()
+                case .miras: MirasView()
+                case .heirs: HeirsView()
+                case .shares: SharesView()
                 }
             }
         }
@@ -258,19 +261,27 @@ struct DailyView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func tile(_ page: DailyPage, _ icon: String, _ color: UInt32, _ title: String, _ detail: String) -> some View {
-        NavigationLink(value: page) {
-            VStack(alignment: .leading, spacing: 4) {
-                Tile(icon: icon, color: color, size: 44).padding(.bottom, 6)
-                Text(title).font(.headline)
-                Text(detail).font(.footnote).foregroundStyle(.white.opacity(0.75))
+    /// Small icons side by side. A mint dot shows what is done or on.
+    private func group(_ title: String, _ items: [(page: DailyPage, icon: String, color: UInt32, title: String, done: Bool)]) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(tr(title)).font(.subheadline.weight(.semibold)).foregroundStyle(Color.mintAccent).padding(.horizontal, 4)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6, alignment: .top), count: 4), spacing: 12) {
+                ForEach(items, id: \.page) { item in
+                    NavigationLink(value: item.page) {
+                        VStack(spacing: 8) {
+                            Tile(icon: item.icon, color: item.color, size: 50)
+                                .overlay(alignment: .topTrailing) {
+                                    if item.done { Circle().fill(Color.mintAccent).frame(width: 13, height: 13).overlay(Circle().stroke(Color.deepInk, lineWidth: 2)).offset(x: 4, y: -4) }
+                                }
+                            Text(item.title).font(.caption.weight(.semibold)).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.75)
+                        }
+                        .frame(maxWidth: .infinity).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
             }
-            .lineLimit(1).minimumScaleFactor(0.7)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(14).plate(24)
-            .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .padding(14).plate(26)
     }
 }
 
