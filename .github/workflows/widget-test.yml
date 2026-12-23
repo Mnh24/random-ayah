@@ -1,0 +1,41 @@
+name: Widget test
+on:
+  push:
+    branches: [diag2]
+concurrency: {group: widget-test, cancel-in-progress: true}
+permissions:
+  contents: write
+jobs:
+  widget:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          brew install xcodegen
+          xcodegen generate
+          mkdir -p /tmp/wshots
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone 1')][-1])")
+          xcodebuild build-for-testing -project RandomAyah.xcodeproj -scheme RandomAyah -destination "id=$id" -derivedDataPath build -configuration Release ONLY_ACTIVE_ARCH=YES ENABLE_TESTABILITY=YES > /tmp/build.txt 2>&1 || { grep -E "error:" /tmp/build.txt | sort -u | head -60 > /tmp/wshots/errors.txt; exit 0; }
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
+          (while true; do for p in $(pgrep -f 'AyahWidget.appex/AyahWidget'); do footprint $p 2>/dev/null | grep -iE 'phys_footprint' >> /tmp/wshots/mem.txt; done; sleep 0.3; done) &
+          xcrun simctl io "$id" recordVideo --codec h264 -f /tmp/wshots/video.mov & rec=$!
+          xcodebuild test-without-building -project RandomAyah.xcodeproj -scheme RandomAyah -destination "id=$id" -derivedDataPath build -configuration Release 2>&1 | grep -E "error|Test Case|Executed|xcodebuild:" > /tmp/wshots/test.txt || true
+          kill -INT $rec; sleep 4
+          avconvert --source /tmp/wshots/video.mov --output /tmp/wshots/small.mp4 --preset Preset640x480 --replace || true
+          rm -f /tmp/wshots/video.mov
+          find /tmp/wshots -size +60M -delete
+          xcrun simctl spawn "$id" log show --last 12m --style compact --predicate 'process == "AyahWidget" OR process == "RandomAyah"' | grep -iE "error|fault|crash|exceed|memory" | tail -200 > /tmp/wshots/log.txt || true
+          cp ~/Library/Logs/DiagnosticReports/*Ayah* /tmp/wshots/ 2>/dev/null || true
+      - name: Save
+        if: always()
+        run: |
+          cd /tmp/wshots; git init -q -b shots-${{ matrix.os }}; git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Test"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots-${{ matrix.os }}
