@@ -7,16 +7,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - run: |
-          mkdir o; cd o; UA="QuranApp/2.5 (https://github.com/Mnh24/random-ayah)"
-          B=https://quranpedia.net/dumps
-          curl -sL $B/manifest.json -o manifest.json; curl -sL $B/LICENSE.md -o LICENSE.md
-          for f in e3rab syntax morphology mutshabeh nasekh waqf tafsir; do curl -sL -m 200 -o $f.json.gz $B/$f.json.gz; done
-          ls -la > sizes.txt; find . -size +80M -delete
-          for q in "ناوەکانی خودا" "ناوە جوانەکانی خوا" "ناوە پیرۆزەکانی خوا" "ئەسما ئولحوسنا"; do curl -sG -A "$UA" "https://ckb.wikipedia.org/w/api.php" --data-urlencode "action=query" --data-urlencode "list=search" --data-urlencode "srsearch=$q" --data-urlencode "format=json" --data-urlencode "srlimit=8"; echo; done > ckb.txt
-          for t in "ناوەکانی خوا" "ناوەکانی خودا" "ناوە جوانەکانی خوا" "ناوەکانی خودا لە ئیسلامدا"; do curl -sG -A "$UA" "https://ckb.wikipedia.org/w/index.php" --data-urlencode "title=$t" --data-urlencode "action=raw" -L; echo "=== $t"; done > ckbraw.txt
-          curl -sG -A "$UA" "https://en.wikipedia.org/w/api.php" --data-urlencode "action=query" --data-urlencode "titles=Names of God in Islam" --data-urlencode "prop=langlinks" --data-urlencode "lllimit=200" --data-urlencode "format=json" > ll.json
-          curl -s "https://registry.npmjs.org/-/v1/search?text=asmaul+husna&size=20" > npm.json
-          git clone -q --depth 1 https://github.com/Waqar144/Quran_Mutashabihat_Data mut && rm -rf mut/.git && du -sh mut >> sizes.txt; find mut -size +20M -delete
-          for r in 0xdolan/kurdish_quran H4zh4n/TafseeriNoor rekarromar/kurdish-quran; do git clone -q --depth 1 https://github.com/$r r_$(basename $r); (cd r_$(basename $r); echo "== $r"; ls; cat LICENSE* 2>/dev/null | head -3; grep -rlE "بەخشندە.*میهرەبان|قەدووس|قودووس" --include=*.json --include=*.txt --include=*.xml --include=*.js --include=*.ts . | head) >> repos.txt; rm -rf r_$(basename $r); done
+          mkdir o; cd o; UA="QuranApp/2.5 (https://github.com/Mnh24/random-ayah; mohammednawzad44@gmail.com)"
+          curl -sG -A "$UA" "https://ckb.wikipedia.org/w/api.php" --data-urlencode "action=query" --data-urlencode "titles=ناوەکانی خودا لە ئیسلامدا" --data-urlencode "prop=revisions" --data-urlencode "rvprop=content|ids|timestamp" --data-urlencode "rvslots=main" --data-urlencode "format=json" > names.json
+          curl -sG -A "$UA" "https://ar.wikipedia.org/w/api.php" --data-urlencode "action=query" --data-urlencode "titles=أسماء الله الحسنى" --data-urlencode "prop=revisions" --data-urlencode "rvprop=content" --data-urlencode "rvslots=main" --data-urlencode "format=json" > namesar.json
+          curl -sL https://quranpedia.net/dumps/manifest.json -o m.json
+          curl -sL https://quranpedia.net/dumps/books-index.json.gz -o books.json.gz; curl -sL https://quranpedia.net/api/v1/books -o books-api.json
+          npm pack imanikurd >/dev/null 2>&1; tar xzf imanikurd-*.tgz 2>/dev/null; ls -R package > pack.txt 2>/dev/null; rm -f package/*.map; cp -r package imanikurd; rm -rf package *.tgz; find . -size +20M -delete
           git init -q -b probe-out; git add .; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm o
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-out
