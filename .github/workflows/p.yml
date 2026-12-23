@@ -8,10 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir o; cd o; U="Mozilla/5.0"
-          curl -sL -m 60 -A "$U" https://www.hisnmuslim.com/api/en/husn_en.json -o en.json; curl -sL -m 60 -A "$U" https://www.hisnmuslim.com/api/ar/husn_ar.json -o ar.json; mkdir e a
-          for i in $(seq 1 132); do curl -sL -m 30 -A "$U" https://www.hisnmuslim.com/api/en/$i.json -o e/$i.json; done
-          git clone -q --depth 1 https://github.com/wafaaelmaandy/Hisn-Muslim-Json w; rm -rf w/.git; find . -size +10M -delete; ls -la e | head -5 > log.txt; ls w >> log.txt; ls | tr '\n' ' ' >> log.txt
-          sed -n '1,40p' <(curl -s https://hadeethenc.com/en/home | grep -A25 terms-list | sed 's/<[^>]*>//g') > terms.txt
+          mkdir o; for f in a b; do ( /usr/bin/time -f "$f %es %MKB" timeout 240 swiftc -typecheck $f.swift; echo "exit $?" ) >> o/log.txt 2>&1; done
+          rm -f a.swift b.swift c.swift; cd o
           rm -f pack.py; git init -q -b probe-out; git add .; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm o
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-out
