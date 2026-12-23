@@ -182,7 +182,7 @@ struct ReaderView: View {
         // Large letters scroll up and down inside a page, which goes with sliding and not with curling
         let double = wide && scale <= 1, curls = double || (turning == "book" && scale <= 1)
         VStack(spacing: 2) {
-            if !model.quiet { bar.opacity(lift > 0 ? 0 : 1).transition(.move(edge: .top).combined(with: .opacity)) }
+            if !model.quiet { bar.opacity(lift > 0 ? 0 : 1).allowsHitTesting(lift == 0).accessibilityHidden(lift > 0).transition(.move(edge: .top).combined(with: .opacity)) }
             Pager(model: model, library: library, theme: theme, notes: notes, style: style, scale: scale, curls: curls, double: double)
                 .id("\(curls)\(double)")
                 .offset(y: -lift)
