@@ -191,6 +191,7 @@ struct DayWidgets: WidgetBundle {
         LockHijriWidget()
         NameWidget()
         HomePrayersWidget()
+        PrayerLive()
         if #available(iOS 18.0, *) {
             ReadControl()
             QiblaControl()

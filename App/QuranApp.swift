@@ -177,6 +177,7 @@ struct RootView: View {
             theme.update()
             if phase == .active {
                 Notify.plan()
+                LiveTimer.update()
                 goOn()
             }
         }
@@ -254,7 +255,7 @@ struct RootView: View {
             router.root = number
         } else if shot.hasPrefix("daily") {
             router.tab = 2
-            let pages: [String: DailyPage] = ["names": .names, "zikr": .zikr(.morning), "sleep": .zikr(.sleep), "qibla": .qibla, "tasbih": .tasbih, "reminders": .reminders, "cities": .cities, "minutes": .minutes, "tracker": .tracker, "missed": .missed, "miras": .miras, "heirs": .heirs, "shares": .shares]
+            let pages: [String: DailyPage] = ["names": .names, "night": .night, "hijri": .hijri, "fasting": .fasting, "duas": .duas, "hadith": .hadith, "zakat": .zakat, "zikr": .zikr(.morning), "sleep": .zikr(.sleep), "qibla": .qibla, "tasbih": .tasbih, "reminders": .reminders, "cities": .cities, "minutes": .minutes, "tracker": .tracker, "missed": .missed, "miras": .miras, "heirs": .heirs, "shares": .shares]
             if shot.hasPrefix("dailymiras") || shot.hasPrefix("dailyheirs") || shot.hasPrefix("dailyshares") {
                 miras.estate = 60_000_000
                 miras.funeral = 1_000_000

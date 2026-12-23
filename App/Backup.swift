@@ -8,7 +8,7 @@ struct BackupFile: FileDocument {
     var data: Data
 
     private static let own: [String] = ["saved", "lastPage", "ribbon", "khatm", "finished", "zikr", "tasbih", "notes", "memory", "readDays", "readGoal", "memTimes", "memRest", "pictureLook", "pictureMeaning", "tracker", "owed", "owedMade", "madhhab", "reciter", "speed", "times",
-                                        "adhanOn", "adhanBefore", "popupOn", "popupEvery", "popupKind", "reminderOn", "reminderMinutes", "kahfOn", Key.turning, Key.readerScale]
+                                        "adhanOn", "adhanBefore", "popupOn", "popupEvery", "popupKind", "reminderOn", "reminderMinutes", "kahfOn", "nightOn", "hadithOn", "savedHadith", "liveOn", "fastHour", "fastWeek", "fastWhite", "fastAshura", "fastArafah", "fastShawwal", "tajweed", Key.turning, Key.readerScale]
         + Prayer.prayers.map { "adhan-\($0.key)" }
     private static let shared = [Key.minutes, Key.font, Key.language, Key.pageStyle, Key.hiddenBooks, Key.textSize, Key.showHijri, Key.hijriOffset, Key.look, Key.place, Key.offsets, Key.digits]
 

@@ -47,11 +47,16 @@ final class Notify: NSObject, UNUserNotificationCenterDelegate {
 
     static func planNow() async {
         let center = UNUserNotificationCenter.current()
-        let old = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix("prayer") || $0.hasPrefix("zikr") }
+        let old = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix("prayer") || $0.hasPrefix("zikr") || $0.hasPrefix("day-") }
         center.removePendingNotificationRequests(withIdentifiers: old)
         let status = await center.notificationSettings().authorizationStatus
         guard status == .authorized || status == .provisional else { return }
         var free = 61
+        for request in Reminders.requests() {
+            if Task.isCancelled { return }
+            try? await center.add(request)
+            free -= 1
+        }
         if store.bool(forKey: "popupOn") {
             for request in popups() where free > 0 {
                 if Task.isCancelled { return }

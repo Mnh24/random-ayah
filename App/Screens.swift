@@ -813,6 +813,8 @@ struct AboutView: View {
         ("أسماء الله الحسنى · imanikurd · ویکیپیدیا", "https://ar.wikipedia.org/wiki/أسماء_الله_الحسنى".addingPercentEncoding(withAllowedCharacters: .urlFragmentAllowed) ?? "https://ar.wikipedia.org"),
         ("الأذان: عاقب عزيز · Wikimedia · CC0", "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3"),
         ("Amiri Quran", "https://github.com/aliftype/amiri"),
+        ("فەرموودەکان · HadeethEnc.com", "https://hadeethenc.com"),
+        ("حصن المسلم · hisnmuslim.com", "https://www.hisnmuslim.com"),
         ("المكتبة الشاملة · OpenITI", "https://github.com/OpenITI"),
         ("Quranic Arabic Corpus", "https://corpus.quran.com"),
         ("The Quranic Treebank · NoorBayan", "https://github.com/NoorBayan/Quranic"),

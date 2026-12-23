@@ -35,7 +35,7 @@ final class PrayerStore: ObservableObject {
     }
 }
 
-enum DailyPage: Hashable { case zikr(ZikrSet), qibla, tasbih, reminders, cities, minutes, tracker, missed, miras, heirs, shares, names }
+enum DailyPage: Hashable { case zikr(ZikrSet), qibla, tasbih, reminders, cities, minutes, tracker, missed, miras, heirs, shares, names, night, hijri, fasting, duas, hadith, zakat }
 
 /// Where the iPhone is and which way it points.
 final class Locator: NSObject, ObservableObject, CLLocationManagerDelegate {
@@ -117,6 +117,8 @@ struct DailyView: View {
     @AppStorage(Key.hijriOffset, store: SharedStore.defaults) private var hijriOffset = 0
     @AppStorage("adhanOn") private var adhanOn = false
     @AppStorage("popupOn") private var popupOn = false
+    @AppStorage("nightOn") private var nightOn = false
+    @AppStorage("hadithOn") private var hadithOn = false
     /// Only for pictures in tests.
     private let test = UserDefaults.standard.string(forKey: "shot") ?? ""
 
@@ -150,8 +152,18 @@ struct DailyView: View {
                         (.reminders, "bell.fill", 0xE39A45, tr("reminders"), adhanOn || popupOn)
                     ])
                     group("zikrGroup", ZikrSet.allCases.map { (.zikr($0), $0.icon, $0.color, tr($0.short), zikr.finished($0) == $0.items.count) })
+                    group("daysGroup", [
+                        (.night, "moon.haze.fill", 0x5B6FD6, tr("nightPrayer"), nightOn),
+                        (.hijri, "calendar", 0x3A86D8, tr("hijriCalendar"), false),
+                        (.fasting, "sun.haze.fill", 0xE39A45, tr("fasting"), false)
+                    ])
+                    group("readGroup", [
+                        (.hadith, "quote.bubble.fill", 0x1FAE86, tr("hadith"), hadithOn),
+                        (.duas, "hands.sparkles.fill", 0xDD6F73, tr("duas"), false),
+                        (.names, "sparkles", 0x5B6FD6, tr("names"), false)
+                    ])
                     group("toolsGroup", [
-                        (.names, "sparkles", 0x5B6FD6, tr("names"), false),
+                        (.zakat, "hands.and.sparkles.fill", 0x1FAE86, tr("zakat"), false),
                         (.miras, "scalemass.fill", 0x8A6D3B, tr("miras"), false),
                         (.tasbih, "circle.dotted", 0x29A6B8, tr("tasbih"), false)
                     ])
@@ -175,6 +187,12 @@ struct DailyView: View {
                 case .heirs: HeirsView()
                 case .shares: SharesView()
                 case .names: NamesView()
+                case .night: NightView()
+                case .hijri: HijriView()
+                case .fasting: FastingView()
+                case .duas: DuasView()
+                case .hadith: HadithList()
+                case .zakat: ZakatView()
                 }
             }
         }
@@ -421,6 +439,7 @@ struct RemindersView: View {
                     }
                     Text(tr("popupHint")).font(.footnote).foregroundStyle(.white.opacity(0.7))
                 }
+                LiveCard()
                 card {
                     link(.cities, "mappin.and.ellipse", 0x3A86D8, tr("city"), prayer.place?.name ?? "")
                     line

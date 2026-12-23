@@ -34,6 +34,8 @@ Every push builds an unsigned IPA under **Actions > Build IPA**. Sign and instal
 - Books on the Quran, readings, topics and about the surahs (`App/Study`): الموسوعة القرآنية, https://quranpedia.net, dumps of 2026-08-10 and 2026-12-22, packed by surah, page numbers of the print left out.
 - Grammar word by word: The Quranic Treebank by NoorBayan (MIT), https://github.com/NoorBayan/Quranic, built on the Quranic Arabic Corpus. Forms of the roots: Quranic Arabic Corpus.
 - Tajweed marks: https://github.com/cpfair/quran-tajweed (CC BY 4.0), fitted to the text of the app.
+- Hadiths with explanations (`App/Hadith`): https://hadeethenc.com, unchanged, taken on 2026-12-23, in Kurdish, Arabic and English.
+- Duas by situation: Hisn al-Muslim. Arabic and Kurdish through https://github.com/Abdulla090/imanikurd (MIT), sources through https://github.com/asellam/HisnElMuslim (MIT), English from https://www.hisnmuslim.com.
 - Names of Allah: Kurdish and English meanings from https://github.com/Abdulla090/imanikurd (MIT), Arabic from the page أسماء الله الحسنى of the Arabic Wikipedia, CC BY-SA 4.0, first sentence of each.
 - Prayer times of the cities of Kurdistan and Iraq: official tables through https://github.com/Abdulla090/imanikurd (MIT). Where a table was missing or faulty, it was worked out from the one of the nearest large city. Other places are calculated with the method of their country.
 - City names: https://github.com/Hamoi1/sajda (MIT)
