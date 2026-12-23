@@ -264,7 +264,7 @@ struct EntryView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Button { if let onOpen { onOpen(id) } else { router.open(ayah: id) } } label: {
                     // Selectable text would swallow the tap.
-                    AyahText(text: ayah.text, size: 20).textSelection(.disabled).contentShape(Rectangle())
+                    AyahText(text: ayah.text, marked: Highlight.root(root, ayah: id), size: 20).textSelection(.disabled).contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 HStack {

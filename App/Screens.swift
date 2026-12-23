@@ -174,9 +174,9 @@ struct IndexView: View {
     private func ayahRow(_ id: Int) -> some View {
         Button { router.open(ayah: id) } label: {
             VStack(alignment: .leading, spacing: 0) {
-                AyahText(text: Quran.all[id - 1].text, size: 21)
+                AyahText(text: Quran.all[id - 1].text, marked: place == "meaning" || query.isEmpty ? nil : Highlight.ayah(Quran.all[id - 1].text, query), size: 21)
                 if place == "meaning" && !query.isEmpty, let meaning = meanings[id] {
-                    Text(meaning).font(.subheadline).lineSpacing(3).multilineTextAlignment(.leading).foregroundStyle(.white.opacity(0.85)).padding(.bottom, 8)
+                    Text(Highlight.text(meaning, query)).font(.subheadline).lineSpacing(3).multilineTextAlignment(.leading).foregroundStyle(.white.opacity(0.85)).padding(.bottom, 8)
                 }
                 if query.isEmpty, let note = notes.notes[id] {
                     HStack(alignment: .top, spacing: 8) {

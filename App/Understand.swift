@@ -641,7 +641,7 @@ struct TopicsView: View {
                             }
                         }
                     }
-                } else if found.isEmpty { Text(tr("noResults")).foregroundStyle(.secondary).padding(.top, 20) } else { TopicList(topics: found, onOpen: onOpen) }
+                } else if found.isEmpty { Text(tr("noResults")).foregroundStyle(.secondary).padding(.top, 20) } else { TopicList(topics: found, query: query, onOpen: onOpen) }
                 Text("الموسوعة القرآنية · Quranpedia.net").font(.caption).foregroundStyle(.white.opacity(0.6))
             }
             .padding(16)
@@ -659,13 +659,14 @@ struct TopicsView: View {
 
 private struct TopicList: View {
     let topics: [Topic]
+    var query = ""
     let onOpen: (Int) -> Void
     var body: some View {
         LazyVStack(spacing: 8) {
             ForEach(topics) { topic in
                 NavigationLink { TopicView(topic: topic, title: topic.name, onOpen: onOpen) } label: {
                     HStack {
-                        Text(topic.name).font(.headline).multilineTextAlignment(.leading)
+                        Text(Highlight.ayah(topic.name, query)).font(.headline).multilineTextAlignment(.leading)
                         Spacer()
                         Text(num(Topics.total(topic.id))).font(.subheadline).foregroundStyle(Color.mintAccent)
                         Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.5))

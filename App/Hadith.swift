@@ -84,7 +84,7 @@ struct HadithList: View {
                         NavigationLink { HadithPager(list: list, index: index) } label: {
                             HStack(spacing: 14) {
                                 Text(num(index + 1)).font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6).frame(width: 38, height: 38).background(.white.opacity(0.15), in: Circle())
-                                Text(titles[id]).font(.subheadline.weight(.semibold)).lineSpacing(3).lineLimit(3).multilineTextAlignment(.leading)
+                                Text(Highlight.text(titles[id], query)).font(.subheadline.weight(.semibold)).lineSpacing(3).lineLimit(found == nil ? 3 : nil).multilineTextAlignment(.leading)
                                 Spacer(minLength: 0)
                                 Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.5))
                             }
@@ -262,7 +262,7 @@ struct DuasView: View {
                 } else {
                     let found = all.filter { one in Meanings.plain(one.title).contains(text) || one.duas.contains { Meanings.plain($0.arabic).contains(text) || Meanings.plain($0.meaning).contains(text) } }
                     if found.isEmpty { Text(tr("noResults")).foregroundStyle(.white.opacity(0.7)).padding(.top, 20) }
-                    SituationRows(list: found)
+                    SituationRows(list: found, query: query)
                 }
                 Text(tr("duaSource")).font(.caption).foregroundStyle(.white.opacity(0.6)).multilineTextAlignment(.center)
             }
@@ -282,12 +282,13 @@ private struct DuaGroup: View {
 
 private struct SituationRows: View {
     let list: [DuaSituation]
+    var query = ""
     var body: some View {
         LazyVStack(spacing: 8) {
             ForEach(list) { one in
-                NavigationLink { SituationPage(one: one) } label: {
+                NavigationLink { SituationPage(one: one, query: query) } label: {
                     HStack {
-                        Text(one.title).font(.headline).multilineTextAlignment(.leading)
+                        Text(Highlight.text(one.title, query)).font(.headline).multilineTextAlignment(.leading)
                         Spacer()
                         Text(num(one.duas.count)).font(.subheadline).foregroundStyle(Color.mintAccent)
                         Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.5))
@@ -303,11 +304,12 @@ private struct SituationRows: View {
 
 struct SituationPage: View {
     let one: DuaSituation
+    var query = ""
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 14) {
                 Text(one.title).font(.title3.bold()).multilineTextAlignment(.center).frame(maxWidth: .infinity)
-                ForEach(one.duas) { DuaCard(dua: $0) }
+                ForEach(one.duas) { DuaCard(dua: $0, query: query) }
             }
             .padding(16)
         }
@@ -317,6 +319,8 @@ struct SituationPage: View {
 
 struct DuaCard: View {
     let dua: Dua
+    /// What was searched for, to show it in green.
+    var query = ""
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
@@ -324,8 +328,8 @@ struct DuaCard: View {
                 Spacer()
                 CopyButton([dua.arabic, dua.meaning, dua.source.isEmpty ? "" : "(\(dua.source))"].filter { !$0.isEmpty }.joined(separator: "\n\n"))
             }
-            Text(dua.arabic).font(.system(size: 21, weight: .medium)).lineSpacing(11).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading).environment(\.layoutDirection, .rightToLeft)
-            if !dua.meaning.isEmpty { Text(dua.meaning).font(.body).lineSpacing(4).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.leading) }
+            Text(Highlight.text(dua.arabic, query)).font(.system(size: 21, weight: .medium)).lineSpacing(11).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading).environment(\.layoutDirection, .rightToLeft)
+            if !dua.meaning.isEmpty { Text(Highlight.text(dua.meaning, query)).font(.body).lineSpacing(4).foregroundStyle(.white.opacity(0.85)).multilineTextAlignment(.leading) }
             if !dua.source.isEmpty { Text(dua.source).font(.caption).foregroundStyle(Color.mintAccent).environment(\.layoutDirection, .rightToLeft) }
         }
         .textSelection(.enabled)

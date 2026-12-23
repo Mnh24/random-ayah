@@ -327,10 +327,12 @@ struct MainButton: View {
 /// An ayah in the Quran font, always from right to left.
 struct AyahText: View {
     let text: String
+    /// The same text with some words in green.
+    var marked: AttributedString?
     var size: CGFloat = 23
     var center = false
     var body: some View {
-        Text(text)
+        Text(marked ?? AttributedString(text))
             .font(AyahFont.quran.font(size: size))
             .multilineTextAlignment(center ? .center : .leading)
             .frame(maxWidth: .infinity, alignment: center ? .center : .leading)
