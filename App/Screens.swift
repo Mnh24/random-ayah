@@ -741,27 +741,83 @@ extension View {
 }
 
 struct AboutView: View {
+    @Environment(\.openURL) private var openURL
+    private let sources: [(String, String)] = [
+        ("Tanzil Quran Text", "https://tanzil.net"),
+        ("مجمع الملك فهد لطباعة المصحف الشريف", "https://qurancomplex.gov.sa"),
+        ("EveryAyah.com", "https://everyayah.com"),
+        ("تفسیری باموکی 1.1.1 · QuranEnc.com", "https://quranenc.com"),
+        ("التفسير الميسر · QuranEnc.com", "https://quranenc.com"),
+        ("Rowwad 1.0.22 · QuranEnc.com", "https://quranenc.com"),
+        ("حصن المسلم · Seen-Arabic", "https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB"),
+        ("کاتەکانی بانگ · imanikurd", "https://github.com/Abdulla090/imanikurd"),
+        ("الأذان: عاقب عزيز · Wikimedia · CC0", "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3"),
+        ("Amiri Quran", "https://github.com/aliftype/amiri"),
+        ("المكتبة الشاملة · OpenITI", "https://github.com/OpenITI"),
+        ("Quranic Arabic Corpus", "https://corpus.quran.com"),
+        ("غابة الجذور", "https://github.com/hsnsalhi/roots")
+    ]
+
     var body: some View {
-        Form {
-            Section {
-                Link("Tanzil Quran Text · tanzil.net", destination: URL(string: "https://tanzil.net")!)
-                Link("مجمع الملك فهد لطباعة المصحف الشريف", destination: URL(string: "https://qurancomplex.gov.sa")!)
-                Link("EveryAyah.com", destination: URL(string: "https://everyayah.com")!)
-                Link("QuranEnc.com · تفسیری باموکی 1.1.1 · التفسير الميسر · Rowwad 1.0.22", destination: URL(string: "https://quranenc.com")!)
-                Link("حصن المسلم · Seen-Arabic", destination: URL(string: "https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB")!)
-                Link("کاتەکانی بانگ · imanikurd", destination: URL(string: "https://github.com/Abdulla090/imanikurd")!)
-                Link("الأذان: عاقب عزيز · Wikimedia Commons · CC0", destination: URL(string: "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3")!)
-                Link("Amiri Quran", destination: URL(string: "https://github.com/aliftype/amiri")!)
-                Link("OpenITI · المكتبة الشاملة", destination: URL(string: "https://github.com/OpenITI")!)
-                Link("Quranic Arabic Corpus", destination: URL(string: "https://corpus.quran.com")!)
-                Link("غابة الجذور", destination: URL(string: "https://github.com/hsnsalhi/roots")!)
+        ScrollView {
+            VStack(spacing: 14) {
+                card {
+                    HStack(spacing: 14) {
+                        Tile(icon: "chevron.left.forwardslash.chevron.right", color: 0x1FAE86, size: 54)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(tr("developer")).font(.caption.weight(.semibold)).foregroundStyle(Color.mintAccent)
+                            Text("Mohammed Nawzad").font(.title3.bold())
+                            Text("Full-Stack Developer").font(.subheadline).foregroundStyle(.white.opacity(0.75))
+                        }
+                    }
+                    line
+                    contact("globe", 0x3A86D8, tr("portfolio"), "portfolio-8f5ce.web.app", copies: "https://portfolio-8f5ce.web.app", opens: "https://portfolio-8f5ce.web.app")
+                    line
+                    contact("phone.fill", 0x1FAE86, "WhatsApp", "+964 771 737 7102", copies: "+9647717377102", opens: "https://wa.me/9647717377102")
+                    line
+                    contact("envelope.fill", 0xE39A45, tr("email"), "mohammednawzad44@gmail.com", copies: "mohammednawzad44@gmail.com", opens: "mailto:mohammednawzad44@gmail.com")
+                }
+                card {
+                    Text(tr("sources")).font(.headline)
+                    ForEach(sources, id: \.0) { name, address in
+                        line
+                        Button { if let url = URL(string: address) { openURL(url) } } label: {
+                            HStack {
+                                Text(name).font(.subheadline.weight(.medium)).multilineTextAlignment(.leading)
+                                Spacer(minLength: 8)
+                                Image(systemName: "arrow.up.forward").font(.caption.bold()).foregroundStyle(Color.mintAccent)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                Text(say("\(tr("version")) \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")).font(.footnote).foregroundStyle(.white.opacity(0.6))
             }
-            .listRowBackground(Color.white.opacity(0.1))
+            .padding(16)
         }
-        .scrollContentBackground(.hidden)
+        .foregroundStyle(.white)
         .background { Backdrop() }
-        .navigationTitle(tr("about"))
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(tr("about")).navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// A tap opens it, and the small button copies it.
+    private func contact(_ icon: String, _ color: UInt32, _ title: String, _ shown: String, copies: String, opens: String) -> some View {
+        HStack(spacing: 12) {
+            Button { if let url = URL(string: opens) { openURL(url) } } label: {
+                HStack(spacing: 12) {
+                    Tile(icon: icon, color: color)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(title).font(.headline)
+                        Text("\u{2066}\(shown)\u{2069}").font(.subheadline).foregroundStyle(Color.mintAccent).lineLimit(1).minimumScaleFactor(0.7)
+                    }
+                    Spacer(minLength: 4)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            CopyButton(copies)
+        }
     }
 }
 

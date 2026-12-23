@@ -266,6 +266,9 @@ private let texts: [String: (String, String, String)] = [
     "raddHint": ("ئەوەی مابووەوە گەڕێنرایەوە بۆ میراتگران، جگە لە مێرد و ژن. لە مەزهەبی مالیکی و شافیعیدا ڕای کۆنتر دەڵێت بۆ بەیتولمالە", "رُدّ الباقي على الورثة إلا الزوجين. والقول القديم عند المالكية والشافعية أنه لبيت المال", "The rest went back to the heirs, but not to the spouse. In the older Maliki and Shafi'i view it goes to the public treasury"),
     "askScholar": ("پێش دابەشکردن لە زانایەکی ئایینی یان دادگا بپرسە", "راجع عالمًا أو المحكمة قبل القسمة", "Ask a scholar or the court before you divide"),
     "askScholarHint": ("یاسای وڵات دەکرێت جیاواز بێت لە فیقهـ. هەروەها منداڵی لە سکدا و کەسی ونبوو حوکمی تایبەتیان هەیە", "قد يختلف قانون البلد عن الفقه. وللحمل والمفقود أحكام خاصة", "The law of the country can differ. An unborn child or a missing person has rules of its own"),
+    // About
+    "developer": ("گەشەپێدەر", "المطوّر", "Developer"), "portfolio": ("پۆرتفۆلیۆ", "معرض أعمالي", "Portfolio"),
+    "email": ("ئیمەیڵ", "البريد الإلكتروني", "Email"), "sources": ("سەرچاوەکان", "المصادر", "Sources"), "version": ("وەشانی", "الإصدار", "Version"),
     // Backup
     "backup": ("پاراستنی زانیارییەکان", "نسخة احتياطية", "Backup"),
     "backupHint": ("نیشانەکان، خەتم، نوێژەکانم، قەزا و ڕێکخستنەکان لە یەک فایلدا", "العلامات والختمة وصلواتي والقضاء والإعدادات في ملف واحد", "Saved ayat, khatm, prayers, missed prayers and settings in one file"),
