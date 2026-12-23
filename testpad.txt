@@ -1,0 +1,73 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project RandomAyah.xcodeproj -scheme RandomAyah -destination id=27F000DF-1BD8-443E-9AA6-35614959EEFC -derivedDataPath build -configuration Release "-only-testing:WidgetUITests/PadTest"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:27F000DF-1BD8-443E-9AA6-35614959EEFC, OS:26.2, name:iPad (10th generation) }
+{ platform:iOS Simulator, arch:x86_64, id:27F000DF-1BD8-443E-9AA6-35614959EEFC, OS:26.2, name:iPad (10th generation) }
+2026-12-23 20:20:37.783903+0000 WidgetUITests-Runner[22183:67869] [Default] Running tests...
+2026-12-23 20:20:37.902165+0000 WidgetUITests-Runner[22183:67869] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 20:20:46.043.
+Test Suite 'WidgetUITests.xctest' started at 2026-12-23 20:20:46.044.
+Test Suite 'PadTest' started at 2026-12-23 20:20:46.045.
+Test Case '-[WidgetUITests.PadTest testPad]' started.
+    t =     0.00s Start Test at 2026-12-23 20:20:46.046
+    t =     0.59s Set Up
+    t =     0.59s Setting device orientation to Landscape Left
+    t =     0.62s     Device orientation changed to Landscape Left
+    t =     0.75s     Interface orientation changed to Landscape Right
+    t =     1.60s     Wait for com.apple.DocumentManager.DockFolderViewService to idle
+    t =     1.87s     Wait for com.apple.springboard to idle
+    t =     2.12s Open com.randomayah.app
+    t =     2.12s     Launch com.randomayah.app
+    t =    12.38s         Setting up automation session
+    t =    14.76s         Wait for com.randomayah.app to idle
+    t =    27.77s Swipe right Target Application 'com.randomayah.app'
+    t =    27.77s     Wait for com.randomayah.app to idle
+    t =    27.81s     Find the Target Application 'com.randomayah.app'
+    t =    28.30s     Check for interrupting elements affecting "القرآن الكريم" Application
+    t =    28.51s         Wait for com.apple.springboard to idle
+    t =    28.58s     Synthesize event
+    t =    29.15s     Wait for com.randomayah.app to idle
+    t =    32.47s Swipe right Target Application 'com.randomayah.app'
+    t =    32.47s     Wait for com.randomayah.app to idle
+    t =    32.48s     Find the Target Application 'com.randomayah.app'
+    t =    32.56s     Check for interrupting elements affecting "القرآن الكريم" Application
+    t =    32.66s         Wait for com.apple.springboard to idle
+    t =    32.70s     Synthesize event
+    t =    33.17s     Wait for com.randomayah.app to idle
+    t =    36.52s Swipe left Target Application 'com.randomayah.app'
+    t =    36.52s     Wait for com.randomayah.app to idle
+    t =    36.52s     Find the Target Application 'com.randomayah.app'
+    t =    37.07s     Check for interrupting elements affecting "القرآن الكريم" Application
+    t =    37.55s         Wait for com.apple.springboard to idle
+    t =    37.58s     Synthesize event
+    t =    38.14s     Wait for com.randomayah.app to idle
+    t =    41.45s Setting device orientation to Portrait
+    t =    41.49s     Device orientation changed to Portrait
+    t =    42.04s     Interface orientation changed to Portrait
+    t =    42.08s     Wait for com.randomayah.app to idle
+    t =    43.80s     Wait for com.apple.springboard to idle
+    t =    48.09s Terminate com.randomayah.app:22841
+    t =    49.12s Open com.randomayah.app
+    t =    49.12s     Launch com.randomayah.app
+    t =    51.29s         Setting up automation session
+    t =    53.61s         Wait for com.randomayah.app to idle
+    t =    63.13s Tear Down
+Test Case '-[WidgetUITests.PadTest testPad]' passed (63.633 seconds).
+Test Suite 'PadTest' passed at 2026-12-23 20:21:49.680.
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.633 (63.635) seconds
+Test Suite 'WidgetUITests.xctest' passed at 2026-12-23 20:21:49.680.
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.633 (63.636) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 20:21:49.680.
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.633 (63.637) seconds
+2026-12-23 20:21:50.708 xcodebuild[19791:60823] [MT] IDETestOperationsObserverDebug: 108.908 elapsed -- Testing started completed.
+2026-12-23 20:21:50.708 xcodebuild[19791:60823] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 20:21:50.708 xcodebuild[19791:60823] [MT] IDETestOperationsObserverDebug: 108.908 sec, +108.908 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/random-ayah/random-ayah/build/Logs/Test/Test-RandomAyah-2026.12.23_20-19-53-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
