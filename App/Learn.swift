@@ -120,7 +120,7 @@ private struct WordsBlock: View {
         if !words.isEmpty {
             HStack(alignment: .top) {
                 Group {
-                    if step.words == "FATIHA" { Text(words).font(AyahFont.quran.font(size: 21)) } else { Text(words).font(.system(size: 21, weight: .medium)).lineSpacing(9) }
+                    if step.words == "FATIHA" || words.contains("ٱ") { Text(words).font(AyahFont.quran.font(size: 21)) } else { Text(words).font(.system(size: 21, weight: .medium)).lineSpacing(9) }
                 }
                 .multilineTextAlignment(.leading).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading).environment(\.layoutDirection, .rightToLeft)
                 CopyButton("\(words)\n(\(step.source))")

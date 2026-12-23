@@ -79,6 +79,7 @@ final class MosqueFinder: NSObject, ObservableObject, CLLocationManagerDelegate 
     func find(near place: Place?) {
         guard !searching else { return }
         city = place
+        center = nil
         searching = true
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
@@ -93,16 +94,18 @@ final class MosqueFinder: NSObject, ObservableObject, CLLocationManagerDelegate 
         default:
             denied = false
             manager.requestLocation()
+            // Indoors it can take long, then the city is good enough
+            DispatchQueue.main.asyncAfter(deadline: .now() + 7) { [weak self] in if let self, self.searching, self.center == nil { self.useCity() } }
         }
     }
     /// Without the place of the iPhone, the middle of the chosen city.
     private func useCity() {
-        guard let city else { searching = false; return }
+        guard let city else { searching = false; failed = true; return }
         search(CLLocationCoordinate2D(latitude: city.lat, longitude: city.lng))
     }
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) { if searching { locate() } }
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        guard searching, let here = locations.last?.coordinate else { return }
+        guard searching, center == nil, let here = locations.last?.coordinate else { return }
         search(here)
     }
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) { if searching { useCity() } }

@@ -32,7 +32,7 @@ struct AyahPicture: View {
             ZStack {
                 LinearGradient(colors: [rgb(l.top), rgb(l.bottom)], startPoint: .topLeading, endPoint: .bottomTrailing)
                 Canvas { context, size in
-                    context.stroke(SkyView.rose(CGPoint(x: size.width / 2, y: 0), size.width * (story ? 0.62 : 0.42)), with: .color(rgb(l.gold).opacity(0.5)), lineWidth: 1)
+                    context.stroke(SkyView.rose(CGPoint(x: size.width / 2, y: 0), size.width * (story ? 0.38 : 0.22)), with: .color(rgb(l.gold).opacity(0.5)), lineWidth: 1)
                 }
             }
         }
