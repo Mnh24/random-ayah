@@ -188,6 +188,11 @@ struct DictionaryView: View {
 struct EntryView: View {
     let root: Int
     let word: String?
+    /// Goes to the page of an ayah. Without it a new page opens.
+    var onOpen: ((Int) -> Void)?
+    @EnvironmentObject private var router: Router
+    /// "books" or "quran".
+    @State private var part = "books"
     @AppStorage(Key.hiddenBooks, store: SharedStore.defaults) private var hidden = ""
     @State private var only: Book?
     @State private var texts: [Book: [String]] = [:]
@@ -202,13 +207,16 @@ struct EntryView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 12) {
                 Text(say("\(tr("root")): \(Dictionary9.spaced(root))")).font(.subheadline).foregroundStyle(.secondary)
-                ScrollView(.horizontal, showsIndicators: false) {
+                Segments(items: [("books", tr("dictionary")), ("quran", places.isEmpty ? tr("inQuran") : "\(tr("inQuran")) (\(num(places.count)))")], chosen: $part)
+                if part == "books" { ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         chip(tr("all"), on: only == nil) { only = nil }
                         ForEach(books) { book in chip(book.title, on: only == book) { only = book } }
                     }
-                }
-                if let only {
+                } }
+                if part == "quran" {
+                    ayat
+                } else if let only {
                     title(only)
                     ForEach(Array((texts[only] ?? []).enumerated()), id: \.offset) { _, part in
                         Text(part).font(.system(size: 18)).lineSpacing(8).frame(maxWidth: .infinity, alignment: .leading)
@@ -224,21 +232,6 @@ struct EntryView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(16)
                         .plate(20)
-                    }
-                    if !places.isEmpty {
-                        Text(say("\(tr("inQuran")): \(num(places.count)) \(tr("ayat"))")).font(.headline).padding(.top, 8)
-                        ForEach(places.prefix(60), id: \.self) { id in
-                            VStack(alignment: .leading, spacing: 0) {
-                                AyahText(text: Quran.all[id - 1].text, size: 20)
-                                HStack {
-                                    Text(Quran.all[id - 1].reference).font(.caption).foregroundStyle(.secondary)
-                                    Spacer()
-                                    CopyButton(Quran.all[id - 1].shareText)
-                                }
-                            }
-                            .padding(14)
-                            .plate(18)
-                        }
                     }
                 }
             }
@@ -256,6 +249,26 @@ struct EntryView: View {
             }.value
             texts = loaded.0
             places = loaded.1
+        }
+    }
+
+    /// All ayat with a word of this root. A tap goes to the page.
+    @ViewBuilder private var ayat: some View {
+        ForEach(places, id: \.self) { id in
+            let ayah = Quran.all[id - 1]
+            VStack(alignment: .leading, spacing: 4) {
+                Button { if let onOpen { onOpen(id) } else { router.open(ayah: id) } } label: {
+                    AyahText(text: ayah.text, size: 20).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                HStack {
+                    Text(ayah.reference).font(.caption.weight(.semibold)).foregroundStyle(Color.mintAccent)
+                    Spacer()
+                    CopyButton(ayah.shareText)
+                }
+            }
+            .padding(14)
+            .plate(18)
         }
     }
 

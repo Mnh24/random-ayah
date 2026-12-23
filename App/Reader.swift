@@ -130,6 +130,7 @@ struct ReaderView: View {
     let target: ReaderTarget
     @StateObject private var model: ReaderModel
     @EnvironmentObject private var library: Library
+    @EnvironmentObject private var router: Router
     @EnvironmentObject private var theme: Theme
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var downloads: Downloads
@@ -187,10 +188,15 @@ struct ReaderView: View {
         .background(Color(uiColor: style.pagePaper(dark: theme.dark)).ignoresSafeArea())
         .statusBarHidden()
         .sheet(item: $model.sheet, onDismiss: { model.selected = nil }) { selection in
-            WordSheet(selection: selection) {
+            WordSheet(selection: selection, onListen: {
                 model.sheet = nil
                 player.play(from: selection.ayah)
-            }
+            }, onOpen: { ayah in
+                model.sheet = nil
+                model.page = Quran.page(of: ayah)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { model.selected = Selection(ayah: ayah, word: nil) }
+            })
+            .environmentObject(router)
             .environmentObject(library)
             .environmentObject(theme)
             .presentationDetents([.height(500), .large])
@@ -339,6 +345,7 @@ private struct AyahBar: View {
 struct WordSheet: View {
     let selection: Selection
     let onListen: () -> Void
+    let onOpen: (Int) -> Void
     @EnvironmentObject private var library: Library
     @State private var copied = false
 
@@ -355,7 +362,7 @@ struct WordSheet: View {
                     if let root { Text(say("\(tr("root")): \(Dictionary9.spaced(root))")).font(.subheadline).foregroundStyle(.secondary) }
                 }
                 if let root {
-                    NavigationLink { EntryView(root: root, word: word) } label: {
+                    NavigationLink { EntryView(root: root, word: word, onOpen: onOpen) } label: {
                         VStack(alignment: .leading, spacing: 6) {
                             if !Dictionary9.roots[root].gist.isEmpty {
                                 Text("مقاييس اللغة · ابن فارس").font(.caption).foregroundStyle(.secondary)
