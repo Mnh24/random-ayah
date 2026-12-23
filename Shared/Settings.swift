@@ -102,7 +102,7 @@ enum Key {
 
 enum Interval {
     /// For widgets that the app can't reach.
-    static let alone = 2
+    static let alone = 1
     static let choices = [1, 2, 5, 10, 15, 30, 60, 180, 360, 720, 1440]
     static func title(_ minutes: Int) -> String {
         if minutes < 60 { return "\(num(minutes)) \(tr("minutes"))" }

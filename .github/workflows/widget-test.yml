@@ -1,0 +1,54 @@
+name: Widget test
+on:
+  push:
+    branches: [diag3]
+concurrency: {group: widget-test3, cancel-in-progress: true}
+permissions:
+  contents: write
+jobs:
+  widget:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        timeout-minutes: 25
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          brew install xcodegen
+          xcodegen generate
+          mkdir -p /tmp/wshots
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone 1')][-1])")
+          echo "id=$id" >> $GITHUB_ENV
+          date > /tmp/wshots/times.txt
+          xcodebuild build-for-testing -project RandomAyah.xcodeproj -scheme RandomAyah -destination "id=$id" -derivedDataPath build -configuration Release ONLY_ACTIVE_ARCH=YES ENABLE_TESTABILITY=YES > /tmp/build.txt 2>&1 || { grep -E "error:" /tmp/build.txt | sort -u | head -60 > /tmp/wshots/errors.txt; tail -30 /tmp/build.txt >> /tmp/wshots/errors.txt; exit 1; }
+          date >> /tmp/wshots/times.txt
+      - name: Boot
+        timeout-minutes: 8
+        run: xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b; xcrun simctl location "$id" set 36.1911,44.0092; date >> /tmp/wshots/times.txt
+      - name: Phone
+        timeout-minutes: 18
+        continue-on-error: true
+        run: |
+          xcodebuild test-without-building -project RandomAyah.xcodeproj -scheme RandomAyah -destination "id=$id" -derivedDataPath build -configuration Release -only-testing:WidgetUITests/WidgetTest 2>&1 | grep --line-buffered -vE "IDELaunch" > /tmp/wshots/test.txt
+      - name: Pad
+        timeout-minutes: 12
+        continue-on-error: true
+        run: |
+          date >> /tmp/wshots/times.txt
+          pad=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPad')][-1])")
+          xcrun simctl spawn "$id" log show --last 14m --style compact --predicate 'process == "AyahWidget" OR (process == "chronod" AND eventMessage CONTAINS "randomayah") OR (process == "liveactivitiesd")' | grep -iE "error|fault|fail|crash|exceed|archiv" | tail -150 > /tmp/wshots/log.txt || true
+          xcrun simctl shutdown "$id"; xcrun simctl boot "$pad"; xcrun simctl bootstatus "$pad" -b
+          xcodebuild test-without-building -project RandomAyah.xcodeproj -scheme RandomAyah -destination "id=$pad" -derivedDataPath build -configuration Release -only-testing:WidgetUITests/PadTest 2>&1 | grep -vE "IDELaunch" > /tmp/wshots/testpad.txt
+      - name: Save
+        if: always()
+        timeout-minutes: 5
+        run: |
+          cp ~/Library/Logs/DiagnosticReports/*Ayah* /tmp/wshots/ 2>/dev/null || true
+          find /tmp/wshots -size +40M -delete; cd /tmp/wshots; date >> times.txt; git init -q -b shots3-${{ matrix.os }}; git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Test"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots3-${{ matrix.os }}
