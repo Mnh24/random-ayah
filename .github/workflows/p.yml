@@ -8,30 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir o; cd o; B=https://hadeethenc.com/api/v1
-          curl -s $B/languages > lang.json; curl -s "$B/categories/roots/?language=ku" > roots.json
-          cat > g.py <<'P'
-          import json,urllib.request,concurrent.futures as c
-          B='https://hadeethenc.com/api/v1'
-          def g(u):
-              for _ in range(3):
-                  try: return json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'QuranApp/2.7 (github.com/Mnh24/random-ayah)'}),timeout=30))
-                  except Exception as e: err=str(e)
-              return {'error':err}
-          log=open('log.txt','w')
-          ids={}
-          for r in json.load(open('roots.json')):
-              p=1
-              while True:
-                  d=g(f"{B}/hadeeths/list/?language=ku&category_id={r['id']}&page={p}&per_page=500")
-                  if 'data' not in d: print(r,d,file=log);break
-                  for h in d['data']: ids[h['id']]=h['title']
-                  if p>=int(d['meta']['last_page']): break
-                  p+=1
-          print(len(ids),file=log)
-          def one(i): return i,{l:g(f"{B}/hadeeths/one/?language={l}&id={i}") for l in ('ku','ar','en')}
-          with c.ThreadPoolExecutor(12) as e: json.dump(dict(e.map(one,ids)),open('ku.json','w'),ensure_ascii=False)
-          P
-          sed -i 's/^          //' g.py; timeout 700 python3 g.py; curl -s https://hadeethenc.com/en/home | grep -iE "licen|terms|polic" | head -5 > terms.txt; ls -la >> log.txt
+          mkdir o; cd o; U="Mozilla/5.0"
+          curl -sL -m 60 -A "$U" https://www.hisnmuslim.com/api/en/husn_en.json -o en.json; curl -sL -m 60 -A "$U" https://www.hisnmuslim.com/api/ar/husn_ar.json -o ar.json; mkdir e a
+          for i in $(seq 1 132); do curl -sL -m 30 -A "$U" https://www.hisnmuslim.com/api/en/$i.json -o e/$i.json; done
+          git clone -q --depth 1 https://github.com/wafaaelmaandy/Hisn-Muslim-Json w; rm -rf w/.git; find . -size +10M -delete; ls -la e | head -5 > log.txt; ls w >> log.txt; ls | tr '\n' ' ' >> log.txt
+          sed -n '1,40p' <(curl -s https://hadeethenc.com/en/home | grep -A25 terms-list | sed 's/<[^>]*>//g') > terms.txt
           rm -f pack.py; git init -q -b probe-out; git add .; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm o
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-out
