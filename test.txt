@@ -1,0 +1,16 @@
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+Test Case '-[WidgetUITests.WidgetTest testA_Reader]' started.
+/Users/runner/work/random-ayah/random-ayah/UITests/WidgetTest.swift:14: error: -[WidgetUITests.WidgetTest testA_Reader] : failed - no button ڕەنگی ٢
+/Users/runner/work/random-ayah/random-ayah/UITests/WidgetTest.swift:14: error: -[WidgetUITests.WidgetTest testA_Reader] : failed - no button تەواو
+/Users/runner/work/random-ayah/random-ayah/UITests/WidgetTest.swift:14: error: -[WidgetUITests.WidgetTest testA_Reader] : failed - no button ناردن
+/Users/runner/work/random-ayah/random-ayah/UITests/WidgetTest.swift:14: error: -[WidgetUITests.WidgetTest testA_Reader] : failed - no button وەک وێنە
+Test Case '-[WidgetUITests.WidgetTest testA_Reader]' failed (159.347 seconds).
+Test Case '-[WidgetUITests.WidgetTest testB_Index]' started.
+Test Case '-[WidgetUITests.WidgetTest testB_Index]' passed (66.780 seconds).
+Test Case '-[WidgetUITests.WidgetTest testC_More]' started.
+Test Case '-[WidgetUITests.WidgetTest testC_More]' passed (136.617 seconds).
+Test Case '-[WidgetUITests.WidgetTest testD_Gallery]' started.
+Test Case '-[WidgetUITests.WidgetTest testD_Gallery]' passed (118.990 seconds).
+	 Executed 4 tests, with 4 failures (0 unexpected) in 481.733 (481.745) seconds
+	 Executed 4 tests, with 4 failures (0 unexpected) in 481.733 (481.755) seconds
+	 Executed 4 tests, with 4 failures (0 unexpected) in 481.733 (481.758) seconds

@@ -1,0 +1,200 @@
+2026-12-23 09:24:47.977 Df RandomAyah[19600:ec19] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [5CA6CA6E-E0AE-4173-80CA-261F2399DADC] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-23 09:24:51.949 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Received request to notify when the main run loop is idle
+2026-12-23 09:24:51.949 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Idle notifier finished setting up run loop observer
+2026-12-23 09:24:51.949 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Idle notifier run loop observer fired
+2026-12-23 09:24:51.949 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Received request to notify when animations are idle
+2026-12-23 09:24:51.949 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Sending main run loop idle reply
+2026-12-23 09:24:51.950 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Sending animations idle reply with error: (null)
+2026-12-23 09:24:52.063 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-23 09:24:52.063 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-23 09:24:52.063 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-23 09:24:52.063 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 19600 for query
+2026-12-23 09:24:52.064 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-23 09:24:52.064 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-23 09:24:52.064 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-23 09:24:52.064 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-23 09:24:52.064 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-23 09:24:52.064 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-23 09:24:52.099 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000cf2640> {pid=19600} {uid=[ID:4 hash:0x10141d9a0]}
+2026-12-23 09:24:52.100 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-23 09:24:52.100 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+2026-12-23 09:24:52.100 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-23 09:24:52.251 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000cf5710> {pid=19600} {uid=[ID:1 hash:0x0]}
+2026-12-23 09:24:52.252 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-23 09:24:52.252 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.16s
+2026-12-23 09:24:52.252 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-23 09:24:52.252 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-23 09:24:52.253 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] StaticText is not actually a child of Button, including at this point anyway (rdar://problem/20738636)
+2026-12-23 09:24:52.253 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Switch is not actually a child of Switch, including at this point anyway (rdar://problem/20738636)
+2026-12-23 09:24:52.253 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] ScrollView is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-23 09:24:52.298 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Other is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-23 09:24:52.299 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+)} (error: (null))
+2026-12-23 09:24:52.299 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000ca5920> (error: (null))
+2026-12-23 09:24:52.302 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Received attributes request for element: App element pid: 19600. Attributes: (
+2026-12-23 09:24:52.302 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-23 09:24:52.302 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-23 09:24:52.302 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-23 09:24:52.362 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-23 09:24:52.363 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-23 09:24:52.363 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeLabel for App element pid: 19600
+2026-12-23 09:24:52.364 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-23 09:24:52.364 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] Replying with attribute values: {
+2026-12-23 09:24:52.367 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] Received attributes request for element: App element pid: 19600. Attributes: (
+2026-12-23 09:24:52.372 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-23 09:24:52.372 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-23 09:24:52.372 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-23 09:24:52.372 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-23 09:24:52.372 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeValue for App element pid: 19600
+2026-12-23 09:24:52.372 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-23 09:24:52.372 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-23 09:24:52.373 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Replying with attribute values: {
+2026-12-23 09:24:52.379 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Received attributes request for element: App element pid: 19600. Attributes: (
+2026-12-23 09:24:52.380 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-23 09:24:52.380 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-23 09:24:52.380 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-23 09:24:52.380 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-23 09:24:52.380 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-23 09:24:52.380 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributePlaceholderValue for App element pid: 19600
+2026-12-23 09:24:52.381 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-23 09:24:52.382 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] Replying with attribute values: {
+2026-12-23 09:24:52.384 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] Received attributes request for element: App element pid: 19600. Attributes: (
+2026-12-23 09:24:52.384 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-23 09:24:52.384 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-23 09:24:52.384 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-23 09:24:52.384 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-23 09:24:52.384 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-23 09:24:52.384 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeFrame, XC_kAXXCAttributeWindowDisplayId, XC_kAXXCAttributeWindowContextId for App element pid: 19600
+2026-12-23 09:24:52.389 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-23 09:24:52.390 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] Replying with attribute values: {
+2026-12-23 09:24:52.417 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] Received request to fetch matches for query: ↪︎ Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+2026-12-23 09:24:52.417 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-23 09:24:52.418 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-23 09:24:52.418 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 19600 for query ↪︎ Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+2026-12-23 09:24:52.418 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits.
+2026-12-23 09:24:52.418 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-23 09:24:52.423 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-23 09:24:52.423 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-23 09:24:52.423 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-23 09:24:52.423 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-23 09:24:52.424 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000cf5d70> {pid=19600} {uid=[ID:4 hash:0x10141d9a0]}
+2026-12-23 09:24:52.424 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-23 09:24:52.430 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+2026-12-23 09:24:52.430 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-23 09:24:52.506 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000cf6340> {pid=19600} {uid=[ID:1 hash:0x0]}
+2026-12-23 09:24:52.506 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-23 09:24:52.506 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.08s
+2026-12-23 09:24:52.506 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-23 09:24:52.506 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-23 09:24:52.507 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] StaticText is not actually a child of Button, including at this point anyway (rdar://problem/20738636)
+2026-12-23 09:24:52.507 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Switch is not actually a child of Switch, including at this point anyway (rdar://problem/20738636)
+2026-12-23 09:24:52.507 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] ScrollView is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-23 09:24:52.518 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Other is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-23 09:24:52.518 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-23 09:24:52.518 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-23 09:24:52.518 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-23 09:24:52.518 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-23 09:24:52.518 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-23 09:24:52.518 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x600002601800>
+2026-12-23 09:24:52.518 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Finding all matches with input Application, pid: 19600 using transformers 
+2026-12-23 09:24:52.531 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] [Match All] applied transformer `Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7` to input {(
+2026-12-23 09:24:52.531 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] [Match All] setting out related elements in early return {(
+2026-12-23 09:24:52.535 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Current tree:
+2026-12-23 09:24:52.590 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Query ↪︎ Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7 found matching snapshots: {(
+)} (error: (null))
+2026-12-23 09:24:52.590 Df RandomAyah[19600:ec7b] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7 with results: <XCTElementQueryResults: 0x600000d07600> (error: (null))
+2026-12-23 09:24:52.594 Df RandomAyah[19600:ec7d] [com.apple.dt.xctest:Default] Received attributes request for element: App element pid: 19600. Attributes: (
+2026-12-23 09:24:52.594 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-23 09:24:52.594 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-23 09:24:52.594 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-23 09:24:52.594 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-23 09:24:52.594 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-23 09:24:52.594 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeWindowDisplayId for App element pid: 19600
+2026-12-23 09:24:52.599 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-23 09:24:52.599 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] Replying with attribute values: {
+2026-12-23 09:24:52.601 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] Received attributes request for element: App element pid: 19600. Attributes: (
+2026-12-23 09:24:52.601 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-23 09:24:52.601 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-23 09:24:52.601 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-23 09:24:52.601 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-23 09:24:52.601 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-23 09:24:52.601 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeWindowDisplayId for App element pid: 19600
+2026-12-23 09:24:52.602 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-23 09:24:52.602 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] Replying with attribute values: {
+2026-12-23 09:24:52.605 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] Received attributes request for element: App element pid: 19600. Attributes: (
+2026-12-23 09:24:52.606 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-23 09:24:52.606 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-23 09:24:52.606 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-23 09:24:52.611 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-23 09:24:52.611 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-23 09:24:52.611 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeSystemAutomationProperties for App element pid: 19600
+2026-12-23 09:24:52.611 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-23 09:24:52.611 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] Replying with attribute values: {
+2026-12-23 09:24:52.639 Df RandomAyah[19600:ec19] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:com.randomayah.app-default
+2026-12-23 09:24:52.672 Df RandomAyah[19600:ec72] [com.apple.BoardServices:XPCErrors] [C:3] Alloc com.apple.PointerUI.pointeruid.service
+2026-12-23 09:24:53.053 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] Received request to notify when the main run loop is idle
+2026-12-23 09:24:53.053 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] Idle notifier finished setting up run loop observer
+2026-12-23 09:24:53.056 Df RandomAyah[19600:ec72] [com.apple.dt.xctest:Default] Received request to notify when animations are idle
+2026-12-23 09:24:53.957 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Sending animations idle reply with error: (null)
+2026-12-23 09:24:54.544 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Idle notifier run loop observer fired
+2026-12-23 09:24:54.545 Df RandomAyah[19600:ec19] [com.apple.dt.xctest:Default] Sending main run loop idle reply
+2026-12-23 09:25:00.354 Df RandomAyah[20020:f11a] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-23 09:25:01.140 Df RandomAyah[20020:f077] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-23 09:25:01.141 Df RandomAyah[20020:f077] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-23 09:25:01.141 Df RandomAyah[20020:f077] [com.apple.dt.xctest:Default] Test daemon availability confirmed via notify_get_state.
+2026-12-23 09:25:01.141 Df RandomAyah[20020:f077] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-23 09:25:01.143 Df RandomAyah[20020:f118] [com.apple.dt.xctest:Default] Received request for endpoint.
+2026-12-23 09:25:01.143 Df RandomAyah[20020:f118] [com.apple.dt.xctest:Default] Attempting to load /Library/Developer/CoreSimulator/Volumes/iOS_23C54/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.2.simruntime/Contents/Resources/RuntimeRoot/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework.
+2026-12-23 09:25:01.254 Df RandomAyah[20020:f118] [com.apple.dt.automationmode:Default] XAM shared observer connecting to com.apple.dt.automationmode.reader
+2026-12-23 09:25:01.268 Df RandomAyah[20020:f118] [com.apple.dt.xctest:Default] Sending anonymous endpoint.
+2026-12-23 09:25:01.268 Df RandomAyah[20020:f118] [com.apple.dt.xctest:Default] Setting up target listener.
+2026-12-23 09:25:01.273 Df RandomAyah[20020:f11c] [com.apple.dt.xctest:Default] Received client to target connection.
+2026-12-23 09:25:01.273 Df RandomAyah[20020:f11c] [com.apple.dt.automationmode:Default] Returning 1 for enabled state
+2026-12-23 09:25:01.275 Df RandomAyah[20020:f11c] [com.apple.dt.xctest:Default] Received request to exchange capabilities, remote interface capabilities are: <XCTCapabilities: 0x600000005050>: {
+2026-12-23 09:25:01.287 Df RandomAyah[20020:f118] [com.apple.dt.xctest:Default] Received request to notify when the main run loop is idle
+2026-12-23 09:25:01.287 Df RandomAyah[20020:f118] [com.apple.dt.xctest:Default] Idle notifier finished setting up run loop observer
+2026-12-23 09:25:01.287 Df RandomAyah[20020:f118] [com.apple.dt.xctest:Default] Received request to notify when animations are idle
+2026-12-23 09:25:01.287 Df RandomAyah[20020:f118] [com.apple.dt.xctest:Default] Sending animations idle reply with error: (null)
+2026-12-23 09:25:01.297 Df RandomAyah[20020:f077] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-23 09:25:01.303 Df RandomAyah[20020:f077] [com.apple.BacklightServices:scenes] 0x600000c3e520 setDelegate:<0x600000c3ea30 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.randomayah.app-default
+2026-12-23 09:25:01.305 Df RandomAyah[20020:f077] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-23 09:25:01.305 Df RandomAyah[20020:f077] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x102232830; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.randomayah.app-default
+2026-12-23 09:25:01.305 Df RandomAyah[20020:f077] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x102232830; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.randomayah.app-default
+2026-12-23 09:25:01.305 Df RandomAyah[20020:f077] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-23 09:25:01.379 Df RandomAyah[20020:f077] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10250e560; contextId: 0x21E8EC96; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.randomayah.app-default
+2026-12-23 09:25:01.381 Df RandomAyah[20020:f122] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x60000260a640; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.randomayah.app-default; status: ancestor> was:target
+2026-12-23 09:25:01.381 Df RandomAyah[20020:f077] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.randomayah.app-default  persistentID: FD485AC5-E48E-492D-9A7A-DE2E6EF058A8
+2026-12-23 09:25:02.077 Df RandomAyah[20020:f077] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2026-12-23 09:25:02.151 Df RandomAyah[20020:f077] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.randomayah.app-default] Sending action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-23 09:25:02.306 Df RandomAyah[20020:f077] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [E00B669D-A4A6-4180-9826-CF87A8C85D36] (reporting strategy default)>
+2026-12-23 09:25:02.306 Df RandomAyah[20020:f077] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [0BB10C64-DB2D-456C-9432-0F1990A56F0A] (reporting strategy default)>
+2026-12-23 09:25:02.306 Df RandomAyah[20020:f077] [com.apple.network:activity] Set activity <nw_activity 50:1 [E00B669D-A4A6-4180-9826-CF87A8C85D36] (reporting strategy default)> as the global parent
+2026-12-23 09:25:02.310 Df RandomAyah[20020:f077] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.randomayah.app-default  persistentID: FD485AC5-E48E-492D-9A7A-DE2E6EF058A8
+2026-12-23 09:25:02.453 Df RandomAyah[20020:f077] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x102232830; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.randomayah.app-default
+2026-12-23 09:25:02.505 Df RandomAyah[20020:f077] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.randomayah.app-default  persistentID: FD485AC5-E48E-492D-9A7A-DE2E6EF058A8
+2026-12-23 09:25:02.543 Df RandomAyah[20020:f077] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.randomayah.app-default] Sending action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-23 09:25:02.628 Df RandomAyah[20020:f077] [com.apple.dt.xctest:Default] Idle notifier run loop observer fired
+2026-12-23 09:25:02.629 Df RandomAyah[20020:f077] [com.apple.dt.xctest:Default] Sending main run loop idle reply
+2026-12-23 09:25:02.676 Df RandomAyah[20020:f077] [com.apple.network:activity] <nw_activity 50:1 [E00B669D-A4A6-4180-9826-CF87A8C85D36] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 4492ms
+2026-12-23 09:25:02.679 Df RandomAyah[20020:f077] [com.apple.network:activity] <nw_activity 50:2 [0BB10C64-DB2D-456C-9432-0F1990A56F0A] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 4494ms
+2026-12-23 09:25:02.679 Df RandomAyah[20020:f077] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [E00B669D-A4A6-4180-9826-CF87A8C85D36] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-23 09:25:02.943 Df RandomAyah[20020:f077] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.randomayah.app-default] Sending action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-23 09:25:04.259 E  RandomAyah[20020:f077] [com.apple.dt.xctest:Default] Unexpectedly received animationDidStop without a matching animationDidStart. Monitoring for idle animations may no longer function correctly.
+2026-12-23 09:25:04.458 E  RandomAyah[20020:f077] [com.apple.dt.xctest:Default] Unexpectedly received animationDidStop without a matching animationDidStart. Monitoring for idle animations may no longer function correctly.
+2026-12-23 09:25:04.492 E  RandomAyah[20020:f077] [com.apple.dt.xctest:Default] Unexpectedly received animationDidStop without a matching animationDidStart. Monitoring for idle animations may no longer function correctly.
+2026-12-23 09:25:04.492 E  RandomAyah[20020:f077] [com.apple.dt.xctest:Default] Unexpectedly received animationDidStop without a matching animationDidStart. Monitoring for idle animations may no longer function correctly.
+2026-12-23 09:25:04.758 E  RandomAyah[20020:f077] [com.apple.dt.xctest:Default] Unexpectedly received animationDidStop without a matching animationDidStart. Monitoring for idle animations may no longer function correctly.
+2026-12-23 09:25:07.956 Df RandomAyah[20020:f077] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.randomayah.app-default  persistentID: FD485AC5-E48E-492D-9A7A-DE2E6EF058A8
+2026-12-23 09:25:08.009 Df RandomAyah[20020:f077] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.randomayah.app-default] Sending action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-23 09:25:08.937 Df RandomAyah[20020:f077] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.randomayah.app-default] Received action(s) in scene-update: <FBSceneSnapshotAction: 0x13430033>
+2026-12-23 09:25:09.020 Df RandomAyah[20020:f077] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.randomayah.app-default  persistentID: FD485AC5-E48E-492D-9A7A-DE2E6EF058A8
+2026-12-23 09:25:09.131 Df RandomAyah[20020:f121] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x60000260a640; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.randomayah.app-default; status: none> was:ancestor
+2026-12-23 09:25:09.229 Df RandomAyah[20020:f077] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.randomayah.app-default] Sending action(s): BLSInvalidateFrameSpecifiersAction
+2026-12-23 09:25:09.358 Df RandomAyah[20020:f077] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.randomayah.app-default] Sending action(s): <FBSSceneSnapshotRequestAction: 0x4e340000>
+2026-12-23 09:25:10.359 Df RandomAyah[20020:f077] [com.apple.FrontBoard:SceneClient] [(FBSceneManager):sceneID:com.randomayah.app-default] Sending action(s): <FBSSceneSnapshotRequestAction: 0x4e340001>
+2026-12-23 09:25:10.901 Df RandomAyah[20020:f077] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 0; scene: UIWindowScene: 0x102232830; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.randomayah.app-default
+2026-12-23 09:25:10.908 Df RandomAyah[20020:f077] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.randomayah.app-default  persistentID: FD485AC5-E48E-492D-9A7A-DE2E6EF058A8
+2026-12-23 09:25:10.908 Df RandomAyah[20020:f077] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.randomayah.app-default  persistentID: FD485AC5-E48E-492D-9A7A-DE2E6EF058A8
+2026-12-23 09:25:39.449 Df AyahWidget[10278:8aa6] [com.apple.BoardServices:XPCErrors] [S:3] Alloc XPCServiceListener:10278:com.randomayah.app.widget:9A6F8AC1-3819-41F7-A737-D6D82562AC1C
+2026-12-23 09:25:47.797 E  AyahWidget[10278:8bba] [com.apple.BoardServices:XPCErrors] [S:3] Error received: Connection invalidated.
+2026-12-23 09:25:47.806 Df AyahWidget[10278:8aa7] [com.apple.BoardServices:XPCErrors] [S:4] Alloc XPCServiceListener:10278:com.randomayah.app.widget:9A6F8AC1-3819-41F7-A737-D6D82562AC1C
