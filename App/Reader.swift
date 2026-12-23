@@ -182,28 +182,10 @@ struct ReaderView: View {
         // Large letters scroll up and down inside a page, which goes with sliding and not with curling
         let double = wide && scale <= 1, curls = double || (turning == "book" && scale <= 1)
         VStack(spacing: 2) {
-            if !model.quiet { bar.transition(.move(edge: .top).combined(with: .opacity)) }
+            if !model.quiet { bar.opacity(lift > 0 ? 0 : 1).transition(.move(edge: .top).combined(with: .opacity)) }
             Pager(model: model, library: library, theme: theme, notes: notes, style: style, scale: scale, curls: curls, double: double)
                 .id("\(curls)\(double)")
-                .overlay(alignment: model.bar?.low == true ? .top : .bottom) {
-                    if let chosen = model.bar {
-                        AyahBar(ayah: chosen.ayah, onListen: {
-                            model.close()
-                            player.play(from: chosen.ayah)
-                        }, onMeaning: {
-                            model.bar = nil
-                            model.sheet = chosen
-                        }, onNote: {
-                            model.bar = nil
-                            model.note = chosen
-                        }, onPicture: {
-                            model.bar = nil
-                            model.picture = chosen
-                        }, onClose: model.close)
-                        .padding(.horizontal, 10).padding(.vertical, 6)
-                        .transition(.opacity.combined(with: .scale(scale: 0.96)))
-                    }
-                }
+                .offset(y: -lift)
                 .animation(.snappy(duration: 0.2), value: model.bar)
                 .sensoryFeedback(.selection, trigger: model.bar) { _, new in new != nil }
                 .sensoryFeedback(.impact, trigger: model.sheet) { _, new in new?.long == true }
@@ -218,9 +200,31 @@ struct ReaderView: View {
                 }
             }
             if player.ayah != nil && !model.quiet {
+                // The bar of an ayah takes its place, so there is only one bar
                 PlayerBar { showsAudio = true }.padding(.horizontal, 10).padding(.bottom, 4)
+                    .opacity(model.bar == nil ? 1 : 0).allowsHitTesting(model.bar == nil).accessibilityHidden(model.bar != nil)
             }
         }
+        .overlay(alignment: .bottom) {
+            if let chosen = model.bar {
+                AyahBar(ayah: chosen.ayah, onListen: {
+                    model.close()
+                    player.play(from: chosen.ayah)
+                }, onMeaning: {
+                    model.bar = nil
+                    model.sheet = chosen
+                }, onNote: {
+                    model.bar = nil
+                    model.note = chosen
+                }, onPicture: {
+                    model.bar = nil
+                    model.picture = chosen
+                }, onClose: model.close)
+                .padding(.horizontal, 10).padding(.bottom, 4)
+                .transition(.opacity.combined(with: .offset(y: 14)))
+            }
+        }
+        .animation(.snappy(duration: 0.22), value: model.bar)
         .foregroundStyle(Color(uiColor: style.pageAccent(dark: theme.dark)))
         .background(Color(uiColor: style.pagePaper(dark: theme.dark)).ignoresSafeArea())
         .statusBarHidden()
@@ -285,6 +289,12 @@ struct ReaderView: View {
         }
     }
 
+    /// The page goes up a little when the bar would cover an ayah at its end.
+    private var lift: CGFloat {
+        guard model.bar?.low == true else { return 0 }
+        return player.ayah != nil && !model.quiet ? 26 : 86
+    }
+
     /// Marks the ayah that is heard, and turns to its page.
     private func follow() {
         model.reading = player.ayah.map { Selection(ayah: $0, word: nil) }
@@ -305,19 +315,22 @@ struct ReaderView: View {
                     .font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6)
             }
             Spacer(minLength: 0)
-            button(player.isPlaying ? "pause.fill" : "play.fill", tr("listen")) {
-                if player.ayah == nil { player.play(from: Quran.pageStarts[model.page - 1]) } else { player.toggle() }
-            }
-            button("rectangle.expand.vertical", tr("quiet")) {
-                model.close()
-                model.quiet = true
-            }
-            button(model.testing ? "eye" : "eye.slash", tr("test")) { model.testing.toggle() }
-            button("textformat.size", tr("textSize")) { showsText = true }
+            // While one listens the player has this button
+            if player.ayah == nil { button("play.fill", tr("listen")) { player.play(from: Quran.pageStarts[model.page - 1]) } }
+            if model.testing { button("eye", tr("test")) { model.testing = false } }
             button(library.ribbon == model.page ? "bookmark.fill" : "bookmark", tr(library.ribbon == model.page ? "removePlace" : "setPlace"),
                    color: library.ribbon == model.page ? .softRed : nil) {
                 library.ribbon = library.ribbon == model.page ? 0 : model.page
             }
+            Menu {
+                Button { showsText = true } label: { Label(tr("textSize"), systemImage: "textformat.size") }
+                Button {
+                    model.close()
+                    model.quiet = true
+                } label: { Label(tr("quiet"), systemImage: "rectangle.expand.vertical") }
+                Button { model.testing.toggle() } label: { Label(tr("test"), systemImage: model.testing ? "eye" : "eye.slash") }
+            } label: { circle("ellipsis") }
+            .accessibilityLabel(tr("more"))
         }
         .padding(.horizontal, 12)
         .sensoryFeedback(.impact, trigger: library.ribbon)
@@ -349,12 +362,13 @@ struct ReaderView: View {
     }
 
     private func button(_ icon: String, _ label: String, color: Color? = nil, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: icon).font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
-                .foregroundStyle(color ?? Color(uiColor: style.pageAccent(dark: theme.dark)))
-                .background(Color(uiColor: style.pageAccent(dark: theme.dark)).opacity(0.12), in: Circle())
-        }
-        .accessibilityLabel(label)
+        Button(action: action) { circle(icon, color: color) }.accessibilityLabel(label)
+    }
+    private func circle(_ icon: String, color: Color? = nil) -> some View {
+        Image(systemName: icon).font(.system(size: 15, weight: .semibold)).frame(width: 38, height: 38)
+            .foregroundStyle(color ?? Color(uiColor: style.pageAccent(dark: theme.dark)))
+            .background(Color(uiColor: style.pageAccent(dark: theme.dark)).opacity(0.12), in: Circle())
+            .contentShape(Circle())
     }
 }
 
@@ -368,6 +382,7 @@ private struct AyahBar: View {
     let onClose: () -> Void
     @EnvironmentObject private var library: Library
     @EnvironmentObject private var notes: NoteStore
+    @EnvironmentObject private var player: Player
     @State private var copied = false
 
     var body: some View {
@@ -376,7 +391,18 @@ private struct AyahBar: View {
             HStack {
                 Text(one.reference).font(.footnote.weight(.semibold))
                 Spacer()
-                Text(tr("holdHint")).font(.caption2).opacity(0.7).lineLimit(1).minimumScaleFactor(0.7)
+                if let heard = player.ayah {
+                    // The player, made small
+                    Button { player.toggle() } label: {
+                        HStack(spacing: 6) {
+                            if player.isLoading { ProgressView().controlSize(.mini).tint(Color.mintAccent) } else { Image(systemName: player.isPlaying ? "pause.fill" : "play.fill").font(.caption2) }
+                            Text(say("\(player.title.components(separatedBy: " (")[0]) · \(num(Quran.all[heard - 1].number))")).font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                        }
+                        .foregroundStyle(Color.mintAccent)
+                        .padding(.horizontal, 12).frame(height: 30).background(Color.mintAccent.opacity(0.16), in: Capsule()).contentShape(Capsule())
+                    }
+                    .accessibilityLabel(tr(player.isPlaying ? "pause" : "listen"))
+                } else { Text(tr("holdHint")).font(.caption2).opacity(0.7).lineLimit(1).minimumScaleFactor(0.7) }
                 Button(action: onClose) { Image(systemName: "xmark").font(.caption.bold()).frame(width: 28, height: 28).background(.white.opacity(0.14), in: Circle()) }
                     .accessibilityLabel(tr("close"))
             }
@@ -399,8 +425,8 @@ private struct AyahBar: View {
         .buttonStyle(.plain)
         .foregroundStyle(.white)
         .padding(10)
-        .background(Color(red: 0.05, green: 0.21, blue: 0.21).opacity(0.94), in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(.white.opacity(0.25), lineWidth: 1))
+        .background(Color(red: 0.05, green: 0.21, blue: 0.21).opacity(0.94), in: RoundedRectangle(cornerRadius: 30, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 30, style: .continuous).stroke(.white.opacity(0.25), lineWidth: 1))
         .shadow(color: .black.opacity(0.25), radius: 14, y: 6)
         .frame(maxWidth: 480)
         .onChange(of: ayah) { copied = false }

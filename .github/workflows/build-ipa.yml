@@ -37,6 +37,6 @@ jobs:
           zip -qry RandomAyah-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
-          name: Quran-2.8-${{ matrix.os }}
+          name: Quran-2.8.1-${{ matrix.os }}
           path: RandomAyah-unsigned.ipa
           if-no-files-found: error
