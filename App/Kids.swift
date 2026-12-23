@@ -76,6 +76,7 @@ struct KidSurah: View {
                     }
                     .environment(\.layoutDirection, .rightToLeft)
                     .padding(14).plate(30)
+                    CopyButton("\(ayat.map { Quran.all[$0 - 1].text }.joined(separator: " ۝ "))\n(\(Quran.surahNames[surah - 1]))", titled: true)
                     StarRow(count: stars, size: 34).scaleEffect(cheer ? 1.25 : 1)
                     HStack {
                         Text(tr("eachAyah")).font(.headline)

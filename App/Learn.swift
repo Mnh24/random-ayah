@@ -110,6 +110,10 @@ struct Figure: View {
     }
 }
 
+/// All of a step as text.
+private func shareText(_ step: LearnStep) -> String {
+    [step.title, step.text, wordsOf(step), step.source.isEmpty ? "" : "(\(step.source))"].filter { !$0.isEmpty }.joined(separator: "\n")
+}
 /// The words of a step.
 private func wordsOf(_ step: LearnStep) -> String { step.words == "FATIHA" ? Quran.all[0..<7].map(\.text).joined(separator: " ۝ ") : step.words }
 
@@ -154,6 +158,7 @@ struct LessonView: View {
                             Text(say("\(num(index + 1)) · \(step.title)")).font(.title3.bold())
                             Spacer()
                             if let rule = step.rule[school] { Text(rule).font(.footnote.bold()).padding(.horizontal, 12).frame(height: 30).background(Color.mintAccent, in: Capsule()).foregroundStyle(Color.deepInk) }
+                            CopyButton(shareText(step))
                         }
                         Text(step.text).font(.body).lineSpacing(5).multilineTextAlignment(.leading)
                         WordsBlock(step: step)
@@ -283,7 +288,11 @@ struct StepCard: View {
         HStack(alignment: .top, spacing: 14) {
             Text(num(index + 1)).font(.headline).frame(width: 38, height: 38).background(Color.mintAccent, in: Circle()).foregroundStyle(Color.deepInk)
             VStack(alignment: .leading, spacing: 8) {
-                Text(step.title).font(.headline)
+                HStack {
+                    Text(step.title).font(.headline)
+                    Spacer(minLength: 6)
+                    CopyButton(shareText(step))
+                }
                 Text(step.text).font(.subheadline).lineSpacing(4).foregroundStyle(.white.opacity(0.88)).multilineTextAlignment(.leading)
                 WordsBlock(step: step)
                 if !step.source.isEmpty { Text(step.source).font(.caption).foregroundStyle(.white.opacity(0.6)) }
