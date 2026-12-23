@@ -1,0 +1,124 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project RandomAyah.xcodeproj -scheme RandomAyah -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath build -configuration Release "-only-testing:WidgetUITests/WidgetTest"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+2026-12-23 20:11:08.056271+0000 WidgetUITests-Runner[9678:32400] [Default] Running tests...
+objc[9678]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b468310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a40c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-23 20:11:15.911.
+Test Suite 'WidgetUITests.xctest' started at 2026-12-23 20:11:15.912.
+Test Suite 'WidgetTest' started at 2026-12-23 20:11:15.912.
+Test Case '-[WidgetUITests.WidgetTest testC_Keyboard]' started.
+    t =     0.00s Start Test at 2026-12-23 20:11:15.913
+    t =     1.09s Set Up
+    t =     1.10s Open com.randomayah.app
+    t =     1.10s     Launch com.randomayah.app
+    t =    15.86s         Setting up automation session
+    t =    15.90s         Wait for com.randomayah.app to idle
+    t =    24.59s Tap TextField (Element at index 0)
+    t =    24.59s     Wait for com.randomayah.app to idle
+    t =    24.59s     Find the TextField (Element at index 0)
+    t =    24.90s     Check for interrupting elements affecting "٠" TextField
+    t =    25.35s     Synthesize event
+    t =    25.90s     Wait for com.randomayah.app to idle
+    t =    29.17s Type '500' into Target Application 'com.randomayah.app'
+    t =    29.17s     Wait for com.randomayah.app to idle
+    t =    29.18s     Find the Target Application 'com.randomayah.app'
+    t =    29.28s     Check for interrupting elements affecting "القرآن الكريم" Application
+    t =    29.43s     Synthesize event
+    t =    29.46s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    29.79s     Wait for com.randomayah.app to idle
+    t =    29.84s Tap TextField (Element at index 1)
+    t =    29.84s     Wait for com.randomayah.app to idle
+    t =    29.84s     Find the TextField (Element at index 1)
+    t =    29.97s     Check for interrupting elements affecting "٠" TextField
+    t =    30.05s     Synthesize event
+    t =    30.39s     Wait for com.randomayah.app to idle
+    t =    31.43s Type '7' into Target Application 'com.randomayah.app'
+    t =    31.43s     Wait for com.randomayah.app to idle
+    t =    31.43s     Find the Target Application 'com.randomayah.app'
+    t =    31.67s     Check for interrupting elements affecting "القرآن الكريم" Application
+    t =    31.81s     Synthesize event
+    t =    31.81s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    32.15s     Wait for com.randomayah.app to idle
+    t =    32.22s Tap Target Application 'com.randomayah.app'[0.75, 0.19]
+    t =    32.22s     Wait for com.randomayah.app to idle
+    t =    32.28s     Find the Target Application 'com.randomayah.app'
+    t =    32.51s     Check for interrupting elements affecting "القرآن الكريم" Application
+    t =    32.70s     Synthesize event
+    t =    32.71s         Find the Target Application 'com.randomayah.app'
+    t =    32.82s         Find the Target Application 'com.randomayah.app'
+    t =    32.92s         Find the Target Application 'com.randomayah.app'
+    t =    33.41s     Wait for com.randomayah.app to idle
+    t =    35.71s Get number of matches for: Descendants matching type Keyboard
+    t =    37.06s Open com.randomayah.app
+    t =    37.06s     Launch com.randomayah.app
+    t =    37.06s         Terminate com.randomayah.app:10363
+    t =    43.56s         Setting up automation session
+    t =    45.61s         Wait for com.randomayah.app to idle
+    t =    54.00s Tap TextField (Element at index 0)
+    t =    54.00s     Wait for com.randomayah.app to idle
+    t =    54.00s     Find the TextField (Element at index 0)
+    t =    54.34s     Check for interrupting elements affecting "٠" TextField
+    t =    54.46s     Synthesize event
+    t =    54.79s     Wait for com.randomayah.app to idle
+    t =    56.36s Type '900' into Target Application 'com.randomayah.app'
+    t =    56.36s     Wait for com.randomayah.app to idle
+    t =    56.36s     Find the Target Application 'com.randomayah.app'
+    t =    56.61s     Check for interrupting elements affecting "القرآن الكريم" Application
+    t =    56.92s     Synthesize event
+    t =    56.93s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    57.42s     Wait for com.randomayah.app to idle
+    t =    57.53s Get number of matches for: Descendants matching type Keyboard
+    t =    57.66s Tap StaticText (Element at index 0)
+    t =    57.66s     Wait for com.randomayah.app to idle
+    t =    57.66s     Find the StaticText (Element at index 0)
+    t =    57.82s     Check for interrupting elements affecting StaticText
+    t =    58.35s     Synthesize event
+    t =    58.40s         Scroll element to visible
+    t =    58.41s         Find the StaticText at {{325.4, 805.4}, {0.0, 0.0}}
+    t =    58.69s         Computed hit point {-1, -1} after scrolling to visible
+    t =    58.71s         Failed: Failed to scroll to visible (by AX action) StaticText, {{325.4, 805.4}, {0.0, 0.0}}, error: Error kAXErrorCannotComplete performing AXAction kAXScrollToVisibleAction on element AX element pid: 10773, elementOrHash.elementID: 4861588608.103
+    t =    59.71s     Retrying `Tap StaticText (Element at index 0)` (attempt #2)
+    t =    59.71s         Wait for com.randomayah.app to idle
+    t =    59.73s         Find the StaticText at {{325.4, 805.4}, {0.0, 0.0}}
+    t =    59.81s         Check for interrupting elements affecting StaticText
+    t =    59.91s         Synthesize event
+    t =    59.92s             Scroll element to visible
+    t =    59.92s             Find the StaticText at {{325.4, 805.4}, {0.0, 0.0}}
+    t =    59.97s             Computed hit point {-1, -1} after scrolling to visible
+    t =    59.98s             Failed: Failed to scroll to visible (by AX action) StaticText, {{325.4, 805.4}, {0.0, 0.0}}, error: Error kAXErrorCannotComplete performing AXAction kAXScrollToVisibleAction on element AX element pid: 10773, elementOrHash.elementID: 4861588608.103
+    t =    60.99s     Retrying `Tap StaticText (Element at index 0)` (attempt #3)
+    t =    60.99s         Wait for com.randomayah.app to idle
+    t =    61.03s         Find the StaticText at {{325.4, 805.4}, {0.0, 0.0}}
+    t =    61.10s         Check for interrupting elements affecting StaticText
+    t =    61.19s         Synthesize event
+    t =    61.20s             Scroll element to visible
+    t =    61.20s             Find the StaticText at {{325.4, 805.4}, {0.0, 0.0}}
+    t =    61.25s             Computed hit point {-1, -1} after scrolling to visible
+    t =    61.26s             Failed: Failed to scroll to visible (by AX action) StaticText, {{325.4, 805.4}, {0.0, 0.0}}, error: Error kAXErrorCannotComplete performing AXAction kAXScrollToVisibleAction on element AX element pid: 10773, elementOrHash.elementID: 4861588608.103
+    t =    61.26s Requesting snapshot of accessibility hierarchy for app with pid 10773
+/Users/runner/work/random-ayah/random-ayah/UITests/WidgetTest.swift:25: error: -[WidgetUITests.WidgetTest testC_Keyboard] : Failed to failed to scroll to visible (by AX action) StaticText, {{325.4, 805.4}, {0.0, 0.0}}, error: Error kAXErrorCannotComplete performing AXAction kAXScrollToVisibleAction on element AX element pid: 10773, elementOrHash.elementID: 4861588608.103. (Underlying Error: Error kAXErrorCannotComplete performing AXAction kAXScrollToVisibleAction on element AX element pid: 10773, elementOrHash.elementID: 4861588608.103)
+    t =    62.63s Tear Down
+Test Case '-[WidgetUITests.WidgetTest testC_Keyboard]' failed (63.994 seconds).
+Test Suite 'WidgetTest' failed at 2026-12-23 20:12:19.908.
+	 Executed 1 test, with 1 failure (0 unexpected) in 63.994 (63.995) seconds
+Test Suite 'WidgetUITests.xctest' failed at 2026-12-23 20:12:19.908.
+	 Executed 1 test, with 1 failure (0 unexpected) in 63.994 (63.996) seconds
+Test Suite 'Selected tests' failed at 2026-12-23 20:12:19.908.
+	 Executed 1 test, with 1 failure (0 unexpected) in 63.994 (63.997) seconds
+2026-12-23 20:15:01.493 xcodebuild[8118:28336] [MT] IDETestOperationsObserverDebug: 262.964 elapsed -- Testing started completed.
+2026-12-23 20:15:01.493 xcodebuild[8118:28336] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 20:15:01.494 xcodebuild[8118:28336] [MT] IDETestOperationsObserverDebug: 262.965 sec, +262.965 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/random-ayah/random-ayah/build/Logs/Test/Test-RandomAyah-2026.12.23_20-10-13-+0000.xcresult
+
+Failing tests:
+	WidgetTest.testC_Keyboard()
+
+** TEST EXECUTE FAILED **
+
+Testing started

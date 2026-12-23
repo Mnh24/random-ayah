@@ -1,0 +1,75 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project RandomAyah.xcodeproj -scheme RandomAyah -destination id=B162E23C-3E15-4C71-AEEE-BEE2161DE1D6 -derivedDataPath build -configuration Release "-only-testing:WidgetUITests/PadTest"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:B162E23C-3E15-4C71-AEEE-BEE2161DE1D6, OS:26.5, name:iPad (A16) }
+{ platform:iOS Simulator, arch:x86_64, id:B162E23C-3E15-4C71-AEEE-BEE2161DE1D6, OS:26.5, name:iPad (A16) }
+2026-12-23 20:20:26.010082+0000 WidgetUITests-Runner[20400:65951] [Default] Running tests...
+2026-12-23 20:20:26.079826+0000 WidgetUITests-Runner[20400:65951] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+2026-12-23 20:20:26.085710+0000 WidgetUITests-Runner[20400:67283] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-23 20:20:26.129170+0000 WidgetUITests-Runner[20400:67278] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[20400]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107e0c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10690c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Suite 'Selected tests' started at 2026-12-23 20:20:41.045.
+Test Suite 'WidgetUITests.xctest' started at 2026-12-23 20:20:41.046.
+Test Suite 'PadTest' started at 2026-12-23 20:20:41.047.
+Test Case '-[WidgetUITests.PadTest testPad]' started.
+    t =     0.00s Start Test at 2026-12-23 20:20:41.048
+    t =     1.17s Set Up
+    t =     1.17s Setting device orientation to Landscape Left
+    t =     1.21s     Device orientation changed to Landscape Left
+    t =     1.60s     Interface orientation changed to Landscape Right
+    t =     2.97s     Wait for com.apple.DocumentManager.DockFolderViewService to idle
+    t =     3.25s     Wait for com.apple.springboard to idle
+    t =     3.32s Open com.randomayah.app
+    t =     3.32s     Launch com.randomayah.app
+    t =    23.52s         Setting up automation session
+    t =    25.99s         Wait for com.randomayah.app to idle
+    t =    41.30s Swipe right Target Application 'com.randomayah.app'
+    t =    41.30s     Wait for com.randomayah.app to idle
+    t =    41.32s     Find the Target Application 'com.randomayah.app'
+    t =    42.24s     Check for interrupting elements affecting "القرآن الكريم" Application
+    t =    43.00s         Wait for com.apple.springboard to idle
+    t =    43.11s     Synthesize event
+    t =    43.92s     Wait for com.randomayah.app to idle
+    t =    47.51s Swipe right Target Application 'com.randomayah.app'
+    t =    47.51s     Wait for com.randomayah.app to idle
+    t =    47.53s     Find the Target Application 'com.randomayah.app'
+    t =    48.16s     Check for interrupting elements affecting "القرآن الكريم" Application
+    t =    48.86s         Wait for com.apple.springboard to idle
+    t =    48.96s     Synthesize event
+    t =    49.82s     Wait for com.randomayah.app to idle
+    t =    53.41s Swipe left Target Application 'com.randomayah.app'
+    t =    53.41s     Wait for com.randomayah.app to idle
+    t =    53.43s     Find the Target Application 'com.randomayah.app'
+    t =    53.60s     Check for interrupting elements affecting "القرآن الكريم" Application
+    t =    53.99s         Wait for com.apple.springboard to idle
+    t =    54.04s     Synthesize event
+    t =    54.48s     Wait for com.randomayah.app to idle
+    t =    57.98s Setting device orientation to Portrait
+    t =    57.98s     Device orientation changed to Portrait
+    t =    58.54s     Interface orientation changed to Portrait
+    t =    58.55s     Wait for com.randomayah.app to idle
+    t =    60.36s     Wait for com.apple.springboard to idle
+    t =    65.44s Terminate com.randomayah.app:21359
+    t =    66.47s Open com.randomayah.app
+    t =    66.47s     Launch com.randomayah.app
+    t =    69.09s         Setting up automation session
+    t =    70.65s         Wait for com.randomayah.app to idle
+    t =    80.28s Tear Down
+Test Case '-[WidgetUITests.PadTest testPad]' passed (82.686 seconds).
+Test Suite 'PadTest' passed at 2026-12-23 20:22:03.734.
+	 Executed 1 test, with 0 failures (0 unexpected) in 82.686 (82.688) seconds
+Test Suite 'WidgetUITests.xctest' passed at 2026-12-23 20:22:03.735.
+	 Executed 1 test, with 0 failures (0 unexpected) in 82.686 (82.688) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 20:22:03.735.
+	 Executed 1 test, with 0 failures (0 unexpected) in 82.686 (82.690) seconds
+2026-12-23 20:22:05.736 xcodebuild[16446:55552] [MT] IDETestOperationsObserverDebug: 249.541 elapsed -- Testing started completed.
+2026-12-23 20:22:05.736 xcodebuild[16446:55552] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 20:22:05.736 xcodebuild[16446:55552] [MT] IDETestOperationsObserverDebug: 249.541 sec, +249.541 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/random-ayah/random-ayah/build/Logs/Test/Test-RandomAyah-2026.12.23_20-17-39-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
