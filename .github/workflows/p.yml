@@ -4,10 +4,22 @@ permissions: {contents: write}
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
       - run: |
-          mkdir o; swiftc -O pt/*.swift -o t > o/build.txt 2>&1 && ./t > o/out.txt 2>&1 || true
-          cd o; git init -q -b probe-out; git add .; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm o
+          mkdir o; cd o
+          for l in en ar; do curl -sL -m 40 "https://quranpedia.net/dumps?lang=$l" -o dumps-$l.html; done
+          curl -sL -m 40 "https://quranpedia.net/terms" -o terms.html; curl -sL -m 40 "https://quranpedia.net/about" -o about.html
+          python3 - <<'P'
+          import re
+          t=open('dumps-en.html').read();L=re.findall(r'href="([^"]+\.(?:zip|gz|json)[^"]*)"',t);open('links.txt','w').write('\n'.join(L))
+          P
+          mkdir q; for u in $(grep -iE "irab|asbab|nuzul|mutashab|similar|nasikh|topic|qira|surahs|notes|meaning" links.txt | head -20); do case $u in http*) ;; *) u="https://quranpedia.net$u";; esac; curl -sL -m 120 -o "q/$(basename "${u%%\?*}")" "$u"; done; ls -la q > q.txt
+          find q -size +60M -delete
+          for r in "cpfair/quran-tajweed" "nawafalqari/azkar-api" "osamayy/azkar-db" "KabDeveloper/99-Names-Of-Allah" "AhmedBaset/hadith-json" "fawazahmed0/hadith-api"; do d=$(echo $r | tr / _); git clone -q --depth 1 https://github.com/$r $d 2>/dev/null && (cd $d; ls -la | head -40; cat LICENSE* | head -5) > $d.txt; done
+          mkdir k; cp cpfair_quran-tajweed/output/*.json k/ 2>/dev/null; find . -maxdepth 6 -path "*hadith*" -iname "*nawawi*" -size -3M -exec cp {} k/ \; ; cp -r KabDeveloper_99-Names-Of-Allah k/names 2>/dev/null; rm -rf k/names/.git; cp osamayy_azkar-db/*.json k/ 2>/dev/null
+          rm -rf cpfair_quran-tajweed nawafalqari_azkar-api osamayy_azkar-db KabDeveloper_99-Names-Of-Allah AhmedBaset_hadith-json fawazahmed0_hadith-api
+          curl -sL "https://api.github.com/search/repositories?q=asmaul+husna+kurdish" -o gh1.json; curl -sL "https://api.github.com/search/repositories?q=quran+mutashabihat" -o gh2.json; curl -sL "https://api.github.com/search/repositories?q=quran+irab" -o gh3.json;curl -sL "https://api.github.com/search/repositories?q=quran+kurdish" -o gh4.json; curl -sL "https://api.github.com/search/repositories?q=asbab+nuzul" -o gh5.json
+          find . -size +90M -delete
+          git init -q -b probe-out; git add .; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm o
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-out
