@@ -89,6 +89,8 @@ final class Player: NSObject, ObservableObject, AVAudioPlayerDelegate {
     /// While memorizing: these ayat go round, with a rest after each reading.
     @Published private(set) var passage: ClosedRange<Int>?
     private var passageTimes = 1, rest = 0.0
+    /// How often the whole passage was heard.
+    @Published private(set) var rounds = 0
     @Published var reciter: String { didSet { store.set(reciter, forKey: "reciter"); if ayah != nil, reciter != oldValue { restart() } } }
     @Published var speed: Double { didSet { store.set(speed, forKey: "speed"); sound?.rate = Float(speed); announce() } }
     /// How many times each ayah is read. 0 is without end.
@@ -119,6 +121,7 @@ final class Player: NSObject, ObservableObject, AVAudioPlayerDelegate {
     func playPassage(_ ayat: ClosedRange<Int>, times: Int, rest: Double) {
         passage = ayat
         passageTimes = times
+        rounds = 0
         self.rest = rest
         play(from: ayat.lowerBound)
     }
@@ -246,7 +249,11 @@ final class Player: NSObject, ObservableObject, AVAudioPlayerDelegate {
                 if again {
                     player.currentTime = 0
                     player.play()
-                } else { self.play(from: following) }
+                } else {
+                    if ayah >= passage.upperBound { self.rounds += 1 }
+                    guard self.passage == passage else { return }
+                    self.play(from: following)
+                }
             }
             return
         }

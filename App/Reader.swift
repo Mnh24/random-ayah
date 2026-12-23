@@ -68,6 +68,8 @@ private struct Pager: UIViewControllerRepresentable {
     let style: PageStyle
     let scale: CGFloat
     let curls: Bool
+    /// Two pages side by side, as in an open book.
+    var double = false
 
     final class Host: UIHostingController<LivePage> { var page = 1 }
 
@@ -76,31 +78,37 @@ private struct Pager: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIPageViewController {
         let pager = curls
             ? UIPageViewController(transitionStyle: .pageCurl, navigationOrientation: .horizontal,
-                                   options: [.spineLocation: UIPageViewController.SpineLocation.max.rawValue])
+                                   options: [.spineLocation: (double ? UIPageViewController.SpineLocation.mid : .max).rawValue])
             : UIPageViewController(transitionStyle: .scroll, navigationOrientation: .horizontal)
         pager.view.semanticContentAttribute = .forceLeftToRight
         pager.dataSource = context.coordinator
         pager.delegate = context.coordinator
         // A tap opens the word, so it must not turn the page
         pager.gestureRecognizers.filter { $0 is UITapGestureRecognizer }.forEach { $0.isEnabled = false }
-        pager.setViewControllers([context.coordinator.host(model.page)], direction: .forward, animated: false)
+        pager.setViewControllers(context.coordinator.hosts(model.page), direction: .forward, animated: false)
         return pager
     }
 
     func updateUIViewController(_ pager: UIPageViewController, context: Context) {
         context.coordinator.parent = self
-        guard let host = pager.viewControllers?.first as? Host else { return }
-        if host.page != model.page {
+        guard let host = pager.viewControllers?.last as? Host else { return }
+        let page = double ? Self.right(model.page) : model.page
+        if host.page != page {
             guard !context.coordinator.isTurning else { return }
-            let next = model.page == host.page + 1, near = abs(model.page - host.page) == 1
+            let step = double ? 2 : 1, next = page == host.page + step, near = abs(page - host.page) == step
             context.coordinator.isTurning = near
             let coordinator = context.coordinator
-            pager.setViewControllers([coordinator.host(model.page)], direction: next ? .reverse : .forward, animated: near) { _ in coordinator.isTurning = false }
+            pager.setViewControllers(coordinator.hosts(model.page), direction: next ? .reverse : .forward, animated: near) { _ in coordinator.isTurning = false }
         } else {
-            host.rootView = context.coordinator.view(host.page)
-            host.view.backgroundColor = style.pagePaper(dark: theme.dark)
+            for case let one as Host in pager.viewControllers ?? [] {
+                one.rootView = context.coordinator.view(one.page)
+                one.view.backgroundColor = style.pagePaper(dark: theme.dark)
+            }
         }
     }
+
+    /// The right page of the two, which has an odd number.
+    static func right(_ page: Int) -> Int { page % 2 == 1 ? page : page - 1 }
 
     final class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate {
         var parent: Pager
@@ -109,6 +117,12 @@ private struct Pager: UIViewControllerRepresentable {
 
         func view(_ page: Int) -> LivePage {
             LivePage(model: parent.model, library: parent.library, theme: parent.theme, notes: parent.notes, page: page, style: parent.style, scale: parent.scale)
+        }
+        /// From left to right.
+        func hosts(_ page: Int) -> [Host] {
+            guard parent.double else { return [host(page)] }
+            let right = Pager.right(page)
+            return [host(right + 1), host(right)]
         }
         func host(_ page: Int) -> Host {
             let host = Host(rootView: view(page))
@@ -129,7 +143,7 @@ private struct Pager: UIViewControllerRepresentable {
         func pageViewController(_ pager: UIPageViewController, didFinishAnimating finished: Bool,
                                 previousViewControllers: [UIViewController], transitionCompleted completed: Bool) {
             isTurning = false
-            if completed, let host = pager.viewControllers?.first as? Host { parent.model.page = host.page }
+            if completed, let host = pager.viewControllers?.last as? Host { parent.model.page = host.page }
         }
     }
 }
@@ -155,6 +169,8 @@ struct ReaderView: View {
     @AppStorage(Key.readerScale) private var scale = 1.0
     @AppStorage(Key.look, store: SharedStore.defaults) private var look = "auto"
     @State private var showsText = false
+    /// An iPad on its side has room for two pages.
+    @State private var wide = false
     @State private var showsAudio = false
 
     init(target: ReaderTarget) {
@@ -164,11 +180,11 @@ struct ReaderView: View {
 
     var body: some View {
         // Large letters scroll up and down inside a page, which goes with sliding and not with curling
-        let curls = turning == "book" && scale <= 1
+        let double = wide && scale <= 1, curls = double || (turning == "book" && scale <= 1)
         VStack(spacing: 2) {
             if !model.quiet { bar.transition(.move(edge: .top).combined(with: .opacity)) }
-            Pager(model: model, library: library, theme: theme, notes: notes, style: style, scale: scale, curls: curls)
-                .id(curls)
+            Pager(model: model, library: library, theme: theme, notes: notes, style: style, scale: scale, curls: curls, double: double)
+                .id("\(curls)\(double)")
                 .overlay(alignment: model.bar?.low == true ? .top : .bottom) {
                     if let chosen = model.bar {
                         AyahBar(ayah: chosen.ayah, onListen: {
@@ -208,6 +224,7 @@ struct ReaderView: View {
         .foregroundStyle(Color(uiColor: style.pageAccent(dark: theme.dark)))
         .background(Color(uiColor: style.pagePaper(dark: theme.dark)).ignoresSafeArea())
         .statusBarHidden()
+        .background { GeometryReader { box in Color.clear.onChange(of: box.size, initial: true) { _, size in wide = size.width > size.height && size.width > 900 } } }
         .animation(.easeInOut(duration: 0.25), value: model.quiet)
         .onChange(of: model.quiet) { _, quiet in UIApplication.shared.isIdleTimerDisabled = quiet }
         .onDisappear {
@@ -260,7 +277,7 @@ struct ReaderView: View {
         .onChange(of: model.testing) { model.close() }
         .onChange(of: model.page) { old, new in
             // A page counts as read when one turns on from it
-            if new == old + 1 && Date().timeIntervalSince(opened) > 3 { reading.read(old) }
+            if (new == old + 1 || (wide && new == old + 2)) && Date().timeIntervalSince(opened) > 3 { reading.read(old); if wide && new == old + 2 { reading.read(old + 1) } }
             opened = .now
             if model.bar != nil { model.close() }
             library.lastPage = new

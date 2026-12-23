@@ -35,7 +35,7 @@ final class PrayerStore: ObservableObject {
     }
 }
 
-enum DailyPage: Hashable { case zikr(ZikrSet), qibla, tasbih, reminders, cities, minutes, tracker, missed, miras, heirs, shares, names, night, hijri, fasting, duas, hadith, zakat }
+enum DailyPage: Hashable { case zikr(ZikrSet), qibla, tasbih, reminders, cities, minutes, tracker, missed, miras, heirs, shares, names, night, hijri, fasting, duas, hadith, zakat, learn, pilgrim, janazah, mosques, kids }
 
 /// Where the iPhone is and which way it points.
 final class Locator: NSObject, ObservableObject, CLLocationManagerDelegate {
@@ -162,7 +162,14 @@ struct DailyView: View {
                         (.duas, "hands.sparkles.fill", 0xDD6F73, tr("duas"), false),
                         (.names, "sparkles", 0x5B6FD6, tr("names"), false)
                     ])
+                    group("learnGroup", [
+                        (.learn, "figure.mind.and.body", 0x1FAE86, tr("learnPrayer"), false),
+                        (.pilgrim, "cube.fill", 0x8A6D3B, tr("pilgrim"), false),
+                        (.janazah, "leaf.fill", 0x7C8796, tr("janazah"), false),
+                        (.kids, "star.fill", 0xE39A45, tr("kids"), false)
+                    ])
                     group("toolsGroup", [
+                        (.mosques, "map.fill", 0x3A86D8, tr("mosques"), false),
                         (.zakat, "hands.and.sparkles.fill", 0x1FAE86, tr("zakat"), false),
                         (.miras, "scalemass.fill", 0x8A6D3B, tr("miras"), false),
                         (.tasbih, "circle.dotted", 0x29A6B8, tr("tasbih"), false)
@@ -193,6 +200,11 @@ struct DailyView: View {
                 case .duas: DuasView()
                 case .hadith: HadithList()
                 case .zakat: ZakatView()
+                case .learn: LearnView()
+                case .pilgrim: PilgrimView()
+                case .janazah: JanazahView()
+                case .mosques: MosquesView()
+                case .kids: KidsView()
                 }
             }
         }
