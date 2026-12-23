@@ -100,7 +100,7 @@ struct Passage {
             if !clean.trimmingCharacters(in: .whitespaces).isEmpty { out.paragraphs.append(line); plains.append(clean) }
         }
         out.plain = plains.joined(separator: "\n")
-        out.start = block.ayat.count > 1 ? place(of: id, in: plains) : 0
+        out.start = place(of: id, in: plains, alone: block.ayat.count == 1)
         return out
     }
     /// Lines, and long lines at the end of a sentence.
@@ -117,11 +117,13 @@ struct Passage {
         }
     }
     /// The first words of the ayah stand once in the text of the whole passage, and again where they are explained.
-    private static func place(of id: Int, in plains: [String]) -> Int {
-        let words = Search.plain(Quran.all[id - 1].text).split(separator: " ").prefix(2).joined(separator: " ")
-        guard words.count > 3 else { return 0 }
-        let hits = plains.indices.filter { Search.plain(plains[$0]).contains(words) }
-        return (hits.count > 1 ? hits[1] : hits.first) ?? 0
+    private static func place(of id: Int, in plains: [String], alone: Bool) -> Int {
+        let starts = [false, true].map { Search.plain(Quran.all[id - 1].text, longAlef: $0).split(separator: " ").prefix(2).joined(separator: " ") }.filter { $0.count > 3 }
+        let hits = plains.indices.filter { i in
+            let line = Search.plain(plains[i])
+            return starts.contains { line.contains($0) }
+        }
+        return (hits.count > 1 && !alone ? hits[1] : hits.first) ?? 0
     }
 }
 
@@ -305,7 +307,9 @@ struct GrammarWord: Identifiable {
             let tokens = f.dropFirst().compactMap { part -> (String, String)? in
                 let p = part.split(separator: "~", omittingEmptySubsequences: false).map(String.init)
                 guard p.count >= 3, p[1] != "أل التعريف" else { return nil }
-                return (p[0], p[1] == p[2] || p[2].isEmpty ? p[1] : "\(p[1])، \(p[2])")
+                // These only say which particle belongs to the word, and the particle has its own line
+                let joins = ["نفي", "تحقيق", "حصر", "نهي", "استقبال", "استفهام", "شرط", "توكيد", "كاف", "إضراب", "استدراك"].contains(p[2])
+                return (p[0], p[1] == p[2] || p[2].isEmpty || joins ? p[1] : "\(p[1])، \(p[2])")
             }
             return GrammarWord(id: index, text: f.first ?? "", parts: tokens.count == 1 ? tokens.map(\.1) : tokens.map { "\($0.0): \($0.1)" })
         }
