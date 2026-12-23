@@ -122,9 +122,9 @@ struct AmountField: View {
                 .focused($focused)
                 .padding(.horizontal, 12).frame(maxWidth: 170, minHeight: 40)
                 .background(.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .contentShape(Rectangle())
+                .onTapGesture { focused = true }
         }
-        .contentShape(Rectangle())
-        .onTapGesture { focused = true }
         .onAppear { text = value == 0 ? "" : money(value) }
         .onChange(of: text) { _, new in
             value = Int(new.compactMap(\.wholeNumberValue).prefix(15).map(String.init).joined()) ?? 0
