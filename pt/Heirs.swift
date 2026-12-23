@@ -240,14 +240,14 @@ enum Inheritance {
         let sum = fixed()
         if sum > Part(1) {
             division.awl = true
-            for h in order { out[h]?.part = (out[h]?.part ?? .zero) / sum }
+            for h in order { let part = out[h]?.part ?? .zero; out[h]?.part = part / sum }
         } else if sum < Part(1) {
             let kin = order.filter { $0 != .husband && $0 != .wife && (out[$0]?.part ?? .zero) > .zero }
             let share = kin.reduce(Part.zero) { $0 + (out[$1]?.part ?? .zero) }
             if share > .zero {
                 division.radd = true
                 let whole = share + Part(1) - sum
-                for h in kin { out[h]?.part = (out[h]?.part ?? .zero) / share * whole }
+                for h in kin { let part = out[h]?.part ?? .zero; out[h]?.part = part / share * whole }
             } else {
                 division.left = Part(1) - sum
             }
