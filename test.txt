@@ -1,0 +1,24 @@
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+2026-12-23 09:49:03.111 xcodebuild[5714:22197] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+Test Case '-[WidgetUITests.WidgetTest testA_Study]' started.
+/Users/runner/work/random-ayah/random-ayah/UITests/WidgetTest.swift:14: error: -[WidgetUITests.WidgetTest testA_Study] : failed - no button لێکچووەکان
+Test Case '-[WidgetUITests.WidgetTest testA_Study]' failed (82.502 seconds).
+Test Case '-[WidgetUITests.WidgetTest testB_Reader]' started.
+2026-12-23 09:50:24.867 xcodebuild[5714:22197] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 09:51:29.309 xcodebuild[5714:22197] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+/Users/runner/work/random-ayah/random-ayah/UITests/WidgetTest.swift:14: error: -[WidgetUITests.WidgetTest testB_Reader] : failed - no button ڕەنگی ٢
+/Users/runner/work/random-ayah/random-ayah/UITests/WidgetTest.swift:31: error: -[WidgetUITests.WidgetTest testB_Reader] : Failed to not hittable: Button, {{16.0, 213.7}, {123.0, 32.0}}, label: 'پاشەکەوتکراو'
+Test Case '-[WidgetUITests.WidgetTest testB_Reader]' failed (115.107 seconds).
+Test Case '-[WidgetUITests.WidgetTest testC_Pages]' started.
+2026-12-23 09:52:20.198 xcodebuild[5714:22197] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 09:52:48.380 xcodebuild[5714:22197] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 09:53:05.158 xcodebuild[5714:22197] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 09:53:25.795 xcodebuild[5714:22197] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 09:53:40.892 xcodebuild[5714:22197] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 09:53:56.225 xcodebuild[5714:22197] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 09:54:09.568 xcodebuild[5714:22197] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-23 09:54:42.156 xcodebuild[5714:22197] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+Test Case '-[WidgetUITests.WidgetTest testC_Pages]' passed (153.659 seconds).
+	 Executed 3 tests, with 3 failures (0 unexpected) in 351.268 (351.273) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 351.268 (351.275) seconds
+	 Executed 3 tests, with 3 failures (0 unexpected) in 351.268 (351.278) seconds
