@@ -9,6 +9,10 @@ final class ReaderModel: ObservableObject {
     @Published var sheet: Selection?
     /// The ayah for which the small bar is open.
     @Published var bar: Selection?
+    /// No buttons, only the page.
+    @Published var quiet = false
+    @Published var note: Selection?
+    @Published var picture: Selection?
     /// The ayah that is heard now.
     @Published var reading: Selection?
 
@@ -21,7 +25,9 @@ final class ReaderModel: ObservableObject {
         selected = nil
     }
     func tap(_ selection: Selection) {
-        if testing {
+        if quiet {
+            quiet = false
+        } else if testing {
             if shown.contains(selection.ayah) { shown.remove(selection.ayah) } else { shown.insert(selection.ayah) }
         } else {
             if selection.long {
@@ -43,12 +49,13 @@ private struct LivePage: View {
     @ObservedObject var model: ReaderModel
     @ObservedObject var library: Library
     @ObservedObject var theme: Theme
+    @ObservedObject var notes: NoteStore
     let page: Int
     let style: PageStyle
     let scale: CGFloat
     var body: some View {
         AnyPage(page: page, style: style, dark: theme.dark, scale: scale, selected: model.selected ?? model.reading, hidden: model.testing,
-                shown: model.shown, ribbon: library.ribbon == page, onTap: model.tap)
+                shown: model.shown, marks: notes.marks, ribbon: library.ribbon == page, onTap: model.tap)
     }
 }
 
@@ -57,6 +64,7 @@ private struct Pager: UIViewControllerRepresentable {
     @ObservedObject var model: ReaderModel
     let library: Library
     let theme: Theme
+    let notes: NoteStore
     let style: PageStyle
     let scale: CGFloat
     let curls: Bool
@@ -100,7 +108,7 @@ private struct Pager: UIViewControllerRepresentable {
         init(_ parent: Pager) { self.parent = parent }
 
         func view(_ page: Int) -> LivePage {
-            LivePage(model: parent.model, library: parent.library, theme: parent.theme, page: page, style: parent.style, scale: parent.scale)
+            LivePage(model: parent.model, library: parent.library, theme: parent.theme, notes: parent.notes, page: page, style: parent.style, scale: parent.scale)
         }
         func host(_ page: Int) -> Host {
             let host = Host(rootView: view(page))
@@ -134,6 +142,10 @@ struct ReaderView: View {
     @EnvironmentObject private var theme: Theme
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var downloads: Downloads
+    @EnvironmentObject private var notes: NoteStore
+    @EnvironmentObject private var memory: MemoryStore
+    @EnvironmentObject private var reading: ReadingStore
+    @State private var opened = Date()
     @Environment(\.dismiss) private var dismiss
     @AppStorage(Key.pageStyle, store: SharedStore.defaults) private var style = PageStyle.uthmani
     @AppStorage(Key.turning) private var turning = "book"
@@ -151,8 +163,8 @@ struct ReaderView: View {
         // Large letters scroll up and down inside a page, which goes with sliding and not with curling
         let curls = turning == "book" && scale <= 1
         VStack(spacing: 2) {
-            bar
-            Pager(model: model, library: library, theme: theme, style: style, scale: scale, curls: curls)
+            if !model.quiet { bar.transition(.move(edge: .top).combined(with: .opacity)) }
+            Pager(model: model, library: library, theme: theme, notes: notes, style: style, scale: scale, curls: curls)
                 .id(curls)
                 .overlay(alignment: model.bar?.low == true ? .top : .bottom) {
                     if let chosen = model.bar {
@@ -162,6 +174,12 @@ struct ReaderView: View {
                         }, onMeaning: {
                             model.bar = nil
                             model.sheet = chosen
+                        }, onNote: {
+                            model.bar = nil
+                            model.note = chosen
+                        }, onPicture: {
+                            model.bar = nil
+                            model.picture = chosen
                         }, onClose: model.close)
                         .padding(.horizontal, 10).padding(.vertical, 6)
                         .transition(.opacity.combined(with: .scale(scale: 0.96)))
@@ -180,13 +198,29 @@ struct ReaderView: View {
                         .foregroundStyle(Color(uiColor: style.pagePaper(dark: theme.dark)))
                 }
             }
-            if player.ayah != nil {
+            if player.ayah != nil && !model.quiet {
                 PlayerBar { showsAudio = true }.padding(.horizontal, 10).padding(.bottom, 4)
             }
         }
         .foregroundStyle(Color(uiColor: style.pageAccent(dark: theme.dark)))
         .background(Color(uiColor: style.pagePaper(dark: theme.dark)).ignoresSafeArea())
         .statusBarHidden()
+        .animation(.easeInOut(duration: 0.25), value: model.quiet)
+        .onChange(of: model.quiet) { _, quiet in UIApplication.shared.isIdleTimerDisabled = quiet }
+        .onDisappear {
+            UIApplication.shared.isIdleTimerDisabled = false
+            if Date().timeIntervalSince(opened) > 20 { reading.read(model.page) }
+        }
+        .sheet(item: $model.note, onDismiss: { model.selected = nil }) { chosen in
+            NoteSheet(ayah: chosen.ayah).environmentObject(notes)
+                .environment(\.layoutDirection, Language.current.isRTL ? .rightToLeft : .leftToRight)
+                .presentationDetents([.height(400), .large]).presentationDragIndicator(.visible)
+        }
+        .sheet(item: $model.picture, onDismiss: { model.selected = nil }) { chosen in
+            PictureSheet(ayah: chosen.ayah).environmentObject(theme)
+                .environment(\.layoutDirection, Language.current.isRTL ? .rightToLeft : .leftToRight)
+                .presentationDragIndicator(.visible)
+        }
         .sheet(item: $model.sheet, onDismiss: { model.selected = nil }) { selection in
             WordSheet(selection: selection, onListen: {
                 model.sheet = nil
@@ -198,6 +232,8 @@ struct ReaderView: View {
             })
             .environment(\.layoutDirection, Language.current.isRTL ? .rightToLeft : .leftToRight)
             .environmentObject(router)
+            .environmentObject(player)
+            .environmentObject(memory)
             .environmentObject(library)
             .environmentObject(theme)
             .presentationDetents([.height(500), .large])
@@ -220,6 +256,9 @@ struct ReaderView: View {
         .onChange(of: player.ayah) { follow() }
         .onChange(of: model.testing) { model.close() }
         .onChange(of: model.page) { old, new in
+            // A page counts as read when one turns on from it
+            if new == old + 1 && Date().timeIntervalSince(opened) > 3 { reading.read(old) }
+            opened = .now
             if model.bar != nil { model.close() }
             library.lastPage = new
             if target.isKhatm, new == old + 1, let khatm = library.khatm, old == khatm.page + 1 { library.khatm?.page = old }
@@ -248,6 +287,10 @@ struct ReaderView: View {
             Spacer(minLength: 0)
             button(player.isPlaying ? "pause.fill" : "play.fill", tr("listen")) {
                 if player.ayah == nil { player.play(from: Quran.pageStarts[model.page - 1]) } else { player.toggle() }
+            }
+            button("rectangle.expand.vertical", tr("quiet")) {
+                model.close()
+                model.quiet = true
             }
             button(model.testing ? "eye" : "eye.slash", tr("test")) { model.testing.toggle() }
             button("textformat.size", tr("textSize")) { showsText = true }
@@ -298,8 +341,11 @@ private struct AyahBar: View {
     let ayah: Int
     let onListen: () -> Void
     let onMeaning: () -> Void
+    let onNote: () -> Void
+    let onPicture: () -> Void
     let onClose: () -> Void
     @EnvironmentObject private var library: Library
+    @EnvironmentObject private var notes: NoteStore
     @State private var copied = false
 
     var body: some View {
@@ -321,7 +367,11 @@ private struct AyahBar: View {
                     copied = true
                 } label: { item(copied ? "checkmark" : "doc.on.doc", copied ? "copied" : "copy", on: copied) }
                 Button { library.toggle(ayah) } label: { item(saved ? "bookmark.fill" : "bookmark", "save", on: saved) }
-                ShareLink(item: one.shareText) { item("square.and.arrow.up", "share") }
+                Button(action: onNote) { item(notes.notes[ayah] == nil ? "pencil.line" : "pencil.circle.fill", "note", on: notes.notes[ayah] != nil) }
+                Menu {
+                    ShareLink(item: one.shareText) { Label(tr("asText"), systemImage: "text.alignright") }
+                    Button(action: onPicture) { Label(tr("asPicture"), systemImage: "photo") }
+                } label: { item("square.and.arrow.up", "send") }
             }
         }
         .buttonStyle(.plain)
@@ -395,6 +445,11 @@ struct WordSheet: View {
                     action(library.saved.contains(ayah.id) ? "bookmark.fill" : "bookmark", tr("save")) { library.toggle(ayah.id) }
                     ShareLink(item: ayah.shareText) { label("square.and.arrow.up", tr("share")) }.buttonStyle(.plain)
                 }
+                NavigationLink { MemorizeView(start: selection.ayah) } label: {
+                    Label(tr("memorize"), systemImage: "brain.head.profile").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 46)
+                        .background(.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .buttonStyle(.plain)
                 Text(ayah.reference).font(.footnote).foregroundStyle(.secondary)
             }
             .padding(20)

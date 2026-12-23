@@ -160,6 +160,7 @@ final class UthmaniText: UIView {
     var selected: Selection?
     var hiddenAyat = false
     var shown: Set<Int> = []
+    var marks: [Int: Int] = [:]
     var onTap: ((Selection) -> Void)?
 
     override init(frame: CGRect) {
@@ -263,6 +264,10 @@ final class UthmaniText: UIView {
         for place in places {
             let isOn = selected?.ayah == place.word.ayah, height = min(place.rect.height, place.size * 1.6)
             let band = CGRect(x: place.rect.minX - 1.5, y: place.rect.midY - height / 2, width: place.rect.width + 3, height: height)
+            if let color = marks[place.word.ayah], !covered(place.word.ayah) {
+                UIColor(rgb(NoteStore.colors[min(color, 3)])).withAlphaComponent(colors.dark ? 0.26 : 0.42).setFill()
+                context.fill(band)
+            }
             if isOn || covered(place.word.ayah) {
                 (isOn && place.word.index != nil && place.word.index == selected?.word ? colors.word : colors.mark).setFill()
                 context.fill(band)
@@ -299,6 +304,7 @@ struct UthmaniBody: UIViewRepresentable {
     let selected: Selection?
     let hidden: Bool
     let shown: Set<Int>
+    let marks: [Int: Int]
     let onTap: (Selection) -> Void
 
     func makeUIView(context: Context) -> UIScrollView {
@@ -315,6 +321,7 @@ struct UthmaniBody: UIViewRepresentable {
         text.colors = colors
         text.hiddenAyat = hidden
         text.shown = shown
+        text.marks = marks
         text.onTap = onTap
         let moved = text.selected?.ayah != selected?.ayah
         text.selected = selected
@@ -356,6 +363,7 @@ struct UthmaniPage: View {
     var selected: Selection?
     var hidden = false
     var shown: Set<Int> = []
+    var marks: [Int: Int] = [:]
     var ribbon = false
     var onTap: (Selection) -> Void = { _ in }
 
@@ -375,7 +383,7 @@ struct UthmaniPage: View {
                     .frame(width: 108 * z, height: 30 * z).offset(x: 241 * z, y: 2 * z)
                 Rectangle().fill(Color(uiColor: colors.rule)).frame(width: 1.5, height: height - 2 * strip + 4 * z)
                     .offset(x: odd ? width - 2.5 : 1, y: strip - 2 * z)
-                UthmaniBody(page: page, box: box, colors: colors, scale: scale, selected: selected, hidden: hidden, shown: shown, onTap: onTap)
+                UthmaniBody(page: page, box: box, colors: colors, scale: scale, selected: selected, hidden: hidden, shown: shown, marks: marks, onTap: onTap)
                     .frame(width: box.width + 2 * UthmaniText.side, height: box.height)
                     .offset(x: (odd ? 8 : 18) * z - UthmaniText.side, y: strip + 5 * z)
                 Image("uthmani-foot" + colors.picture).resizable().frame(width: width, height: strip).offset(y: height - strip)

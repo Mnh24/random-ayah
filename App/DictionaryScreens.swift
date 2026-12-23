@@ -258,7 +258,8 @@ struct EntryView: View {
             let ayah = Quran.all[id - 1]
             VStack(alignment: .leading, spacing: 4) {
                 Button { if let onOpen { onOpen(id) } else { router.open(ayah: id) } } label: {
-                    AyahText(text: ayah.text, size: 20).contentShape(Rectangle())
+                    // Selectable text would swallow the tap.
+                    AyahText(text: ayah.text, size: 20).textSelection(.disabled).contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 HStack {
@@ -276,7 +277,7 @@ struct EntryView: View {
         HStack {
             Text(book.title).font(.headline).foregroundStyle(Color.mintAccent)
             Spacer()
-            Text("\(book.author) · \(arabicDigits(book.year))").font(.caption).foregroundStyle(.secondary)
+            Text("\(book.author) · \(num(book.year))").font(.caption).foregroundStyle(.secondary)
             CopyButton("\(Dictionary9.spaced(root))\n\((texts[book] ?? []).joined(separator: "\n"))\n(\(book.title) · \(book.author))")
         }
     }

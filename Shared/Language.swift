@@ -11,8 +11,32 @@ enum Language: String, CaseIterable, Identifiable {
     }
 }
 
-/// A number in the digits of the app's language.
-func num(_ value: Int) -> String { Language.current == .en ? String(value) : arabicDigits(value) }
+/// Which digits the app writes: those of its language, or always one kind.
+enum Digits: String, CaseIterable {
+    case auto, kurdish, latin
+    static var areLatin: Bool {
+        switch SharedStore.defaults.string(forKey: Key.digits) {
+        case "latin": return true
+        case "kurdish": return false
+        default: return Language.current == .en
+        }
+    }
+    /// For times and dates that iOS writes.
+    static var locale: Locale { Locale(identifier: areLatin ? (Language.current == .en ? "en_US" : "ar_IQ@numbers=latn") : "ar_IQ@numbers=arab") }
+
+    /// Writes the digits of a text in the chosen kind.
+    static func fit(_ text: String) -> String {
+        guard text.contains(where: { $0.isNumber }) else { return text }
+        let latin = areLatin
+        return String(text.map { c in
+            guard let n = c.wholeNumberValue, (0...9).contains(n), c.unicodeScalars.count == 1 else { return c }
+            return Character(latin ? String(n) : arabicDigits(n))
+        })
+    }
+}
+
+/// A number in the digits of the app.
+func num(_ value: Int) -> String { Digits.areLatin ? String(value) : arabicDigits(value) }
 
 /// Keeps numbers and words of one sentence in the order of the language.
 func say(_ text: String) -> String { Language.current.isRTL ? "\u{2067}\(text)\u{2069}" : text }
@@ -20,9 +44,9 @@ func say(_ text: String) -> String { Language.current.isRTL ? "\u{2067}\(text)\u
 func tr(_ key: String) -> String {
     guard let row = texts[key] else { return key }
     switch Language.current {
-    case .ku: return row.0
-    case .ar: return row.1
-    case .en: return row.2
+    case .ku: return Digits.fit(row.0)
+    case .ar: return Digits.fit(row.1)
+    case .en: return Digits.fit(row.2)
     }
 }
 
@@ -279,6 +303,37 @@ private let texts: [String: (String, String, String)] = [
     "backupAsk": ("شوێنی ئێستا بگرێتەوە؟", "استبدال الحالي؟", "Replace what is here?"),
     "backupAskHint": ("ئەوەی ئێستا لە ئەپەکەدایە دەسڕێتەوە و ئەوەی ناو فایلەکە دادەنرێت", "سيُحذف ما في التطبيق الآن ويوضع ما في الملف", "What is in the app now is removed, and the file takes its place"),
     "backupReplace": ("بیگەڕێنەوە", "استعادة", "Restore"),
+    // Numbers
+    "digits": ("ژمارەکان", "الأرقام", "Numbers"), "digitsKurdish": ("کوردی", "عربية", "Kurdish"), "digitsLatin": ("ئینگلیزی", "إنجليزية", "English"),
+    // Notes
+    "note": ("تێبینی", "ملاحظة", "Note"), "noteAndColor": ("تێبینی و ڕەنگ", "ملاحظة ولون", "Note and color"), "noteColor": ("ڕەنگی", "اللون", "Color"),
+    "writeNote": ("تێبینییەکەت لێرە بنووسە…", "اكتب ملاحظتك هنا…", "Write your note here…"), "myNotes": ("تێبینییەکانم", "ملاحظاتي", "My notes"),
+    // Pictures
+    "asText": ("وەک نووسین", "كنص", "As text"), "asPicture": ("ناردنی ئایەت وەک وێنە", "إرسال الآية كصورة", "Send the ayah as a picture"),
+    "withMeaning": ("لەگەڵ واتا", "مع المعنى", "With the meaning"), "square": ("چوارگۆشە", "مربع", "Square"), "story": ("ستۆری", "قصة", "Story"), "send": ("ناردن", "إرسال", "Send"),
+    // Search
+    "inText": ("لە ئایەت", "في الآيات", "In the ayat"), "inMeaning": ("لە واتا", "في المعنى", "In the meaning"),
+    // Quiet reading
+    "quiet": ("خوێندنەوەی بێدەنگ", "قراءة هادئة", "Quiet reading"),
+    // Reading goal
+    "todayPages": ("خوێندنەوەی ئەمڕۆ", "قراءة اليوم", "Read today"), "daysInRow": ("ڕۆژ بەدوای یەکدا", "أيام متتالية", "days in a row"),
+    "bestRow": ("باشترین", "الأفضل", "Best"), "dailyGoal": ("ئامانجی ڕۆژانە", "الهدف اليومي", "Daily goal"),
+    // Memorizing
+    "memorize": ("لەبەرکردن", "الحفظ", "Memorize"), "repeatToday": ("پێداچوونەوەی ئەمڕۆ", "مراجعة اليوم", "To repeat today"),
+    "showAll": ("هەموو دیار", "إظهار", "Show"), "hideSome": ("هەندێک", "إخفاء بعض", "Hide some"), "hideAll": ("هەموو شاراوە", "إخفاء الكل", "Hide all"),
+    "tapHidden": ("دەست لە وشەیەکی شاراوە بدە بۆ بینینی", "المس كلمة مخفية لإظهارها", "Tap a hidden word to see it"), "hiddenWord": ("وشەی شاراوە", "كلمة مخفية", "Hidden word"),
+    "listenRepeat": ("گوێ بگرە و دووبارەی بکەرەوە", "استمع وكرّر", "Listen and repeat"),
+    "fromAyah": ("لە ئایەتی", "من الآية", "From ayah"), "toAyah": ("تا ئایەتی", "إلى الآية", "To ayah"),
+    "eachAyah": ("دووبارەکردنەوەی هەر ئایەتێک", "تكرار كل آية", "Times for each ayah"), "restBetween": ("وچان لە نێوانیاندا", "وقفة بينها", "Rest between"), "seconds": ("چرکە", "ث", "sec"),
+    "knowIt": ("لەبەرم کرد", "حفظتها", "I know it"), "repeatedWell": ("باش لەبیرمە", "أتذكرها جيدًا", "I still know it"), "repeatAgain": ("لەبیرم چووە", "نسيتها", "I forgot"),
+    "memorized": ("لەبەرکراو", "المحفوظ", "Memorized"), "removeFromList": ("لە لیستی لەبەرکراو دەریبهێنە", "أزلها من المحفوظ", "Remove from the list"),
+    // Lock Screen
+    "tapToOpen": ("دەست لێبدە بۆ کردنەوە", "المس للفتح", "Tap to open"),
+    "daysToRamadan": ("ڕۆژ ماوە بۆ ڕەمەزان", "يومًا على رمضان", "days until Ramadan"), "ramadanNow": ("ڕەمەزانتان پیرۆز بێت", "رمضان مبارك", "Ramadan Mubarak"),
+    "names": ("ناوە جوانەکانی خوا", "أسماء الله الحسنى", "Names of Allah"), "namesSource": ("ڕیزبەندی بەپێی گێڕانەوەی ترمذی. مانای کوردی: imanikurd (MIT). مانای عەرەبی: ویکیپیدیا (CC BY-SA)", "الترتيب بحسب رواية الترمذي. المعاني: ويكيبيديا العربية (CC BY-SA)", "Order as narrated by al-Tirmidhi. Meanings: imanikurd (MIT)"),
+    "nameOfDay": ("ناوی ئەمڕۆ", "اسم اليوم", "Name of the day"),
+    "allTimes": ("هەر ٥ بانگەکە", "كل الأوقات", "All times"), "zikrNow": ("زیکری ئەم کاتە", "ذكر هذا الوقت", "Adhkar now"), "hijriRamadan": ("کۆچی و ڕەمەزان", "الهجري ورمضان", "Hijri and Ramadan"),
+    "howControls": ("دوگمەکانی خوارەوەی شاشەی قوفڵ (فلاش و کامێرا) دەتوانیت بگۆڕیت: دەست لەسەر شاشەی قوفڵ ڕابگرە، Customize، پاشان دوگمەکە لابە و + دابگرە. قورئان، قیبلە و تەسبیح هەن", "يمكنك تغيير زرّي أسفل شاشة القفل (المصباح والكاميرا): اضغط مطولًا على الشاشة، ثم Customize، أزل الزر واضغط +. ستجد القرآن والقبلة والتسبيح", "You can change the two buttons at the bottom of the Lock Screen: hold it, tap Customize, remove a button and tap +. You find Quran, qibla and tasbih"),
     // Styles
     "uthmani": ("الرسم العثماني", "الرسم العثماني", "Uthmani"),
     "royal": ("شاهانە", "ملكي", "Royal"), "garden": ("باخچە", "حديقة", "Garden"), "lapis": ("لاجوەرد", "لازورد", "Lapis"),

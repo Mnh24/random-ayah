@@ -3,7 +3,13 @@ import SwiftUI
 /// Which prayers were prayed, and what is still owed. It stays on this iPhone.
 final class WorshipStore: ObservableObject {
     /// 0 not marked, 1 prayed, 2 moved to the missed ones, 3 excused.
-    @Published private(set) var days: [String: [Int]] { didSet { store.set(days, forKey: "tracker") } }
+    @Published private(set) var days: [String: [Int]] {
+        didSet {
+            store.set(days, forKey: "tracker")
+            let done = marks(.now).filter { $0 == 1 }.count
+            Today.change { $0.prayers = done }
+        }
+    }
     /// Fajr, Dhuhr, Asr, Maghrib, Isha and days of fasting.
     @Published private(set) var owed: [Int] { didSet { store.set(owed, forKey: "owed") } }
     @Published private(set) var made: Int { didSet { store.set(made, forKey: "owedMade") } }
@@ -22,10 +28,7 @@ final class WorshipStore: ObservableObject {
         made = fresh.made
     }
 
-    static func key(_ date: Date) -> String {
-        let p = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: date)
-        return String(format: "%04d-%02d-%02d", locale: Locale(identifier: "en_US_POSIX"), p.year ?? 0, p.month ?? 0, p.day ?? 0)
-    }
+    static func key(_ date: Date) -> String { dayKey(date) }
     func marks(_ date: Date) -> [Int] {
         let list = days[Self.key(date)] ?? []
         return list.count == 5 ? list : Array(repeating: 0, count: 5)

@@ -7,10 +7,10 @@ struct BackupFile: FileDocument {
     static let readableContentTypes: [UTType] = [.propertyList, .xmlPropertyList, .binaryPropertyList]
     var data: Data
 
-    private static let own: [String] = ["saved", "lastPage", "ribbon", "khatm", "finished", "zikr", "tasbih", "tracker", "owed", "owedMade", "madhhab", "reciter", "speed", "times",
+    private static let own: [String] = ["saved", "lastPage", "ribbon", "khatm", "finished", "zikr", "tasbih", "notes", "memory", "readDays", "readGoal", "memTimes", "memRest", "pictureLook", "pictureMeaning", "tracker", "owed", "owedMade", "madhhab", "reciter", "speed", "times",
                                         "adhanOn", "adhanBefore", "popupOn", "popupEvery", "popupKind", "reminderOn", "reminderMinutes", "kahfOn", Key.turning, Key.readerScale]
         + Prayer.prayers.map { "adhan-\($0.key)" }
-    private static let shared = [Key.minutes, Key.font, Key.language, Key.pageStyle, Key.hiddenBooks, Key.textSize, Key.showHijri, Key.hijriOffset, Key.look, Key.place, Key.offsets]
+    private static let shared = [Key.minutes, Key.font, Key.language, Key.pageStyle, Key.hiddenBooks, Key.textSize, Key.showHijri, Key.hijriOffset, Key.look, Key.place, Key.offsets, Key.digits]
 
     init(configuration: ReadConfiguration) throws {
         guard let data = configuration.file.regularFileContents else { throw CocoaError(.fileReadCorruptFile) }
@@ -47,6 +47,9 @@ struct BackupView: View {
     @EnvironmentObject private var prayer: PrayerStore
     @EnvironmentObject private var zikr: ZikrStore
     @EnvironmentObject private var worship: WorshipStore
+    @EnvironmentObject private var notes: NoteStore
+    @EnvironmentObject private var memory: MemoryStore
+    @EnvironmentObject private var reading: ReadingStore
     @EnvironmentObject private var theme: Theme
     @State private var saving = false
     @State private var opening = false
@@ -76,7 +79,7 @@ struct BackupView: View {
                         HStack {
                             Text(tr("lastBackup")).font(.headline)
                             Spacer()
-                            Text(last.formatted(.dateTime.day().month().year().hour().minute().locale(Locale(identifier: Language.current == .en ? "en" : "ar_IQ@numbers=arab"))))
+                            Text(last.formatted(.dateTime.day().month().year().hour().minute().locale(Digits.locale)))
                                 .font(.subheadline).foregroundStyle(Color.mintAccent)
                         }
                     }
@@ -106,6 +109,9 @@ struct BackupView: View {
                 if let data = waiting, BackupFile.restore(data) {
                     library.reload()
                     worship.reload()
+                    notes.reload()
+                    memory.reload()
+                    reading.reload()
                     zikr.reload()
                     prayer.reload()
                     theme.update()

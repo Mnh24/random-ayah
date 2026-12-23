@@ -35,7 +35,7 @@ final class PrayerStore: ObservableObject {
     }
 }
 
-enum DailyPage: Hashable { case zikr(ZikrSet), qibla, tasbih, reminders, cities, minutes, tracker, missed, miras, heirs, shares }
+enum DailyPage: Hashable { case zikr(ZikrSet), qibla, tasbih, reminders, cities, minutes, tracker, missed, miras, heirs, shares, names }
 
 /// Where the iPhone is and which way it points.
 final class Locator: NSObject, ObservableObject, CLLocationManagerDelegate {
@@ -151,6 +151,7 @@ struct DailyView: View {
                     ])
                     group("zikrGroup", ZikrSet.allCases.map { (.zikr($0), $0.icon, $0.color, tr($0.short), zikr.finished($0) == $0.items.count) })
                     group("toolsGroup", [
+                        (.names, "sparkles", 0x5B6FD6, tr("names"), false),
                         (.miras, "scalemass.fill", 0x8A6D3B, tr("miras"), false),
                         (.tasbih, "circle.dotted", 0x29A6B8, tr("tasbih"), false)
                     ])
@@ -173,6 +174,7 @@ struct DailyView: View {
                 case .miras: MirasView()
                 case .heirs: HeirsView()
                 case .shares: SharesView()
+                case .names: NamesView()
                 }
             }
         }

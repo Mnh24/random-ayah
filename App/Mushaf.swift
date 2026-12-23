@@ -221,7 +221,7 @@ enum PageLayout {
     }
 
     static func text(page: Int, size: CGFloat, width: CGFloat, style: PageStyle, measuring: Bool = false,
-                     selected: Selection? = nil, hidden: Bool = false, shown: Set<Int> = []) -> NSAttributedString {
+                     selected: Selection? = nil, hidden: Bool = false, shown: Set<Int> = [], marks: [Int: Int] = [:]) -> NSAttributedString {
         let result = NSMutableAttributedString()
         let font = UIFont(name: "AmiriQuran-Regular", size: size) ?? .systemFont(ofSize: size)
         func paragraph(_ alignment: NSTextAlignment) -> NSMutableParagraphStyle {
@@ -275,6 +275,7 @@ enum PageLayout {
             result.append(mark)
             let range = NSRange(location: start, length: result.length - start)
             result.addAttribute(.ayahID, value: ayah.id, range: range)
+            if let color = marks[ayah.id], !covered { result.addAttribute(.backgroundColor, value: UIColor(rgb(NoteStore.colors[min(color, 3)])).withAlphaComponent(0.38), range: range) }
             if covered {
                 result.addAttribute(.backgroundColor, value: style.mark.withAlphaComponent(0.55), range: range)
             } else if selected?.ayah == ayah.id {
@@ -297,6 +298,7 @@ struct PageText: UIViewRepresentable {
     let selected: Selection?
     let hidden: Bool
     let shown: Set<Int>
+    var marks: [Int: Int] = [:]
     var scale: CGFloat = 1
     let onTap: (Selection) -> Void
 
@@ -323,7 +325,7 @@ struct PageText: UIViewRepresentable {
         let size = PageLayout.fontSize(page: page, box: box) * max(1, scale)
         view.isScrollEnabled = scale > 1
         view.clipsToBounds = scale > 1
-        let text = PageLayout.text(page: page, size: size, width: box.width, style: style, selected: selected, hidden: hidden, shown: shown)
+        let text = PageLayout.text(page: page, size: size, width: box.width, style: style, selected: selected, hidden: hidden, shown: shown, marks: marks)
         view.attributedText = text
         let free = box.height - PageLayout.height(text, width: box.width)
         view.textContainerInset = UIEdgeInsets(top: max(0, free / 2), left: 0, bottom: 0, right: 0)
@@ -356,6 +358,7 @@ struct MushafPage: View {
     var selected: Selection?
     var hidden = false
     var shown: Set<Int> = []
+    var marks: [Int: Int] = [:]
     var showsHead = true
     var scale: CGFloat = 1
     var ribbon = false
@@ -378,7 +381,7 @@ struct MushafPage: View {
                 let box = CGSize(width: max(40, geo.size.width - 2 * inset), height: max(40, geo.size.height - 2 * inset))
                 ZStack {
                     if let frame = FramePainter.image(style, size: geo.size, wide: wide) { Image(uiImage: frame) }
-                    PageText(page: page, box: box, style: style, selected: selected, hidden: hidden, shown: shown, scale: scale, onTap: onTap)
+                    PageText(page: page, box: box, style: style, selected: selected, hidden: hidden, shown: shown, marks: marks, scale: scale, onTap: onTap)
                         .frame(width: box.width, height: box.height)
                 }
                 .frame(width: geo.size.width, height: geo.size.height)
@@ -402,15 +405,16 @@ struct AnyPage: View {
     var selected: Selection?
     var hidden = false
     var shown: Set<Int> = []
+    var marks: [Int: Int] = [:]
     var showsHead = true
     var ribbon = false
     var onTap: (Selection) -> Void = { _ in }
 
     var body: some View {
         if style == .uthmani {
-            UthmaniPage(page: page, dark: dark, scale: scale, selected: selected, hidden: hidden, shown: shown, ribbon: ribbon, onTap: onTap)
+            UthmaniPage(page: page, dark: dark, scale: scale, selected: selected, hidden: hidden, shown: shown, marks: marks, ribbon: ribbon, onTap: onTap)
         } else {
-            MushafPage(page: page, style: style.shown(dark: dark), selected: selected, hidden: hidden, shown: shown,
+            MushafPage(page: page, style: style.shown(dark: dark), selected: selected, hidden: hidden, shown: shown, marks: marks,
                        showsHead: showsHead, scale: scale, ribbon: ribbon, onTap: onTap)
                 .padding(.horizontal, showsHead ? 8 : 0)
         }

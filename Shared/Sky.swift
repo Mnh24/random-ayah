@@ -201,7 +201,7 @@ struct PrayerCard: View {
             .foregroundStyle(rgb(0xFFE9BD))
             .multilineTextAlignment(.leading)
             .frame(maxWidth: 80, alignment: .leading)
-            .environment(\.locale, Locale(identifier: Language.current == .en ? "en_US" : "ar_IQ@numbers=arab"))
+            .environment(\.locale, Digits.locale)
     }
 }
 
@@ -215,7 +215,7 @@ struct LockPrayer: View {
                 Text("\(tr(now.next.key)) \(now.nextClock)").font(.system(size: 19, weight: .bold))
                 Text(timerInterval: now.date...max(now.nextTime, now.date.addingTimeInterval(1)), countsDown: true)
                     .font(.system(size: 14, weight: .semibold)).monospacedDigit().multilineTextAlignment(.leading)
-                    .environment(\.locale, Locale(identifier: Language.current == .en ? "en_US" : "ar_IQ@numbers=arab"))
+                    .environment(\.locale, Digits.locale)
                 Text(now.place.name).font(.system(size: 11, weight: .medium)).opacity(0.8)
             }
             .lineLimit(1).minimumScaleFactor(0.6)

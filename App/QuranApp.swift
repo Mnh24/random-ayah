@@ -103,7 +103,20 @@ final class Router: ObservableObject {
     @Published var daily: [DailyPage] = []
 
     func open(ayah: Int) { reader = ReaderTarget(page: Quran.page(of: ayah), ayah: ayah) }
-    func open(url: URL) {
+    static let parts: [String: DailyPage] = ["tracker": .tracker, "qibla": .qibla, "tasbih": .tasbih, "names": .names, "zikrMorning": .zikr(.morning), "zikrEvening": .zikr(.evening),
+                                             "zikrPrayer": .zikr(.prayer), "zikrSleep": .zikr(.sleep)]
+    /// Opens a part by its name, from a widget or a button.
+    func go(_ part: String, page: Int) {
+        if part == "read" {
+            if reader == nil { reader = ReaderTarget(page: max(page, 1)) }
+            return
+        }
+        reader = nil
+        tab = 2
+        daily = Self.parts[part].map { [$0] } ?? []
+    }
+    func open(url: URL, page: Int = 1) {
+        if url.host() == "go" { return go(url.lastPathComponent, page: page) }
         guard let value = Int(url.lastPathComponent) else { return }
         if url.host() == "ayah", (1...Quran.all.count).contains(value) {
             open(ayah: value)
@@ -127,6 +140,10 @@ struct RootView: View {
     @StateObject private var prayer = PrayerStore()
     @StateObject private var zikr = ZikrStore()
     @StateObject private var worship = WorshipStore()
+    @StateObject private var notes = NoteStore()
+    @StateObject private var memory = MemoryStore()
+    @StateObject private var reading = ReadingStore()
+    @AppStorage(Key.digits, store: SharedStore.defaults) private var digits = "auto"
     @StateObject private var miras = MirasModel()
     @Environment(\.scenePhase) private var phase
     @AppStorage(Key.look, store: SharedStore.defaults) private var look = "auto"
@@ -143,7 +160,7 @@ struct RootView: View {
                 WelcomeView(step: Int(shot.dropFirst(7)) ?? 0) { welcomed = true }
             }
         }
-        .id(language)
+        .id(language.rawValue + digits)
         .environmentObject(library)
         .environmentObject(router)
         .environmentObject(theme)
@@ -152,10 +169,16 @@ struct RootView: View {
         .environmentObject(prayer)
         .environmentObject(zikr)
         .environmentObject(worship)
+        .environmentObject(notes)
+        .environmentObject(memory)
+        .environmentObject(reading)
         .environmentObject(miras)
         .onChange(of: phase) {
             theme.update()
-            if phase == .active { Notify.plan() }
+            if phase == .active {
+                Notify.plan()
+                goOn()
+            }
         }
         .onChange(of: language) {
             Courier.send()
@@ -165,7 +188,8 @@ struct RootView: View {
         .environment(\.layoutDirection, language.isRTL ? .rightToLeft : .leftToRight)
         .preferredColorScheme(.dark)
         .tint(Color.mintAccent)
-        .onOpenURL { router.open(url: $0) }
+        .onOpenURL { router.open(url: $0, page: library.lastPage) }
+        .onReceive(NotificationCenter.default.publisher(for: .goTo)) { _ in goOn() }
         .onAppear {
             QuranApp.ready
             Courier.send()
@@ -177,6 +201,13 @@ struct RootView: View {
             }
             prepareShot()
         }
+    }
+
+    /// Does what a button of the Lock Screen asked for.
+    private func goOn() {
+        guard let part = UserDefaults.standard.string(forKey: "goTo") else { return }
+        UserDefaults.standard.removeObject(forKey: "goTo")
+        router.go(part, page: library.lastPage)
     }
 
     private var tabs: some View {
@@ -194,6 +225,9 @@ struct RootView: View {
                 .environmentObject(theme)
                 .environmentObject(player)
                 .environmentObject(downloads)
+                .environmentObject(notes)
+                .environmentObject(memory)
+                .environmentObject(reading)
                 .environment(\.layoutDirection, language.isRTL ? .rightToLeft : .leftToRight)
         }
     }
@@ -220,7 +254,7 @@ struct RootView: View {
             router.root = number
         } else if shot.hasPrefix("daily") {
             router.tab = 2
-            let pages: [String: DailyPage] = ["zikr": .zikr(.morning), "sleep": .zikr(.sleep), "qibla": .qibla, "tasbih": .tasbih, "reminders": .reminders, "cities": .cities, "minutes": .minutes, "tracker": .tracker, "missed": .missed, "miras": .miras, "heirs": .heirs, "shares": .shares]
+            let pages: [String: DailyPage] = ["names": .names, "zikr": .zikr(.morning), "sleep": .zikr(.sleep), "qibla": .qibla, "tasbih": .tasbih, "reminders": .reminders, "cities": .cities, "minutes": .minutes, "tracker": .tracker, "missed": .missed, "miras": .miras, "heirs": .heirs, "shares": .shares]
             if shot.hasPrefix("dailymiras") || shot.hasPrefix("dailyheirs") || shot.hasPrefix("dailyshares") {
                 miras.estate = 60_000_000
                 miras.funeral = 1_000_000

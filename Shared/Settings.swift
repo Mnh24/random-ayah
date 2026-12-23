@@ -55,7 +55,7 @@ enum Courier {
 
     private struct Parcel: Codable {
         var minutes: Int, textSize: Double, showHijri: Bool, hijriOffset: Int
-        var language: String?, place: Place?, offsets: [Int]?
+        var language: String?, place: Place?, offsets: [Int]?, digits: String?, today: Today?
     }
 
     /// In the app, after each change.
@@ -63,7 +63,8 @@ enum Courier {
         guard SharedStore.groupID == nil else { return }
         let s = AppSettings.load()
         if let data = try? JSONEncoder().encode(Parcel(minutes: s.minutes, textSize: s.textSize, showHijri: s.showHijri, hijriOffset: s.hijriOffset,
-                                                         language: Language.current.rawValue, place: s.place, offsets: s.offsets)) {
+                                                         language: Language.current.rawValue, place: s.place, offsets: s.offsets,
+                                                         digits: SharedStore.defaults.string(forKey: Key.digits), today: s.today)) {
             write("settings", data)
         }
     }
@@ -82,6 +83,8 @@ enum Courier {
         s.hijriOffset = parcel.hijriOffset
         s.place = parcel.place
         s.offsets = parcel.offsets ?? []
+        s.today = parcel.today
+        if let digits = parcel.digits { SharedStore.defaults.set(digits, forKey: Key.digits) }
         // The words of the widgets follow the language of the app
         if let language = parcel.language, language != Language.current.rawValue { SharedStore.defaults.set(language, forKey: Key.language) }
         return s
@@ -93,7 +96,7 @@ enum Key {
     static let language = "language", pageStyle = "pageStyle", hiddenBooks = "hiddenBooks", welcomed = "welcomed"
     static let textSize = "textSize", showHijri = "showHijri", hijriOffset = "hijriOffset", skip = "skip"
     static let look = "look", turning = "turning", readerScale = "readerScale"
-    static let place = "place", offsets = "prayerOffsets"
+    static let place = "place", offsets = "prayerOffsets", digits = "digits", today = "today"
 }
 
 enum Interval {
@@ -130,6 +133,7 @@ struct AppSettings {
     /// The city of the prayer times. Nil until one is chosen.
     var place: Place?
     var offsets: [Int] = []
+    var today: Today?
 
     static func load(from store: UserDefaults = SharedStore.defaults) -> AppSettings {
         var settings = AppSettings()
@@ -143,6 +147,7 @@ struct AppSettings {
         settings.skip = store.integer(forKey: Key.skip)
         settings.place = store.data(forKey: Key.place).flatMap { try? JSONDecoder().decode(Place.self, from: $0) }
         settings.offsets = store.array(forKey: Key.offsets) as? [Int] ?? []
+        settings.today = store.data(forKey: Key.today).flatMap { try? JSONDecoder().decode(Today.self, from: $0) }
         return settings
     }
 }
@@ -154,6 +159,6 @@ enum Hijri {
         formatter.calendar = Calendar(identifier: .islamicUmmAlQura)
         formatter.timeZone = .current
         formatter.dateFormat = format
-        return formatter.string(from: date.addingTimeInterval(Double(offset) * 86_400))
+        return Digits.fit(formatter.string(from: date.addingTimeInterval(Double(offset) * 86_400)))
     }
 }

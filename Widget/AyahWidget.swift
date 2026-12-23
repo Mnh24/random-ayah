@@ -122,7 +122,7 @@ struct LockAyahView: View {
                 ZStack {
                     AccessoryWidgetBackground()
                     VStack(spacing: 0) {
-                        Text(dated ? hijri("d") : arabicDigits(entry.item.number)).font(.system(size: 20, weight: .bold))
+                        Text(dated ? hijri("d") : num(entry.item.number)).font(.system(size: 20, weight: .bold))
                         Text(dated ? hijri("MMMM") : Quran.surahNames[entry.item.surah - 1]).font(.system(size: 11, weight: .medium))
                     }
                     .lineLimit(1).minimumScaleFactor(0.5).padding(6)
@@ -221,6 +221,7 @@ struct QuranWidgets: WidgetBundle {
         HomeWidgets().body
         LockWidgets().body
         MoreLockWidgets().body
+        DayWidgets().body
     }
 }
 struct HomeWidgets: WidgetBundle {

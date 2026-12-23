@@ -190,6 +190,37 @@ enum Meanings {
         case .en: return "Rowwad Translation Center · QuranEnc.com v1.0.22"
         }
     }
+    /// Letters that are written in different ways in Kurdish and Arabic become the same.
+    static func plain(_ text: String) -> String {
+        var out = String.UnicodeScalarView()
+        for s in text.lowercased().unicodeScalars {
+            switch s.value {
+            case 0x64A, 0x649, 0x6CC, 0x6CE, 0x626: out.append("ی")
+            case 0x643, 0x6A9: out.append("ک")
+            case 0x647, 0x6BE, 0x6D5, 0x629, 0x6C0: out.append("ه")
+            case 0x622, 0x623, 0x625, 0x671: out.append("ا")
+            case 0x6C6, 0x6C7, 0x624: out.append("و")
+            case 0x695: out.append("ر")
+            case 0x6B5: out.append("ل")
+            case 0x200B...0x200F, 0x640, 0x64B...0x65F, 0x670: break
+            default: out.append(s)
+            }
+        }
+        return String(out)
+    }
+    /// The ayat whose meaning has all these words. Not on the main thread.
+    static func search(_ query: String) -> [Int] {
+        let words = plain(query).split(separator: " ").map(String.init)
+        guard words.joined().count > 1, of(1) != nil else { return [] }
+        lock.lock()
+        let rows = loaded?.1 ?? []
+        if plainRows?.0 != Language.current { plainRows = (Language.current, rows.map { plain(String($0.split(separator: "\u{1F}", maxSplits: 1).first ?? "")) }) }
+        let list = plainRows?.1 ?? []
+        lock.unlock()
+        return list.indices.filter { i in words.allSatisfy { list[i].contains($0) } }.map { $0 + 1 }
+    }
+    private static var plainRows: (Language, [String])?
+
     /// The meaning and its footnotes. Reads a file, so not on the main thread.
     static func of(_ ayah: Int) -> (text: String, notes: String)? {
         lock.lock()

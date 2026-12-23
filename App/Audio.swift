@@ -86,6 +86,9 @@ final class Player: NSObject, ObservableObject, AVAudioPlayerDelegate {
     @Published private(set) var isLoading = false
     @Published private(set) var failed = false
     @Published private(set) var sleepAt: Date?
+    /// While memorizing: these ayat go round, with a rest after each reading.
+    @Published private(set) var passage: ClosedRange<Int>?
+    private var passageTimes = 1, rest = 0.0
     @Published var reciter: String { didSet { store.set(reciter, forKey: "reciter"); if ayah != nil, reciter != oldValue { restart() } } }
     @Published var speed: Double { didSet { store.set(speed, forKey: "speed"); sound?.rate = Float(speed); announce() } }
     /// How many times each ayah is read. 0 is without end.
@@ -113,13 +116,20 @@ final class Player: NSObject, ObservableObject, AVAudioPlayerDelegate {
 
     var title: String { Reciter.all.first { $0.id == reciter }?.name ?? "" }
 
+    func playPassage(_ ayat: ClosedRange<Int>, times: Int, rest: Double) {
+        passage = ayat
+        passageTimes = times
+        self.rest = rest
+        play(from: ayat.lowerBound)
+    }
     func play(from id: Int) {
+        if let passage, !passage.contains(id) { self.passage = nil }
         prepare()
         played = 0
         let first = Quran.all[id - 1]
         ayah = id
         // Surahs begin with the basmala, but for Al-Fatihah, which has it as an ayah, and At-Tawbah
-        inBasmala = first.number == 1 && first.surah != 1 && first.surah != 9
+        inBasmala = passage == nil && first.number == 1 && first.surah != 1 && first.surah != 9
         load(inBasmala ? 1 : id)
     }
     func toggle() {
@@ -144,6 +154,7 @@ final class Player: NSObject, ObservableObject, AVAudioPlayerDelegate {
         sound?.stop()
         sound = nil
         ayah = nil
+        passage = nil
         isPlaying = false
         isLoading = false
         failed = false
@@ -224,6 +235,21 @@ final class Player: NSObject, ObservableObject, AVAudioPlayerDelegate {
             return load(ayah)
         }
         played += 1
+        if let passage {
+            let again = played < passageTimes, following = ayah >= passage.upperBound ? passage.lowerBound : ayah + 1
+            let time = UIApplication.shared.beginBackgroundTask()
+            work?.cancel()
+            work = Task { [weak self, rest] in
+                defer { UIApplication.shared.endBackgroundTask(time) }
+                if rest > 0 { try? await Task.sleep(for: .seconds(rest)) }
+                guard !Task.isCancelled, let self, self.isPlaying else { return }
+                if again {
+                    player.currentTime = 0
+                    player.play()
+                } else { self.play(from: following) }
+            }
+            return
+        }
         if times == 0 || played < times {
             player.currentTime = 0
             player.play()

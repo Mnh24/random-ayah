@@ -10,7 +10,7 @@ struct Ayah: Hashable, Identifiable {
     let text: String
 
     var surahTitle: String { "سورة \(Quran.surahNames[surah - 1])" }
-    var reference: String { "\(surahTitle) · \(arabicDigits(number))" }
+    var reference: String { "\(surahTitle) · \(num(number))" }
     var shareText: String { "\(text)\n\(reference)" }
 }
 

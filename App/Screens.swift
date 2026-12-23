@@ -10,6 +10,11 @@ struct IndexView: View {
     @State private var part = 0
     @State private var query = ""
     @State private var found: [Int] = []
+    /// "text" or "meaning": where to search.
+    @State private var place = "text"
+    @State private var meanings: [Int: String] = [:]
+    @EnvironmentObject private var notes: NoteStore
+    @EnvironmentObject private var memory: MemoryStore
 
     var body: some View {
         NavigationStack {
@@ -20,6 +25,7 @@ struct IndexView: View {
                         TextField(tr("search"), text: $query).autocorrectionDisabled()
                     }
                     .padding(.horizontal, 16).frame(height: 48).plate(24)
+                    if !query.isEmpty { Segments(items: [("text", tr("inText")), ("meaning", tr("inMeaning"))], chosen: $place) }
                     if query.isEmpty { browse } else { LazyVStack(spacing: 10) { results } }
                 }
                 .padding(16)
@@ -27,12 +33,15 @@ struct IndexView: View {
             .background { Backdrop() }
             .navigationTitle(tr("quran"))
         }
-        .task(id: query) {
+        .task(id: query + place) {
             try? await Task.sleep(for: .milliseconds(300))
             guard !Task.isCancelled else { return }
-            let text = query
-            let list = await Task.detached { Array(Search.ayat(matching: text).prefix(200)) }.value
-            if text == query { found = list }
+            let text = query, inMeaning = place == "meaning"
+            let result = await Task.detached {
+                let list = Array((inMeaning ? Meanings.search(text) : Search.ayat(matching: text)).prefix(200))
+                return (list, inMeaning ? Dictionary(uniqueKeysWithValues: list.map { ($0, Meanings.of($0)?.text ?? "") }) : [:])
+            }.value
+            if text == query { (found, meanings) = result }
         }
     }
 
@@ -77,7 +86,11 @@ struct IndexView: View {
             .buttonStyle(.plain)
         }
         if part == 0 {
-            card { row("sparkle", 0x5B6FD6, tr("ayahForYou")) { AyahView().navigationTitle(tr("ayahForYou")).navigationBarTitleDisplayMode(.inline) } }
+            card {
+                row("brain.head.profile", 0x1FAE86, tr("memorize"), memory.due.isEmpty ? "" : num(memory.due.count)) { MemorizeView() }
+                line
+                row("sparkle", 0x5B6FD6, tr("ayahForYou")) { AyahView().navigationTitle(tr("ayahForYou")).navigationBarTitleDisplayMode(.inline) }
+            }
         }
         // Each part is a list of its own. In one list the rows of the surahs stayed when the juz were chosen.
         switch part {
@@ -92,7 +105,12 @@ struct IndexView: View {
             .id("juz")
         default:
             LazyVStack(spacing: 10) {
-                if library.saved.isEmpty { Text(tr("noSaved")).foregroundStyle(.secondary).padding(.top, 40) }
+                if !notes.notes.isEmpty {
+                    Text(tr("myNotes")).font(.headline).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 6)
+                    ForEach(notes.notes.keys.sorted(), id: \.self) { ayahRow($0) }
+                    if !library.saved.isEmpty { Text(tr("saved")).font(.headline).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 6) }
+                }
+                if library.saved.isEmpty && notes.notes.isEmpty { Text(tr("noSaved")).foregroundStyle(.secondary).padding(.top, 40) }
                 ForEach(library.saved, id: \.self) { ayahRow($0) }
             }
             .id("saved")
@@ -110,9 +128,9 @@ struct IndexView: View {
                 router.reader = ReaderTarget(page: numbers[0])
             }
         }
-        ForEach(surahs, id: \.self) { surahRow($0) }
+        if place == "text" { ForEach(surahs, id: \.self) { surahRow($0) } }
         ForEach(found, id: \.self) { ayahRow($0) }
-        if surahs.isEmpty && found.isEmpty && numbers.isEmpty { Text(tr("noResults")).foregroundStyle(.secondary).padding(.top, 20) }
+        if (surahs.isEmpty || place == "meaning") && found.isEmpty && numbers.isEmpty { Text(tr("noResults")).foregroundStyle(.secondary).padding(.top, 20) }
     }
 
     private func matches(_ surah: Int, plain: String, latin: String, numbers: [Int]) -> Bool {
@@ -149,6 +167,16 @@ struct IndexView: View {
         Button { router.open(ayah: id) } label: {
             VStack(alignment: .leading, spacing: 0) {
                 AyahText(text: Quran.all[id - 1].text, size: 21)
+                if place == "meaning" && !query.isEmpty, let meaning = meanings[id] {
+                    Text(meaning).font(.subheadline).lineSpacing(3).multilineTextAlignment(.leading).foregroundStyle(.white.opacity(0.85)).padding(.bottom, 8)
+                }
+                if query.isEmpty, let note = notes.notes[id] {
+                    HStack(alignment: .top, spacing: 8) {
+                        if let color = note.color { Circle().fill(rgb(NoteStore.colors[min(color, 3)])).frame(width: 12, height: 12).padding(.top, 4) }
+                        if !note.text.isEmpty { Text(note.text).font(.subheadline).multilineTextAlignment(.leading) }
+                    }
+                    .padding(.bottom, 8)
+                }
                 Text(Quran.all[id - 1].reference).font(.caption).foregroundStyle(Color.mintAccent)
             }
             .environment(\.layoutDirection, .rightToLeft)
@@ -178,6 +206,7 @@ struct KhatmView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 14) {
+                    GoalCard()
                     if let khatm = library.khatm { current(khatm) } else { KhatmChoices { start($0) } }
                     VStack(spacing: 14) {
                         Toggle(tr("reminder"), isOn: $reminderOn)
@@ -555,6 +584,13 @@ extension PrayerNow {
 
 struct LockStyles: View {
     @AppStorage(Key.hijriOffset, store: SharedStore.defaults) private var hijriOffset = 0
+    private func sample<Content: View>(_ title: String, @ViewBuilder _ content: () -> Content) -> some View {
+        VStack(spacing: 8) {
+            content().foregroundStyle(.white).frame(maxWidth: .infinity).frame(height: 72).padding(10).plate(22)
+            Text(tr(title)).font(.subheadline.weight(.semibold))
+        }
+        .accessibilityElement(children: .combine)
+    }
     var body: some View {
         VStack(spacing: 18) {
             HowTo(text: tr("howLock"))
@@ -562,6 +598,16 @@ struct LockStyles: View {
                 LockPrayer(now: PrayerNow.sample).foregroundStyle(.white).frame(width: 160, height: 72).padding(12).plate(22)
                 Text(tr("prayerWidget")).font(.subheadline.weight(.semibold))
             }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 145), spacing: 14)], spacing: 18) {
+                let now = PrayerNow.sample, today = Today.load()
+                sample("allTimes") { LockTimes(now: now) }
+                sample("zikrNow") { LockLines(icon: HourZikr(now).icon, title: tr(HourZikr(now).title), detail: tr("tapToOpen")) }
+                sample("hijriRamadan") { LockLines(icon: "moon.stars.fill", title: Hijri.text(for: .now, offset: hijriOffset), detail: Hijri.ramadanText(.now, offset: hijriOffset)) }
+                if let name = HolyName.of(.now) { sample("nameOfDay") { LockLines(icon: nil, title: name.name, detail: name.meaning, quran: true) } }
+                sample("myPrayers") { LockRing(icon: "checkmark", value: today.prayers, total: 5).frame(width: 66, height: 66) }
+                sample("todayPages") { LockRing(icon: "book.fill", value: today.read, total: today.goal).frame(width: 66, height: 66) }
+            }
+            HowTo(text: tr("howControls"))
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 145), spacing: 14)], spacing: 18) {
                 ForEach(LockStyle.allCases) { item in
                     VStack(spacing: 8) {
@@ -631,6 +677,7 @@ struct Segments: View {
 
 struct MoreView: View {
     @AppStorage(Key.language, store: SharedStore.defaults) private var language = Language.ku
+    @AppStorage(Key.digits, store: SharedStore.defaults) private var digits = "auto"
     @AppStorage(Key.minutes, store: SharedStore.defaults) private var minutes = 10
     @AppStorage(Key.textSize, store: SharedStore.defaults) private var textSize = 1.0
     @AppStorage(Key.showHijri, store: SharedStore.defaults) private var showHijri = false
@@ -649,6 +696,10 @@ struct MoreView: View {
                         head("globe", 0x3A86D8, "language")
                         Segments(items: Language.allCases.map { ($0.rawValue, $0.title) },
                                  chosen: Binding(get: { language.rawValue }, set: { language = Language(rawValue: $0) ?? .ku }))
+                    }
+                    card {
+                        head("textformat.123", 0x5B6FD6, "digits")
+                        Segments(items: [("auto", tr("auto")), ("kurdish", "\(tr("digitsKurdish")) ١٢٣"), ("latin", "\(tr("digitsLatin")) 123")], chosen: $digits)
                     }
                     card {
                         head("sun.max.fill", 0xE39A45, "look")
@@ -703,7 +754,7 @@ struct MoreView: View {
             .navigationTitle(tr("more"))
         }
         .tint(Color.mintAccent)
-        .onChange(of: "\(minutes)\(textSize)\(showHijri)\(hijriOffset)\(language.rawValue)") {
+        .onChange(of: "\(minutes)\(textSize)\(showHijri)\(hijriOffset)\(language.rawValue)\(digits)") {
             Courier.send()
             WidgetCenter.shared.reloadAllTimelines()
         }
@@ -751,6 +802,7 @@ struct AboutView: View {
         ("Rowwad 1.0.22 · QuranEnc.com", "https://quranenc.com"),
         ("حصن المسلم · Seen-Arabic", "https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB"),
         ("کاتەکانی بانگ · imanikurd", "https://github.com/Abdulla090/imanikurd"),
+        ("أسماء الله الحسنى · imanikurd · ویکیپیدیا", "https://ar.wikipedia.org/wiki/أسماء_الله_الحسنى".addingPercentEncoding(withAllowedCharacters: .urlFragmentAllowed) ?? "https://ar.wikipedia.org"),
         ("الأذان: عاقب عزيز · Wikimedia · CC0", "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3"),
         ("Amiri Quran", "https://github.com/aliftype/amiri"),
         ("المكتبة الشاملة · OpenITI", "https://github.com/OpenITI"),

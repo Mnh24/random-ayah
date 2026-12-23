@@ -99,7 +99,7 @@ func money(_ value: Int) -> String {
         out.append(c)
     }
     let sign = value < 0 ? "-" : ""
-    return sign + (Language.current == .en ? out : String(out.map { c in c == "," ? "٬" : (c.wholeNumberValue.flatMap { arabicDigits($0).first } ?? c) }))
+    return sign + (Digits.areLatin ? out : Digits.fit(out).replacingOccurrences(of: ",", with: "٬"))
 }
 
 /// A whole amount that is written with groups of three, in any digits.
@@ -282,8 +282,8 @@ struct SharesView: View {
 
     private func percent(_ part: Part) -> String {
         let tenths = Int((part.value * 1000).rounded())
-        let text = tenths % 10 == 0 ? num(tenths / 10) : "\(num(tenths / 10))\(Language.current == .en ? "." : "٫")\(num(tenths % 10))"
-        return text + (Language.current == .en ? "%" : "٪")
+        let text = tenths % 10 == 0 ? num(tenths / 10) : "\(num(tenths / 10))\(Digits.areLatin ? "." : "٫")\(num(tenths % 10))"
+        return text + (Digits.areLatin ? "%" : "٪")
     }
     private func amount(_ part: Part) -> Int { Int((Double(model.net) * part.value).rounded()) }
     private func fraction(_ part: Part) -> String { "\u{2066}\(num(part.top))/\(num(part.bottom))\u{2069}" }
