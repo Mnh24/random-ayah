@@ -6,15 +6,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          mkdir o; cd o; B=https://quranpedia.net/dumps
-          for f in books e3rab-book-1772 e3rab-book-309 e3rab-book-318 e3rab-book-316 tafsir-book-162 tafsir-book-2012 nasekh-book-2391; do curl -sL -m 200 -o $f.json.gz $B/$f.json.gz; done
-          curl -sL $B/manifest.json -o m.json
-          for n in $(python3 -c "
-          import json
-          for f in json.load(open('m.json'))['files']:
-              if f['section']=='tafsir_books' and f['title'].strip().startswith(('الكشاف','البحر المحيط')): print(f['name'])"); do curl -sL -m 200 -o $n $B/$n; done
-          curl -sL https://quranenc.com/api/v1/translations/list -o enc.json
-          ls -la > sizes.txt; find . -size +80M -delete
-          git init -q -b probe-out; git add .; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm o
+          mkdir o; cp pack.py o/; cd o; B=https://quranpedia.net/dumps
+          curl -sL -m 400 -o b.json.gz $B/tafsir-book-322.json.gz
+          python3 pack.py b.json.gz bahr.pack > log.txt 2>&1; rm b.json.gz
+          curl -sL $B/tafsir-book-27762.json.gz -o nahr.json.gz
+          python3 pack.py nahr.json.gz nahr.pack >> log.txt 2>&1; rm -f nahr.json.gz
+          rm -f pack.py; git init -q -b probe-out; git add .; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm o
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-out
