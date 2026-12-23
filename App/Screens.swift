@@ -89,6 +89,8 @@ struct IndexView: View {
             card {
                 row("brain.head.profile", 0x1FAE86, tr("memorize"), memory.due.isEmpty ? "" : num(memory.due.count)) { MemorizeView() }
                 line
+                row("tag.fill", 0xE39A45, tr("topics")) { TopicsView { router.open(ayah: $0) } }
+                line
                 row("sparkle", 0x5B6FD6, tr("ayahForYou")) { AyahView().navigationTitle(tr("ayahForYou")).navigationBarTitleDisplayMode(.inline) }
             }
         }
@@ -144,6 +146,12 @@ struct IndexView: View {
         return row(surah, Language.current == .en ? info.latin : Quran.surahNames[surah - 1],
                    say("\(tr(info.isMeccan ? "meccan" : "medinan")) · \(num(info.count)) \(tr("ayat"))"), Quran.page(of: info.firstAyah)) {
             router.reader = ReaderTarget(page: Quran.page(of: info.firstAyah))
+        }
+        .overlay(alignment: .trailing) {
+            NavigationLink { SurahPage(surah: surah) } label: {
+                Image(systemName: "info.circle").font(.system(size: 19)).foregroundStyle(Color.mintAccent).frame(width: 44, height: 50).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain).padding(.trailing, 46).accessibilityLabel(tr("aboutSurah"))
         }
     }
     private func row(_ number: Int, _ title: String, _ detail: String, _ page: Int, action: @escaping () -> Void) -> some View {
@@ -807,6 +815,9 @@ struct AboutView: View {
         ("Amiri Quran", "https://github.com/aliftype/amiri"),
         ("المكتبة الشاملة · OpenITI", "https://github.com/OpenITI"),
         ("Quranic Arabic Corpus", "https://corpus.quran.com"),
+        ("The Quranic Treebank · NoorBayan", "https://github.com/NoorBayan/Quranic"),
+        ("الموسوعة القرآنية · Quranpedia", "https://quranpedia.net"),
+        ("Tajweed: cpfair/quran-tajweed", "https://github.com/cpfair/quran-tajweed"),
         ("غابة الجذور", "https://github.com/hsnsalhi/roots")
     ]
 

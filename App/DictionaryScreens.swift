@@ -197,6 +197,8 @@ struct EntryView: View {
     @State private var only: Book?
     @State private var texts: [Book: [String]] = [:]
     @State private var places: [Int] = []
+    @State private var forms: [(form: String, ayat: [Int])] = []
+    @State private var form: String?
 
     private var books: [Book] {
         let off = Set(hidden.split(separator: ",").map(String.init))
@@ -249,12 +251,15 @@ struct EntryView: View {
             }.value
             texts = loaded.0
             places = loaded.1
+            forms = await Task.detached { RootForms.of(root) }.value
         }
     }
 
     /// All ayat with a word of this root. A tap goes to the page.
     @ViewBuilder private var ayat: some View {
-        ForEach(places, id: \.self) { id in
+        if !forms.isEmpty { FormsCard(forms: forms, chosen: $form) }
+        let list = form.flatMap { one in forms.first { $0.form == one } }.map { Array(Set($0.ayat)).sorted() } ?? places
+        ForEach(list, id: \.self) { id in
             let ayah = Quran.all[id - 1]
             VStack(alignment: .leading, spacing: 4) {
                 Button { if let onOpen { onOpen(id) } else { router.open(ayah: id) } } label: {

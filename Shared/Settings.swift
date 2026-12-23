@@ -92,6 +92,7 @@ enum Courier {
 }
 
 enum Key {
+    static let tajweed = "tajweed"
     static let minutes = "minutes", homeStyle = "homeStyle", lockStyle = "lockStyle", font = "font"
     static let language = "language", pageStyle = "pageStyle", hiddenBooks = "hiddenBooks", welcomed = "welcomed"
     static let textSize = "textSize", showHijri = "showHijri", hijriOffset = "hijriOffset", skip = "skip"

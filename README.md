@@ -31,6 +31,9 @@ Every push builds an unsigned IPA under **Actions > Build IPA**. Sign and instal
 - Page starts: https://www.npmjs.com/package/quran-meta
 - Meanings of the ayat: https://quranenc.com, unchanged. Kurdish: Muhammad Salih Bamoki, v1.1.1. Arabic: التفسير الميسر. English: Rowwad Translation Center, v1.0.22.
 - Adhkar: Hisn al-Muslim through https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB and https://github.com/asellam/HisnElMuslim (MIT), with missing vowel signs added and ayat from the Tanzil text.
+- Books on the Quran, readings, topics and about the surahs (`App/Study`): الموسوعة القرآنية, https://quranpedia.net, dumps of 2026-08-10 and 2026-12-22, packed by surah, page numbers of the print left out.
+- Grammar word by word: The Quranic Treebank by NoorBayan (MIT), https://github.com/NoorBayan/Quranic, built on the Quranic Arabic Corpus. Forms of the roots: Quranic Arabic Corpus.
+- Tajweed marks: https://github.com/cpfair/quran-tajweed (CC BY 4.0), fitted to the text of the app.
 - Names of Allah: Kurdish and English meanings from https://github.com/Abdulla090/imanikurd (MIT), Arabic from the page أسماء الله الحسنى of the Arabic Wikipedia, CC BY-SA 4.0, first sentence of each.
 - Prayer times of the cities of Kurdistan and Iraq: official tables through https://github.com/Abdulla090/imanikurd (MIT). Where a table was missing or faulty, it was worked out from the one of the nearest large city. Other places are calculated with the method of their country.
 - City names: https://github.com/Hamoi1/sajda (MIT)

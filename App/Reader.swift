@@ -147,7 +147,10 @@ struct ReaderView: View {
     @EnvironmentObject private var reading: ReadingStore
     @State private var opened = Date()
     @Environment(\.dismiss) private var dismiss
-    @AppStorage(Key.pageStyle, store: SharedStore.defaults) private var style = PageStyle.uthmani
+    @AppStorage(Key.pageStyle, store: SharedStore.defaults) private var chosenStyle = PageStyle.uthmani
+    @AppStorage(Key.tajweed) private var tajweed = false
+    /// The letters of the printed mushaf come as whole words, so they can't have colours inside.
+    private var style: PageStyle { tajweed && chosenStyle == .uthmani ? .garden : chosenStyle }
     @AppStorage(Key.turning) private var turning = "book"
     @AppStorage(Key.readerScale) private var scale = 1.0
     @AppStorage(Key.look, store: SharedStore.defaults) private var look = "auto"
@@ -236,7 +239,7 @@ struct ReaderView: View {
             .environmentObject(memory)
             .environmentObject(library)
             .environmentObject(theme)
-            .presentationDetents([.height(500), .large])
+            .presentationDetents([.fraction(0.72), .large])
             .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showsText) { textOptions.environment(\.layoutDirection, Language.current.isRTL ? .rightToLeft : .leftToRight) }
@@ -318,10 +321,12 @@ struct ReaderView: View {
             }
             .pickerStyle(.segmented)
             .disabled(scale > 1)
+            Toggle(isOn: $tajweed.animation()) { Text(tr("tajweed")).font(.headline) }
+            if tajweed { TajweedLegend() }
         }
         .padding(24)
         .onChange(of: look) { theme.update() }
-        .presentationDetents([.height(240)])
+        .presentationDetents([.height(tajweed ? 430 : 300)])
         .presentationDragIndicator(.visible)
         .presentationBackgroundInteraction(.enabled)
     }
@@ -435,7 +440,8 @@ struct WordSheet: View {
                 } else if word != nil {
                     Text(tr("noRoot")).font(.subheadline).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
                 }
-                MeaningCard(ayah: selection.ayah)
+                if word == nil { AyahText(text: ayah.text, size: 23).padding(16).background(.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 18, style: .continuous)) }
+                UnderstandView(ayah: selection.ayah, word: selection.word, onOpen: onOpen)
                 HStack(spacing: 10) {
                     action("play.fill", tr("listen"), run: onListen)
                     action(copied ? "checkmark" : "doc.on.doc", tr(copied ? "copied" : "copy")) {

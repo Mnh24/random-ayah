@@ -307,8 +307,8 @@ struct MemorizeView: View {
             guard !ready else { return }
             ready = true
             let first = start ?? Quran.pageStarts[max(library.lastPage, 1) - 1]
-            choose(first...first)
-            if start == nil { to = min(from + 2, info.count) }
+            let ofSurah = Quran.surahs[Quran.all[first - 1].surah - 1]
+            choose(first...(start == nil ? min(first + 2, ofSurah.firstAyah + ofSurah.count - 1) : first))
         }
         .onChange(of: surah) { _, _ in
             if from > info.count { from = 1 }

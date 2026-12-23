@@ -168,6 +168,13 @@ extension NSAttributedString.Key {
     static let wordIndex = NSAttributedString.Key("wordIndex")
 }
 
+extension UIColor {
+    var brightness: CGFloat {
+        var white: CGFloat = 0, alpha: CGFloat = 0
+        return getWhite(&white, alpha: &alpha) ? white : 0
+    }
+}
+
 struct Selection: Equatable, Identifiable {
     let ayah: Int
     let word: Int?
@@ -221,7 +228,8 @@ enum PageLayout {
     }
 
     static func text(page: Int, size: CGFloat, width: CGFloat, style: PageStyle, measuring: Bool = false,
-                     selected: Selection? = nil, hidden: Bool = false, shown: Set<Int> = [], marks: [Int: Int] = [:]) -> NSAttributedString {
+                     selected: Selection? = nil, hidden: Bool = false, shown: Set<Int> = [], marks: [Int: Int] = [:], tajweed: Bool = false) -> NSAttributedString {
+        let night = style.ink.brightness > 0.5
         let result = NSMutableAttributedString()
         let font = UIFont(name: "AmiriQuran-Regular", size: size) ?? .systemFont(ofSize: size)
         func paragraph(_ alignment: NSTextAlignment) -> NSMutableParagraphStyle {
@@ -238,6 +246,13 @@ enum PageLayout {
         titleParagraph.paragraphSpacing = 2
         titleParagraph.paragraphSpacingBefore = 4
 
+        /// The words stand in the text as in the ayah, with one space between them.
+        func color(_ id: Int, from: Int) {
+            for (range, rule) in Tajweed.marks(id) where from + range.upperBound <= result.length {
+                result.addAttribute(.foregroundColor, value: Tajweed.color(rule, dark: night), range: NSRange(location: from + range.location, length: range.length))
+            }
+        }
+
         for ayah in Quran.ayat(onPage: page) {
             if ayah.number == 1 {
                 if result.length > 0 { result.append(NSAttributedString(string: "\n", attributes: [.font: font, .paragraphStyle: body])) }
@@ -249,8 +264,10 @@ enum PageLayout {
                 line.addAttribute(.paragraphStyle, value: titleParagraph, range: NSRange(location: 0, length: line.length))
                 result.append(line)
                 if ayah.surah != 1 && ayah.surah != 9 {
+                    let from = result.length
                     result.append(NSAttributedString(string: Quran.all[0].text + "\n", attributes: [
                         .font: font, .foregroundColor: style.ink, .paragraphStyle: centered]))
+                    if tajweed { color(1, from: from) }
                 }
             }
             let covered = hidden && !shown.contains(ayah.id)
@@ -266,6 +283,7 @@ enum PageLayout {
                 result.append(NSAttributedString(string: String(token), attributes: attributes))
                 result.append(NSAttributedString(string: " ", attributes: [.font: font, .paragraphStyle: body]))
             }
+            if tajweed && !covered { color(ayah.id, from: start) }
             let star = NSTextAttachment(), side = size * 1.42
             star.bounds = CGRect(x: 0, y: -size * 0.34, width: side, height: side)
             star.image = measuring ? UIImage() : FramePainter.star(ayah.number, style: style, side: side)
@@ -300,6 +318,7 @@ struct PageText: UIViewRepresentable {
     let shown: Set<Int>
     var marks: [Int: Int] = [:]
     var scale: CGFloat = 1
+    @AppStorage(Key.tajweed) var tajweed = false
     let onTap: (Selection) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator() }
@@ -325,7 +344,7 @@ struct PageText: UIViewRepresentable {
         let size = PageLayout.fontSize(page: page, box: box) * max(1, scale)
         view.isScrollEnabled = scale > 1
         view.clipsToBounds = scale > 1
-        let text = PageLayout.text(page: page, size: size, width: box.width, style: style, selected: selected, hidden: hidden, shown: shown, marks: marks)
+        let text = PageLayout.text(page: page, size: size, width: box.width, style: style, selected: selected, hidden: hidden, shown: shown, marks: marks, tajweed: tajweed)
         view.attributedText = text
         let free = box.height - PageLayout.height(text, width: box.width)
         view.textContainerInset = UIEdgeInsets(top: max(0, free / 2), left: 0, bottom: 0, right: 0)
