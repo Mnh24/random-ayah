@@ -118,6 +118,15 @@ struct Passage {
     }
     /// The first words of the ayah stand once in the text of the whole passage, and again where they are explained.
     private static func place(of id: Int, in plains: [String], alone: Bool) -> Int {
+        // Many books have a heading such as [سورة البقرة (٢) : الآيات ٣١ الى ٣٣]
+        let number = Quran.all[id - 1].number
+        if let heading = plains.firstIndex(where: { line in
+            guard line.contains("[سورة"), let colon = line.firstIndex(of: ":") else { return false }
+            let end = line[colon...].firstIndex(of: "]") ?? line.endIndex
+            let numbers = line[colon..<end].split { !$0.isNumber }.compactMap { part in Int(part.compactMap(\.wholeNumberValue).map(String.init).joined()) }
+            guard let from = numbers.first, let to = numbers.last else { return false }
+            return from <= number && number <= to
+        }) { return heading }
         let starts = [false, true].map { Search.plain(Quran.all[id - 1].text, longAlef: $0).split(separator: " ").prefix(2).joined(separator: " ") }.filter { $0.count > 3 }
         let hits = plains.indices.filter { i in
             let line = Search.plain(plains[i])
