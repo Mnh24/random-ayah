@@ -18,7 +18,7 @@ struct QuranApp: App {
         Task.detached(priority: .utility) { _ = (Quran.all.count, Dictionary9.wordRoots.count, Dictionary9.roots.count, Uthmani.lines(of: 1).count) }
     }()
     var body: some Scene {
-        WindowGroup { RootView() }
+        WindowGroup { RootView().background { KeyboardCloser() }.scrollDismissesKeyboard(.immediately) }
             .backgroundTask(.appRefresh(Notify.refill)) { await Notify.planNow() }
     }
 }
