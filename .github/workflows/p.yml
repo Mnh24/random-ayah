@@ -7,11 +7,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - run: |
-          mkdir o; cd o; UA="QuranApp/2.5 (https://github.com/Mnh24/random-ayah; mohammednawzad44@gmail.com)"
-          curl -sG -A "$UA" "https://ckb.wikipedia.org/w/api.php" --data-urlencode "action=query" --data-urlencode "titles=ناوەکانی خودا لە ئیسلامدا" --data-urlencode "prop=revisions" --data-urlencode "rvprop=content|ids|timestamp" --data-urlencode "rvslots=main" --data-urlencode "format=json" > names.json
-          curl -sG -A "$UA" "https://ar.wikipedia.org/w/api.php" --data-urlencode "action=query" --data-urlencode "titles=أسماء الله الحسنى" --data-urlencode "prop=revisions" --data-urlencode "rvprop=content" --data-urlencode "rvslots=main" --data-urlencode "format=json" > namesar.json
-          curl -sL https://quranpedia.net/dumps/manifest.json -o m.json
-          curl -sL https://quranpedia.net/dumps/books-index.json.gz -o books.json.gz; curl -sL https://quranpedia.net/api/v1/books -o books-api.json
-          npm pack imanikurd >/dev/null 2>&1; tar xzf imanikurd-*.tgz 2>/dev/null; ls -R package > pack.txt 2>/dev/null; rm -f package/*.map; cp -r package imanikurd; rm -rf package *.tgz; find . -size +20M -delete
+          mkdir o; cd o; B=https://quranpedia.net/dumps
+          for f in books e3rab-book-1772 e3rab-book-309 e3rab-book-318 e3rab-book-316 tafsir-book-162 tafsir-book-2012 nasekh-book-2391; do curl -sL -m 200 -o $f.json.gz $B/$f.json.gz; done
+          curl -sL $B/manifest.json -o m.json
+          for n in $(python3 -c "
+          import json
+          for f in json.load(open('m.json'))['files']:
+              if f['section']=='tafsir_books' and f['title'].strip().startswith(('الكشاف','البحر المحيط')): print(f['name'])"); do curl -sL -m 200 -o $n $B/$n; done
+          curl -sL https://quranenc.com/api/v1/translations/list -o enc.json
+          ls -la > sizes.txt; find . -size +80M -delete
           git init -q -b probe-out; git add .; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm o
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-out
