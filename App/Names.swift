@@ -16,7 +16,7 @@ struct NamesView: View {
                 }
                 HStack {
                     Image(systemName: "magnifyingglass")
-                    TextField(tr("search"), text: $query).autocorrectionDisabled()
+                    TextField(tr("searchShort"), text: $query).autocorrectionDisabled()
                 }
                 .padding(.horizontal, 16).frame(height: 48).plate(24)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {

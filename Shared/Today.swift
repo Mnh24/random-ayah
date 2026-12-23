@@ -163,6 +163,8 @@ struct NameBackground: View {
             Canvas { context, size in
                 context.stroke(SkyView.rose(CGPoint(x: size.width / 2, y: 0), size.width * 0.62), with: .color(rgb(0xF1CD83).opacity(0.4)), lineWidth: 1)
             }
+            // No lines behind the Name
+            .mask { RadialGradient(colors: [.clear, .clear, .white], center: .init(x: 0.5, y: 0.62), startRadius: 0, endRadius: 170) }
         }
     }
 }

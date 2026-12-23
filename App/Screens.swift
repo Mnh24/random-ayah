@@ -260,7 +260,7 @@ struct KhatmView: View {
                     Circle().stroke(.white.opacity(0.18), lineWidth: 16)
                     Circle().trim(from: 0, to: khatm.share).stroke(Color.mintAccent, style: StrokeStyle(lineWidth: 16, lineCap: .round)).rotationEffect(.degrees(-90))
                     VStack(spacing: 2) {
-                        Text("\(num(Int(khatm.share * 100)))٪").font(.system(size: 42, weight: .bold))
+                        Text("\(num(Int(khatm.share * 100)))\(percentSign)").font(.system(size: 42, weight: .bold))
                         Text(say("\(num(khatm.page)) \(tr("of")) \(num(Quran.pageCount)) \(tr("pages"))")).font(.subheadline)
                     }
                 }
@@ -945,7 +945,7 @@ struct ScaleSlider: View {
             HStack {
                 Text(tr("textSize"))
                 Spacer()
-                Text("\(num(Int((scale * 100).rounded())))٪").foregroundStyle(.tint)
+                Text("\(num(Int((scale * 100).rounded())))\(percentSign)").foregroundStyle(.tint)
             }
             HStack(spacing: 12) {
                 Text("أ").font(.system(size: 15, weight: .semibold))

@@ -283,7 +283,7 @@ struct SharesView: View {
     private func percent(_ part: Part) -> String {
         let tenths = Int((part.value * 1000).rounded())
         let text = tenths % 10 == 0 ? num(tenths / 10) : "\(num(tenths / 10))\(Digits.areLatin ? "." : "٫")\(num(tenths % 10))"
-        return text + (Digits.areLatin ? "%" : "٪")
+        return text + percentSign
     }
     private func amount(_ part: Part) -> Int { Int((Double(model.net) * part.value).rounded()) }
     private func fraction(_ part: Part) -> String { "\u{2066}\(num(part.top))/\(num(part.bottom))\u{2069}" }

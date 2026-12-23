@@ -38,6 +38,8 @@ enum Digits: String, CaseIterable {
 /// A number in the digits of the app.
 func num(_ value: Int) -> String { Digits.areLatin ? String(value) : arabicDigits(value) }
 
+var percentSign: String { Digits.areLatin ? "%" : "٪" }
+
 /// Keeps numbers and words of one sentence in the order of the language.
 func say(_ text: String) -> String { Language.current.isRTL ? "\u{2067}\(text)\u{2069}" : text }
 
@@ -330,7 +332,7 @@ private let texts: [String: (String, String, String)] = [
     // Lock Screen
     "tapToOpen": ("دەست لێبدە بۆ کردنەوە", "المس للفتح", "Tap to open"),
     "daysToRamadan": ("ڕۆژ ماوە بۆ ڕەمەزان", "يومًا على رمضان", "days until Ramadan"), "ramadanNow": ("ڕەمەزانتان پیرۆز بێت", "رمضان مبارك", "Ramadan Mubarak"),
-    "names": ("ناوە جوانەکانی خوا", "أسماء الله الحسنى", "Names of Allah"), "namesSource": ("ڕیزبەندی بەپێی گێڕانەوەی ترمذی. مانای کوردی: imanikurd (MIT). مانای عەرەبی: ویکیپیدیا (CC BY-SA)", "الترتيب بحسب رواية الترمذي. المعاني: ويكيبيديا العربية (CC BY-SA)", "Order as narrated by al-Tirmidhi. Meanings: imanikurd (MIT)"),
+    "names": ("ناوە جوانەکانی خوا", "أسماء الله الحسنى", "Names of Allah"), "searchShort": ("گەڕان", "بحث", "Search"), "namesSource": ("ڕیزبەندی بەپێی گێڕانەوەی ترمذی. مانای کوردی: imanikurd (MIT). مانای عەرەبی: ویکیپیدیا (CC BY-SA)", "الترتيب بحسب رواية الترمذي. المعاني: ويكيبيديا العربية (CC BY-SA)", "Order as narrated by al-Tirmidhi. Meanings: imanikurd (MIT)"),
     "nameOfDay": ("ناوی ئەمڕۆ", "اسم اليوم", "Name of the day"),
     "allTimes": ("هەر ٥ بانگەکە", "كل الأوقات", "All times"), "zikrNow": ("زیکری ئەم کاتە", "ذكر هذا الوقت", "Adhkar now"), "hijriRamadan": ("کۆچی و ڕەمەزان", "الهجري ورمضان", "Hijri and Ramadan"),
     "howControls": ("دوگمەکانی خوارەوەی شاشەی قوفڵ (فلاش و کامێرا) دەتوانیت بگۆڕیت: دەست لەسەر شاشەی قوفڵ ڕابگرە، Customize، پاشان دوگمەکە لابە و + دابگرە. قورئان، قیبلە و تەسبیح هەن", "يمكنك تغيير زرّي أسفل شاشة القفل (المصباح والكاميرا): اضغط مطولًا على الشاشة، ثم Customize، أزل الزر واضغط +. ستجد القرآن والقبلة والتسبيح", "You can change the two buttons at the bottom of the Lock Screen: hold it, tap Customize, remove a button and tap +. You find Quran, qibla and tasbih"),
