@@ -1,0 +1,42 @@
+name: Release check
+# Says only yes or no. Never prints a value.
+on:
+  push:
+    branches: [release-check]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Are the secrets here?
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: |
+          pip install -q pyjwt cryptography requests 2>/dev/null
+          cat > c.py <<'P'
+          import os, time, base64
+          n = ["APP_STORE_CONNECT_KEY_ID", "APP_STORE_CONNECT_ISSUER_ID", "APP_STORE_CONNECT_PRIVATE_KEY"]
+          v = [os.environ.get(x, "").strip() for x in n]
+          for a, b in zip(n, v): print("RESULT", a, "yes" if b else "no")
+          if not all(v): raise SystemExit
+          import jwt, requests
+          k = v[2].replace("\\n", "\n")
+          form = "text"
+          try:
+              if "BEGIN" not in k: k = base64.b64decode(k).decode(); form = "base64"
+              t = jwt.encode({"iss": v[1], "iat": int(time.time()), "exp": int(time.time()) + 300, "aud": "appstoreconnect-v1"}, k, "ES256", {"kid": v[0]})
+          except Exception as e:
+              print("RESULT key file cannot be read:", type(e).__name__); raise SystemExit
+          print("RESULT key form", form)
+          def get(path, **p):
+              return requests.get("https://api.appstoreconnect.apple.com/v1/" + path, params=p, headers={"Authorization": "Bearer " + t}, timeout=30)
+          r = get("apps", **{"filter[bundleId]": "com.randomayah.app"})
+          print("RESULT Apple answers", r.status_code)
+          if r.ok: print("RESULT app in App Store Connect", "yes" if r.json()["data"] else "no")
+          r = get("bundleIds", **{"filter[identifier]": "com.randomayah.app"})
+          print("RESULT identifiers", r.status_code, sorted(x["attributes"]["identifier"] for x in r.json()["data"]) if r.ok else "")
+          P
+          python3 c.py
